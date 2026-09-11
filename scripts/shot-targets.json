@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "metrix-montazh",
+    "url": "https://metrix-montazh.vercel.app/",
+    "clientRoute": "/new-installation",
+    "storage": {
+      "token": "${METRIX_TEST_TOKEN}",
+      "user": "{\"username\":\"demo\",\"role\":\"installer\"}"
+    },
+    "settleMs": 3000,
+    "note": "Auth is gated client-side on localStorage. The route guard redirects on first paint, before the auth effect reads storage, so we seed the token and then push the route through the SPA router. Set METRIX_TEST_TOKEN in .env.local; without it this falls back to the login screen."
+  },
+  {
+    "slug": "edustream",
+    "url": "https://mobile-three-tau.vercel.app/onboarding",
+    "frame": "phone",
+    "note": "Mobile-only PWA — at 1440px it is a narrow column stranded in grey."
+  },
+  {
+    "slug": "sololeveling",
+    "url": "https://sololeveling-amber.vercel.app/",
+    "frame": "phone",
+    "note": "Mobile-only PWA, same reason as edustream."
+  },
+  {
+    "slug": "mentoriahub",
+    "url": "http://127.0.0.1:4173/Mentoria%20Hub.html",
+    "frame": "phone",
+    "settleMs": 2500,
+    "note": "No deployment. Local only: run `node server.mjs` in 'mentoria/Переделать дизайн по фото/Mentoria Hub' first. Telegram Mini App, so phone-framed."
+  },
+  {
+    "slug": "omnify",
+    "sourceImage": "../../Omnify/inbox-1440-light.png",
+    "note": "No public deployment, and the cabinet needs the Python worker plus a Supabase session to get past /login — locally it only shows the login page. This is the project's own capture of the operator inbox, committed in its repo."
+  },
+  {
+    "slug": "bahandi",
+    "sourceImage": "../../Bahandi case/Mentoria-Hub/pitch/10-dashboard.png",
+    "mobileSourceImage": "../../Bahandi case/Mentoria-Hub/pitch/03-home.png",
+    "frame": "phone",
+    "note": "Needs `supabase start`, which needs Docker — not available on this machine. These are the project's own pitch captures of the running PWA, committed in its repo."
+  }
+]
