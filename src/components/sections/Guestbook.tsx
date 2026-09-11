@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { supabase } from "@/integrations/supabase/client";
+import { site } from "@/data/site";
 import { Reveal, Item, revealChild } from "@/components/motion-primitives";
 import { useT } from "@/lib/useT";
 
@@ -57,7 +58,7 @@ export function useGuestbook(limit = 12) {
 }
 
 export function Guestbook() {
-  const { t } = useT();
+  const { t, locale } = useT();
   const { entries, reload } = useGuestbook(12);
   const [name, setName] = useState("");
   const [city, setCity] = useState("");
@@ -65,6 +66,8 @@ export function Guestbook() {
   const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // Kept so the note is still reachable if the browser blocked the popup.
+  const [waLink, setWaLink] = useState<string | null>(null);
 
   const sign = async () => {
     if (busy) return;
@@ -90,14 +93,34 @@ export function Guestbook() {
       setStatus(t.guestbook.tooSoon);
       return;
     }
+    const cleanCity = city
+      .replace(/<[^>]*>/g, "")
+      .trim()
+      .slice(0, 60);
+
+    // Open WhatsApp before awaiting anything: a window.open() called after an
+    // await has left the click's gesture window, and browsers block it.
+    const heading = locale === "ru" ? "Гостевая книга · koishybek.me" : "Guestbook · koishybek.me";
+    const nameLabel = locale === "ru" ? "Имя" : "Name";
+    const cityLabel = locale === "ru" ? "Город" : "City";
+    const note = [
+      heading,
+      `${nameLabel}: ${cleanName}`,
+      cleanCity ? `${cityLabel}: ${cleanCity}` : null,
+      "",
+      cleanMessage,
+    ]
+      .filter((line) => line !== null)
+      .join("\n");
+
+    const waUrl = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(note)}`;
+    setWaLink(waUrl);
+    window.open(waUrl, "_blank", "noopener,noreferrer");
+
     setBusy(true);
     const { error } = await supabase.from("guestbook").insert({
       name: cleanName,
-      city:
-        city
-          .replace(/<[^>]*>/g, "")
-          .trim()
-          .slice(0, 60) || null,
+      city: cleanCity || null,
       message: cleanMessage,
     });
     setBusy(false);
@@ -174,9 +197,16 @@ export function Guestbook() {
           </form>
         </Item>
 
+        <p className="mt-3 text-[14px] text-ink-soft">{t.guestbook.waHint}</p>
+
         {status && (
-          <p className="mt-3 text-[15px] text-ink-soft" role="status">
-            {status}
+          <p className="mt-2 text-[15px] text-ink-soft" role="status">
+            {status}{" "}
+            {waLink && (
+              <a className="link-underline" href={waLink} target="_blank" rel="noreferrer">
+                {t.guestbook.waFallback}
+              </a>
+            )}
           </p>
         )}
 

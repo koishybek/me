@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { site, aboutParagraphs } from "@/data/site";
+import { aboutParagraphs } from "@/data/site";
 import { useT } from "@/lib/useT";
 import { Reveal, Item, revealChild } from "@/components/motion-primitives";
 
@@ -40,19 +40,6 @@ export function About() {
                 <p className="text-[17px]">{p}</p>
               </Item>
             ))}
-            <Item variants={revealChild} className="md:col-span-2">
-              <p className="text-[15px] text-ink-soft">
-                {t.about.listening}{" "}
-                <a
-                  className="link-underline"
-                  href={site.playlistUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {t.about.playlist}
-                </a>
-              </p>
-            </Item>
           </div>
         </div>
       </Reveal>

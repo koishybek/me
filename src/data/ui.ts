@@ -45,7 +45,7 @@ type Dict = {
     soon: string;
   };
   experience: { title: string };
-  about: { title: string; listening: string; playlist: string };
+  about: { title: string };
   guestbook: {
     title: string;
     invite: string;
@@ -53,6 +53,8 @@ type Dict = {
     city: string;
     message: string;
     sign: string;
+    waHint: string;
+    waFallback: string;
     seeAll: string;
     allTitle: string;
     newestFirst: string;
@@ -106,14 +108,16 @@ const en: Dict = {
     soon: "Case study coming soon.",
   },
   experience: { title: "Experience" },
-  about: { title: "About", listening: "Currently listening:", playlist: "my playlist →" },
+  about: { title: "About" },
   guestbook: {
     title: "Guestbook",
-    invite: "Leave a note. Say where you're reading from.",
+    invite: "Leave a note. Say where you're reading from — it reaches me on WhatsApp.",
     name: "Your name",
     city: "City",
     message: "Your message…",
-    sign: "Sign",
+    sign: "Send",
+    waHint: "Opens WhatsApp with your note ready to send.",
+    waFallback: "WhatsApp did not open? Open it here.",
     seeAll: "See all →",
     allTitle: "Guestbook",
     newestFirst: "Every note, newest first.",
@@ -171,14 +175,16 @@ const ru: Dict = {
     soon: "Разбор скоро будет.",
   },
   experience: { title: "Опыт" },
-  about: { title: "Обо мне", listening: "Сейчас слушаю:", playlist: "мой плейлист →" },
+  about: { title: "Обо мне" },
   guestbook: {
     title: "Гостевая книга",
-    invite: "Оставьте запись. Напишите, откуда читаете.",
+    invite: "Оставьте запись. Напишите, откуда читаете — она придёт мне в WhatsApp.",
     name: "Ваше имя",
     city: "Город",
     message: "Ваше сообщение…",
     sign: "Отправить",
+    waHint: "Откроется WhatsApp с готовым сообщением.",
+    waFallback: "WhatsApp не открылся? Откройте здесь.",
     seeAll: "Все записи →",
     allTitle: "Гостевая книга",
     newestFirst: "Все записи, новые сверху.",

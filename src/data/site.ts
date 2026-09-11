@@ -13,7 +13,8 @@ export const site = {
   github: "https://github.com/koishybek",
   telegram: "https://t.me/mrolzz",
   cvPath: "/Olzhas_Koishybek_CV.pdf",
-  playlistUrl: "#",
+  /** Digits only, with country code — this is what wa.me expects. */
+  whatsapp: "77776291638",
 };
 
 export const experience: Localized<{ role: string; meta: string; lines: string[] }[]> = {
