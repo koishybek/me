@@ -1,15 +1,16 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { site } from "@/data/site";
-
-const links = [
-  { label: "Work", href: "/#work" },
-  { label: "Guestbook", href: "/#guestbook" },
-  { label: "About", href: "/#about" },
-  { label: "Contact", href: "/#contact" },
-];
+import { useT } from "@/lib/useT";
 
 export function Nav() {
+  const { t } = useT();
+  const links = [
+    { label: t.nav.work, href: "/#work" },
+    { label: t.nav.guestbook, href: "/#guestbook" },
+    { label: t.nav.about, href: "/#about" },
+    { label: t.nav.contact, href: "/#contact" },
+  ];
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -47,7 +48,7 @@ export function Nav() {
             </span>
           ))}
           <a href={site.cvPath} className="btn-filled ml-4" target="_blank" rel="noreferrer">
-            Download CV
+            {t.nav.cv}
           </a>
         </nav>
 
@@ -56,7 +57,7 @@ export function Nav() {
           className="text-[16px] underline underline-offset-[3px] md:hidden"
           onClick={() => setOpen((v) => !v)}
         >
-          {open ? "Close" : "Menu"}
+          {open ? t.nav.close : t.nav.menu}
         </button>
       </div>
 
@@ -73,8 +74,13 @@ export function Nav() {
                 {l.label}
               </a>
             ))}
-            <a href={site.cvPath} className="btn-filled mt-4 self-start" target="_blank" rel="noreferrer">
-              Download CV
+            <a
+              href={site.cvPath}
+              className="btn-filled mt-4 self-start"
+              target="_blank"
+              rel="noreferrer"
+            >
+              {t.nav.cv}
             </a>
           </div>
         </div>

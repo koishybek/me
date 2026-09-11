@@ -1,9 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { AnimatePresence, motion, useSpring } from "motion/react";
 import { useState } from "react";
-import { projects, featuredSlugs, type Project } from "@/data/projects";
+import { projects, featuredSlugs, oneLinerFor, type Project } from "@/data/projects";
 import { ProjectShot } from "@/components/ProjectShot";
 import { Reveal, Item, revealChild, useFinePointer } from "@/components/motion-primitives";
+import { useT } from "@/lib/useT";
 
 const order: Record<Project["status"], number> = {
   live: 0,
@@ -13,6 +14,8 @@ const order: Record<Project["status"], number> = {
 };
 
 export function MoreProjects() {
+  const { t, locale } = useT();
+  const line = (p: Project) => oneLinerFor(p, locale);
   const fine = useFinePointer();
   const [hovered, setHovered] = useState<Project | null>(null);
   const x = useSpring(0, { stiffness: 300, damping: 30 });
@@ -34,7 +37,7 @@ export function MoreProjects() {
     <section className="container-page py-20 md:py-24">
       <Reveal>
         <Item variants={revealChild}>
-          <h2 className="section-title">More projects</h2>
+          <h2 className="section-title">{t.work.more}</h2>
         </Item>
 
         <div className="mt-8 grid md:grid-cols-2 lg:grid-cols-3">
@@ -49,9 +52,9 @@ export function MoreProjects() {
                 onMouseMove={onMove}
               >
                 <h3 className="text-[17px] font-semibold">{p.name}</h3>
-                <p className="mt-1 text-[16px] text-ink-soft">{p.oneLiner}</p>
+                <p className="mt-1 text-[16px] text-ink-soft">{line(p)}</p>
                 <p className="mt-2 text-[14px] uppercase tracking-[0.08em] text-ink-soft">
-                  {p.status}
+                  {t.status[p.status]}
                 </p>
               </Link>
             </Item>

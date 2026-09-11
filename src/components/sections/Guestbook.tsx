@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { supabase } from "@/integrations/supabase/client";
 import { Reveal, Item, revealChild } from "@/components/motion-primitives";
+import { useT } from "@/lib/useT";
 
 export type Entry = {
   id: string;
@@ -56,6 +57,7 @@ export function useGuestbook(limit = 12) {
 }
 
 export function Guestbook() {
+  const { t } = useT();
   const { entries, reload } = useGuestbook(12);
   const [name, setName] = useState("");
   const [city, setCity] = useState("");
@@ -71,33 +73,43 @@ export function Guestbook() {
       setMessage("");
       return;
     }
-    const cleanName = name.replace(/<[^>]*>/g, "").trim().slice(0, 60);
-    const cleanMessage = message.replace(/<[^>]*>/g, "").trim().slice(0, 240);
+    const cleanName = name
+      .replace(/<[^>]*>/g, "")
+      .trim()
+      .slice(0, 60);
+    const cleanMessage = message
+      .replace(/<[^>]*>/g, "")
+      .trim()
+      .slice(0, 240);
     if (!cleanName || !cleanMessage) {
-      setStatus("Add your name and a short message.");
+      setStatus(t.guestbook.needFields);
       return;
     }
     const last = Number(localStorage.getItem("gb:last") ?? 0);
     if (Date.now() - last < 60_000) {
-      setStatus("One note per minute, please.");
+      setStatus(t.guestbook.tooSoon);
       return;
     }
     setBusy(true);
     const { error } = await supabase.from("guestbook").insert({
       name: cleanName,
-      city: city.replace(/<[^>]*>/g, "").trim().slice(0, 60) || null,
+      city:
+        city
+          .replace(/<[^>]*>/g, "")
+          .trim()
+          .slice(0, 60) || null,
       message: cleanMessage,
     });
     setBusy(false);
     if (error) {
-      setStatus("Couldn't save that. Try again.");
+      setStatus(t.guestbook.failed);
       return;
     }
     localStorage.setItem("gb:last", String(Date.now()));
     setName("");
     setCity("");
     setMessage("");
-    setStatus("Thanks for signing.");
+    setStatus(t.guestbook.thanks);
     void reload();
   };
 
@@ -108,12 +120,10 @@ export function Guestbook() {
     <section id="guestbook" className="container-page pb-20 md:pb-24">
       <Reveal>
         <Item variants={revealChild}>
-          <h2 className="section-title">Guestbook</h2>
+          <h2 className="section-title">{t.guestbook.title}</h2>
         </Item>
         <Item variants={revealChild}>
-          <p className="mt-2 text-[17px] text-ink-soft">
-            Leave a note. Say where you&apos;re reading from.
-          </p>
+          <p className="mt-2 text-[17px] text-ink-soft">{t.guestbook.invite}</p>
         </Item>
 
         <Item variants={revealChild}>
@@ -126,24 +136,24 @@ export function Guestbook() {
           >
             <input
               className={`${inputClass} md:max-w-[240px]`}
-              placeholder="Your name"
+              placeholder={t.guestbook.name}
               value={name}
               onChange={(e) => setName(e.target.value)}
-              aria-label="Your name"
+              aria-label={t.guestbook.name}
             />
             <input
               className={`${inputClass} md:max-w-[180px]`}
-              placeholder="City"
+              placeholder={t.guestbook.city}
               value={city}
               onChange={(e) => setCity(e.target.value)}
-              aria-label="Your city"
+              aria-label={t.guestbook.city}
             />
             <input
               className={inputClass}
-              placeholder="Your message…"
+              placeholder={t.guestbook.message}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              aria-label="Your message"
+              aria-label={t.guestbook.message}
             />
             <input
               tabIndex={-1}
@@ -155,7 +165,7 @@ export function Guestbook() {
               aria-hidden
             />
             <button type="submit" className="link-underline shrink-0 text-accent" disabled={busy}>
-              Sign
+              {t.guestbook.sign}
             </button>
           </form>
         </Item>
@@ -175,7 +185,7 @@ export function Guestbook() {
         {entries.length > 0 && (
           <Item variants={revealChild}>
             <Link to="/guestbook" className="link-underline text-accent">
-              See all →
+              {t.guestbook.seeAll}
             </Link>
           </Item>
         )}

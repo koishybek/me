@@ -1,19 +1,19 @@
 import { site } from "@/data/site";
 import { Reveal, Item, revealChild } from "@/components/motion-primitives";
+import { useT } from "@/lib/useT";
 
 export function SiteFooter() {
+  const { t } = useT();
   return (
     <footer id="contact" className="bg-paper-deep">
       <Reveal className="container-page py-20 md:py-24">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div>
             <Item variants={revealChild}>
-              <h2 className="section-title">Let&apos;s talk</h2>
+              <h2 className="section-title">{t.footer.title}</h2>
             </Item>
             <Item variants={revealChild}>
-              <p className="mt-2 text-[17px] text-ink-soft">
-                Open to full-time AI / LLM engineering roles.
-              </p>
+              <p className="mt-2 text-[17px] text-ink-soft">{t.footer.open}</p>
             </Item>
             <Item variants={revealChild}>
               <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-[16px]">
@@ -33,7 +33,7 @@ export function SiteFooter() {
           </div>
           <Item variants={revealChild}>
             <a href={site.cvPath} className="btn-filled" target="_blank" rel="noreferrer">
-              Download CV
+              {t.nav.cv}
             </a>
           </Item>
         </div>

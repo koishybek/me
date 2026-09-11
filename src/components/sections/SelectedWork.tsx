@@ -1,10 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
-import { projects, featuredSlugs } from "@/data/projects";
+import { projects, featuredSlugs, oneLinerFor, type Project } from "@/data/projects";
 import { ProjectShot } from "@/components/ProjectShot";
 import { Reveal, Item, revealChild, EASE } from "@/components/motion-primitives";
+import { useT } from "@/lib/useT";
 
 export function SelectedWork() {
+  const { t, locale } = useT();
+  const line = (p: Project) => oneLinerFor(p, locale);
   const featured = featuredSlugs
     .map((slug) => projects.find((p) => p.slug === slug))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
@@ -13,7 +16,7 @@ export function SelectedWork() {
     <section id="work" className="bg-paper-deep py-20 md:py-24">
       <Reveal className="container-page">
         <Item variants={revealChild}>
-          <h2 className="section-title">Selected work</h2>
+          <h2 className="section-title">{t.work.selected}</h2>
         </Item>
 
         <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -42,7 +45,7 @@ export function SelectedWork() {
                     </motion.div>
                   </motion.div>
                   <h3 className="mt-4 text-[22px] font-semibold">{p.name}</h3>
-                  <p className="mt-1 text-[16px] text-ink-soft">{p.oneLiner}</p>
+                  <p className="mt-1 text-[16px] text-ink-soft">{line(p)}</p>
                   <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[14px] text-ink-soft">
                     {p.stack.map((s) => (
                       <span key={s}>{s}</span>
@@ -56,7 +59,7 @@ export function SelectedWork() {
 
         <Item variants={revealChild}>
           <Link to="/work" className="link-underline mt-8 inline-block text-accent">
-            All projects →
+            {t.work.allProjects}
           </Link>
         </Item>
       </Reveal>

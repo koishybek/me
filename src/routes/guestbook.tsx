@@ -4,6 +4,7 @@ import { Grain } from "@/components/Grain";
 import { SiteFooter } from "@/components/SiteFooter";
 import { GuestbookCard, useGuestbook } from "@/components/sections/Guestbook";
 import { Reveal, Item, revealChild } from "@/components/motion-primitives";
+import { useT } from "@/lib/useT";
 
 export const Route = createFileRoute("/guestbook")({
   head: () => ({
@@ -23,6 +24,7 @@ export const Route = createFileRoute("/guestbook")({
 });
 
 function GuestbookPage() {
+  const { t } = useT();
   const { entries } = useGuestbook(200);
 
   return (
@@ -31,14 +33,14 @@ function GuestbookPage() {
       <Nav />
       <main className="container-page py-16">
         <Link to="/" className="link-underline text-[16px]">
-          ← Home
+          {t.guestbook.home}
         </Link>
         <Reveal className="mt-8">
           <Item variants={revealChild}>
-            <h1 className="section-title">Guestbook</h1>
+            <h1 className="section-title">{t.guestbook.allTitle}</h1>
           </Item>
           <Item variants={revealChild}>
-            <p className="mt-2 text-[17px] text-ink-soft">Every note, newest first.</p>
+            <p className="mt-2 text-[17px] text-ink-soft">{t.guestbook.newestFirst}</p>
           </Item>
 
           <div className="mt-8 flex flex-wrap gap-4">
@@ -46,7 +48,7 @@ function GuestbookPage() {
               <GuestbookCard key={e.id} e={e} />
             ))}
             {entries.length === 0 && (
-              <p className="text-[16px] text-ink-soft">No notes yet — be the first.</p>
+              <p className="text-[16px] text-ink-soft">{t.guestbook.empty}</p>
             )}
           </div>
         </Reveal>

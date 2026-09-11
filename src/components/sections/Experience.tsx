@@ -1,16 +1,18 @@
 import { experience, recognition } from "@/data/site";
+import { useT } from "@/lib/useT";
 import { Reveal, Item, revealChild } from "@/components/motion-primitives";
 
 export function Experience() {
+  const { t, locale } = useT();
   return (
     <section className="container-page pb-20 md:pb-24">
       <Reveal>
         <Item variants={revealChild}>
-          <h2 className="section-title">Experience</h2>
+          <h2 className="section-title">{t.experience.title}</h2>
         </Item>
 
         <div className="mt-8">
-          {experience.map((e) => (
+          {experience[locale].map((e) => (
             <Item
               key={e.role}
               variants={revealChild}
@@ -30,7 +32,7 @@ export function Experience() {
         </div>
 
         <Item variants={revealChild}>
-          <p className="mt-6 text-[15px] text-ink-soft">{recognition.join(" · ")}</p>
+          <p className="mt-6 text-[15px] text-ink-soft">{recognition[locale].join(" · ")}</p>
         </Item>
       </Reveal>
     </section>

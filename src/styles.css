@@ -1,4 +1,5 @@
 @import "tailwindcss" source(none);
+@import "./fonts.css";
 @source "../src";
 
 /*
@@ -27,8 +28,10 @@
   --radius-photo: 24px;
   --radius-input: 8px;
 
-  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
+  /* Instrument Sans/Serif carry no Cyrillic, so the Russian site falls through
+     per glyph to Golos Text / Playfair Display. Latin is unaffected. */
+  --font-sans: "Instrument Sans", "Golos Text", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", "Playfair Display", Georgia, serif;
   --font-hand: "Caveat", cursive;
 }
 
@@ -124,5 +127,15 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  /* Safety net. Reveals start at opacity 0 and are brought in by an observer;
+     if that never runs — reduced motion, a failed hydration, no JS — the page
+     would stay invisible. These win over the inline styles motion writes. */
+  [data-reveal],
+  [data-reveal] * {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
   }
 }

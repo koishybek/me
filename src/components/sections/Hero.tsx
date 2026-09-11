@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { useState } from "react";
 import { EASE, usePrefersReducedMotion } from "@/components/motion-primitives";
+import { useT } from "@/lib/useT";
 
 const line = (delay: number, reduced: boolean) => ({
   initial: reduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 },
@@ -31,6 +32,7 @@ function PencilCircle({ reduced }: { reduced: boolean }) {
 }
 
 export function Hero() {
+  const { t } = useT();
   const reduced = usePrefersReducedMotion();
   const [portraitOk, setPortraitOk] = useState(true);
 
@@ -38,34 +40,32 @@ export function Hero() {
     <section className="container-page grid min-h-[82vh] items-center gap-12 py-16 md:grid-cols-[1.15fr_0.85fr] md:gap-16 md:py-0">
       <div className="order-1">
         <motion.p {...line(0, reduced)} className="text-[16px] text-ink-soft">
-          AI / LLM Engineer · Almaty
+          {t.hero.kicker}
         </motion.p>
 
         <h1 className="mt-4 text-[40px] font-semibold leading-[1.08] tracking-[-0.02em] md:text-[64px]">
           <motion.span {...line(0.08, reduced)} className="block">
-            I build AI systems
+            {t.hero.line1}
           </motion.span>
           <motion.span {...line(0.16, reduced)} className="block">
-            that actually{" "}
+            {t.hero.line2}{" "}
             <span className="relative inline-block px-2">
-              <span className="font-serif italic text-accent">ship.</span>
+              <span className="font-serif italic text-accent">{t.hero.accent}</span>
               <PencilCircle reduced={reduced} />
             </span>
           </motion.span>
         </h1>
 
         <motion.p {...line(0.24, reduced)} className="mt-6 max-w-[540px] text-[18px] text-ink-soft">
-          Two years of production experience — RAG pipelines, LLM integration, IoT anomaly
-          detection and the apps people use on top of them. Currently a third-year CS student at
-          KBTU, open to full-time roles.
+          {t.hero.lede}
         </motion.p>
 
         <motion.div {...line(0.32, reduced)} className="mt-8 flex flex-wrap items-center gap-6">
           <a href="#work" className="btn-filled">
-            See my work
+            {t.hero.primary}
           </a>
           <a href="#contact" className="link-underline text-accent">
-            Get in touch →
+            {t.hero.secondary}
           </a>
         </motion.div>
       </div>

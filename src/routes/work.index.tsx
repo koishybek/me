@@ -3,15 +3,11 @@ import { useState } from "react";
 import { Nav } from "@/components/Nav";
 import { Grain } from "@/components/Grain";
 import { SiteFooter } from "@/components/SiteFooter";
-import { projects, type Project } from "@/data/projects";
+import { projects, oneLinerFor, type Project } from "@/data/projects";
 import { Reveal, Item, revealChild } from "@/components/motion-primitives";
+import { useT } from "@/lib/useT";
 
-const filters = [
-  { label: "All", value: "all" },
-  { label: "Commercial", value: "commercial" },
-  { label: "Products", value: "product" },
-  { label: "Hackathons", value: "hackathon" },
-] as const;
+const filterValues = ["all", "commercial", "product", "hackathon"] as const;
 
 export const Route = createFileRoute("/work/")({
   head: () => ({
@@ -35,7 +31,9 @@ export const Route = createFileRoute("/work/")({
 });
 
 function WorkIndex() {
-  const [filter, setFilter] = useState<(typeof filters)[number]["value"]>("all");
+  const { t, locale } = useT();
+  const line = (p: Project) => oneLinerFor(p, locale);
+  const [filter, setFilter] = useState<(typeof filterValues)[number]>("all");
   const list: Project[] =
     filter === "all" ? projects : projects.filter((p) => p.category === filter);
 
@@ -46,23 +44,23 @@ function WorkIndex() {
       <main className="container-page py-16">
         <Reveal>
           <Item variants={revealChild}>
-            <h1 className="section-title">All work</h1>
+            <h1 className="section-title">{t.work.all}</h1>
           </Item>
 
           <Item variants={revealChild}>
             <div className="mt-6 flex flex-wrap gap-6 text-[16px]">
-              {filters.map((f) => (
+              {filterValues.map((value) => (
                 <button
-                  key={f.value}
+                  key={value}
                   type="button"
-                  onClick={() => setFilter(f.value)}
+                  onClick={() => setFilter(value)}
                   className={
-                    filter === f.value
+                    filter === value
                       ? "underline decoration-1 underline-offset-[3px]"
                       : "text-ink-soft transition-colors hover:text-accent"
                   }
                 >
-                  {f.label}
+                  {t.work.filters[value]}
                 </button>
               ))}
             </div>
@@ -77,9 +75,9 @@ function WorkIndex() {
                   className="hairline-b flex flex-col gap-1 px-2 py-5 transition-colors duration-300 hover:bg-paper-deep md:flex-row md:items-baseline md:justify-between md:gap-8"
                 >
                   <span className="text-[18px] font-semibold">{p.name}</span>
-                  <span className="text-[16px] text-ink-soft md:flex-1">{p.oneLiner}</span>
+                  <span className="text-[16px] text-ink-soft md:flex-1">{line(p)}</span>
                   <span className="text-[14px] uppercase tracking-[0.08em] text-ink-soft">
-                    {p.year} · {p.status}
+                    {p.year} · {t.status[p.status]}
                   </span>
                 </Link>
               </Item>

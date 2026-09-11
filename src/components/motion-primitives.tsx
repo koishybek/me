@@ -47,13 +47,20 @@ export function Reveal({
   as?: "div" | "section";
 }) {
   const Comp = as === "section" ? motion.section : motion.div;
+  const reduced = usePrefersReducedMotion();
   return (
     <Comp
+      // data-reveal is the hook for the reduced-motion safety net in styles.css:
+      // these subtrees start at opacity 0, so if the observer never runs they
+      // must be forced visible rather than left blank.
+      data-reveal=""
       className={className}
       variants={revealParent}
-      initial="hidden"
+      initial={reduced ? "show" : "hidden"}
       whileInView="show"
-      viewport={{ once: true, amount: 0.25 }}
+      // A large negative-free margin means a section that is already on screen
+      // at load counts as in view immediately, instead of waiting for a scroll.
+      viewport={{ once: true, amount: 0.15, margin: "0px 0px -10% 0px" }}
     >
       {children}
     </Comp>
