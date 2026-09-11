@@ -1,24 +1,45 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Nav } from "@/components/Nav";
+import { Grain } from "@/components/Grain";
+import { SiteFooter } from "@/components/SiteFooter";
+import { Hero } from "@/components/sections/Hero";
+import { SelectedWork } from "@/components/sections/SelectedWork";
+import { MoreProjects } from "@/components/sections/MoreProjects";
+import { Experience } from "@/components/sections/Experience";
+import { Guestbook } from "@/components/sections/Guestbook";
+import { About } from "@/components/sections/About";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const description =
+  "Two years of production experience — RAG pipelines, LLM integration, IoT anomaly detection and the apps people use on top of them. Almaty-based, open to full-time roles.";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Olzhas Koishybek — AI / LLM Engineer" },
+      { name: "description", content: description },
+      { property: "og:title", content: "Olzhas Koishybek — AI / LLM Engineer" },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <Grain />
+      <Nav />
+      <main>
+        <Hero />
+        <SelectedWork />
+        <MoreProjects />
+        <Experience />
+        <Guestbook />
+        <About />
+      </main>
+      <SiteFooter />
+    </>
   );
 }
