@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { AnimatePresence, motion, useSpring } from "motion/react";
 import { useState } from "react";
-import { projects, featuredSlugs, oneLinerFor, type Project } from "@/data/projects";
+import { projects, featuredSlugs, oneLinerFor, displayHost, type Project } from "@/data/projects";
 import { ProjectShot } from "@/components/ProjectShot";
 import { Reveal, Item, revealChild, useFinePointer } from "@/components/motion-primitives";
 import { useT } from "@/lib/useT";
@@ -53,8 +53,15 @@ export function MoreProjects() {
               >
                 <h3 className="text-[17px] font-semibold">{p.name}</h3>
                 <p className="mt-1 text-[16px] text-ink-soft">{line(p)}</p>
-                <p className="mt-2 text-[14px] uppercase tracking-[0.08em] text-ink-soft">
-                  {t.status[p.status]}
+                <p className="mt-2 flex flex-wrap items-baseline gap-x-3 text-[14px]">
+                  <span className="uppercase tracking-[0.08em] text-ink-soft">
+                    {t.status[p.status]}
+                  </span>
+                  {p.url && (
+                    <span className="font-medium text-accent-ink">
+                      {displayHost(p.url)} <span aria-hidden>↗</span>
+                    </span>
+                  )}
                 </p>
               </Link>
             </Item>

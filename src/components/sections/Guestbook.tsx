@@ -164,7 +164,11 @@ export function Guestbook() {
               className="hidden"
               aria-hidden
             />
-            <button type="submit" className="link-underline shrink-0 text-accent-ink" disabled={busy}>
+            <button
+              type="submit"
+              className="link-underline shrink-0 text-accent-ink"
+              disabled={busy}
+            >
               {t.guestbook.sign}
             </button>
           </form>

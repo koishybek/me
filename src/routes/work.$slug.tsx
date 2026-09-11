@@ -4,7 +4,7 @@ import { Nav } from "@/components/Nav";
 import { Grain } from "@/components/Grain";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ProjectShot } from "@/components/ProjectShot";
-import { projects, getProject, oneLinerFor as line } from "@/data/projects";
+import { projects, getProject, oneLinerFor as line, displayHost } from "@/data/projects";
 import { SITE_URL } from "@/data/site";
 import { caseBodies } from "@/data/case-bodies";
 import { Reveal, Item, revealChild } from "@/components/motion-primitives";
@@ -67,10 +67,52 @@ function WorkDetail() {
 
           <motion.div
             layoutId={`shot-${project.slug}`}
-            className="mt-8 aspect-[16/9] overflow-hidden rounded-[var(--radius-card)] border border-hairline"
+            className="relative mt-8 aspect-[16/9] overflow-hidden rounded-[var(--radius-card)] border border-hairline"
           >
-            <ProjectShot project={project} eager />
+            {project.url ? (
+              // The screenshot is the most obvious thing to click, so make it the
+              // link, and put the address on it so it reads as one.
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noreferrer"
+                className="group block h-full w-full"
+                aria-label={`${t.work.openLive}: ${displayHost(project.url)}`}
+              >
+                <ProjectShot project={project} eager />
+                <span className="url-chip absolute bottom-4 left-4 group-hover:text-accent-ink">
+                  {displayHost(project.url)}
+                  <span aria-hidden>↗</span>
+                </span>
+              </a>
+            ) : (
+              <ProjectShot project={project} eager />
+            )}
           </motion.div>
+
+          {(project.url || project.repo) && (
+            <Item variants={revealChild}>
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                {project.url && (
+                  <a
+                    className="btn-filled btn-filled-lg"
+                    href={project.url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {t.work.openLive}
+                    <span aria-hidden>↗</span>
+                  </a>
+                )}
+                {project.repo && (
+                  <a className="btn-outline" href={project.repo} target="_blank" rel="noreferrer">
+                    {t.work.viewCode}
+                    <span aria-hidden>↗</span>
+                  </a>
+                )}
+              </div>
+            </Item>
+          )}
 
           {project.gallery?.length ? (
             <div className="mt-6 flex flex-col gap-6">
@@ -96,23 +138,6 @@ function WorkDetail() {
                 <dt className="text-ink-soft">{t.work.status}</dt>
                 <dd>{t.status[project.status]}</dd>
               </dl>
-              <div className="mt-4 flex flex-wrap gap-6">
-                {project.url && (
-                  <a className="link-underline" href={project.url} target="_blank" rel="noreferrer">
-                    {t.work.visit}
-                  </a>
-                )}
-                {project.repo && (
-                  <a
-                    className="link-underline"
-                    href={project.repo}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {t.work.repo}
-                  </a>
-                )}
-              </div>
               {project.metric && <p className="mt-4 text-[16px] text-ink-soft">{project.metric}</p>}
             </Item>
 

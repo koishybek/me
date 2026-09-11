@@ -55,7 +55,9 @@ for (const block of blocks) {
   if (!family || !src) continue;
 
   const slug = `${family.toLowerCase().replace(/\s+/g, "-")}-${style}-${weight.replace(/\s+/g, "_")}-${subset}.woff2`;
-  const bytes = Buffer.from(await fetch(src, { headers: { "User-Agent": UA } }).then((r) => r.arrayBuffer()));
+  const bytes = Buffer.from(
+    await fetch(src, { headers: { "User-Agent": UA } }).then((r) => r.arrayBuffer()),
+  );
   await writeFile(join(FONT_DIR, slug), bytes);
   saved += bytes.length;
 
@@ -74,4 +76,6 @@ for (const block of blocks) {
 }
 
 await writeFile(join(ROOT, "src", "fonts.css"), out.join("\n"), "utf8");
-console.log(`\nTotal ${(saved / 1024).toFixed(1)} KB across ${out.filter((l) => l === "@font-face {").length} faces.`);
+console.log(
+  `\nTotal ${(saved / 1024).toFixed(1)} KB across ${out.filter((l) => l === "@font-face {").length} faces.`,
+);

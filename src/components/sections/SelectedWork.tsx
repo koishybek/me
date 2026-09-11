@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
-import { projects, featuredSlugs, oneLinerFor, type Project } from "@/data/projects";
+import { projects, featuredSlugs, oneLinerFor, displayHost, type Project } from "@/data/projects";
 import { ProjectShot } from "@/components/ProjectShot";
 import { Reveal, Item, revealChild, EASE } from "@/components/motion-primitives";
 import { useT } from "@/lib/useT";
@@ -51,6 +51,11 @@ export function SelectedWork() {
                       <span key={s}>{s}</span>
                     ))}
                   </div>
+                  {p.url && (
+                    <p className="mt-3 text-[14px] font-medium text-accent-ink">
+                      {displayHost(p.url)} <span aria-hidden>↗</span>
+                    </p>
+                  )}
                 </Link>
               </motion.div>
             </Item>

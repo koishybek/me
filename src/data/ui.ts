@@ -39,6 +39,9 @@ type Dict = {
     status: string;
     visit: string;
     repo: string;
+    openLive: string;
+    viewCode: string;
+    liveAt: string;
     soon: string;
   };
   experience: { title: string };
@@ -97,6 +100,9 @@ const en: Dict = {
     status: "Status",
     visit: "Visit →",
     repo: "Repo →",
+    openLive: "Open live site",
+    viewCode: "View the code",
+    liveAt: "Live at",
     soon: "Case study coming soon.",
   },
   experience: { title: "Experience" },
@@ -159,6 +165,9 @@ const ru: Dict = {
     status: "Статус",
     visit: "Открыть →",
     repo: "Репозиторий →",
+    openLive: "Открыть сайт",
+    viewCode: "Посмотреть код",
+    liveAt: "Работает на",
     soon: "Разбор скоро будет.",
   },
   experience: { title: "Опыт" },

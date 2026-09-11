@@ -110,6 +110,7 @@ export const projects: Project[] = [
     status: "prototype",
     category: "product",
     url: "https://zovu.pages.dev/",
+    repo: "https://github.com/koishybek/zovulast",
   },
   {
     imageUrl: "/shots/omnify.jpg",
@@ -167,6 +168,7 @@ export const projects: Project[] = [
     status: "prototype",
     category: "product",
     url: "https://sololeveling-amber.vercel.app/",
+    repo: "https://github.com/koishybek/sololeveling",
   },
   {
     imageUrl: "/shots/k0bi.jpg",
@@ -193,6 +195,7 @@ export const projects: Project[] = [
     status: "live",
     category: "commercial",
     url: "https://metrix-eight-beta.vercel.app/",
+    repo: "https://github.com/koishybek/metrix",
   },
   {
     imageUrl: "/shots/ai-resume.jpg",
@@ -220,6 +223,7 @@ export const projects: Project[] = [
     status: "live",
     category: "commercial",
     url: "https://axion-group-umber.vercel.app/",
+    repo: "https://github.com/koishybek/AxionGroup",
   },
   {
     imageUrl: "/shots/dramify.jpg",
@@ -233,6 +237,7 @@ export const projects: Project[] = [
     status: "live",
     category: "commercial",
     url: "https://www.dramifystudio.com/",
+    repo: "https://github.com/koishybek/Dramify",
   },
   {
     imageUrl: "/shots/janjurek.jpg",
@@ -246,6 +251,7 @@ export const projects: Project[] = [
     status: "live",
     category: "commercial",
     url: "https://janjurek.kz/",
+    repo: "https://github.com/koishybek/janjurek",
   },
   {
     slug: "auction",
@@ -258,6 +264,7 @@ export const projects: Project[] = [
     stack: ["TypeScript"],
     status: "private",
     category: "commercial",
+    repo: "https://github.com/koishybek/auction",
   },
   {
     slug: "kompra-mcp",
@@ -342,3 +349,10 @@ export const getProject = (slug: string) => projects.find((p) => p.slug === slug
 /** The one-liner in the reader's language, falling back to the English source. */
 export const oneLinerFor = (p: Project, locale: "en" | "ru") =>
   locale === "ru" ? (p.oneLinerRu ?? p.oneLiner) : p.oneLiner;
+
+/** The readable part of a url: no scheme, no "www.", no trailing slash. */
+export const displayHost = (url: string) =>
+  url
+    .replace(/^https?:\/\//, "")
+    .replace(/^www\./, "")
+    .replace(/\/$/, "");

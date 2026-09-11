@@ -41,7 +41,10 @@ export function Nav() {
         <nav className="hidden items-center gap-4 md:flex">
           {links.map((l, i) => (
             <span key={l.label} className="flex items-center gap-4">
-              <a href={l.href} className="text-[16px] text-ink transition-colors hover:text-accent-ink">
+              <a
+                href={l.href}
+                className="text-[16px] text-ink transition-colors hover:text-accent-ink"
+              >
                 {l.label}
               </a>
               {i < links.length - 1 && <span className="text-ink-soft">·</span>}

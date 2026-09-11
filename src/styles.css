@@ -46,7 +46,7 @@
   --accent-hover: #a9573d;
   /* Same hue, darkened for text and button labels: #c0664a is 3.62:1 on paper
      and 4.01:1 behind white, both under AA. Decorative accent stays #c0664a. */
-  --accent-ink: #a9573d;
+  --accent-ink: #9e5138;
   --pencil: #8b8378;
 }
 
@@ -126,6 +126,50 @@
     background: #974c34;
     transform: translateY(-1px);
   }
+}
+
+@utility btn-filled-lg {
+  gap: 8px;
+  padding: 14px 24px;
+  font-size: 17px;
+}
+
+@utility btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--hairline);
+  color: var(--ink);
+  background: transparent;
+  padding: 12px 20px;
+  border-radius: var(--radius-input);
+  font-size: 16px;
+  font-weight: 500;
+  transition:
+    border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  &:hover {
+    border-color: var(--accent-ink);
+    color: var(--accent-ink);
+    transform: translateY(-1px);
+  }
+}
+
+/* The live-site address shown over a project screenshot. */
+@utility url-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  transition: color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
