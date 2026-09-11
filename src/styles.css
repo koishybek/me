@@ -15,6 +15,7 @@
   --color-hairline: var(--hairline);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
   --color-pencil: var(--pencil);
 
   --color-background: var(--paper);
@@ -39,10 +40,13 @@
   --paper: #f6f3ec;
   --paper-deep: #eee9de;
   --ink: #2a2825;
-  --ink-soft: #7a756c;
+  --ink-soft: #6b665d;
   --hairline: rgba(42, 40, 37, 0.14);
   --accent: #c0664a;
   --accent-hover: #a9573d;
+  /* Same hue, darkened for text and button labels: #c0664a is 3.62:1 on paper
+     and 4.01:1 behind white, both under AA. Decorative accent stays #c0664a. */
+  --accent-ink: #a9573d;
   --pencil: #8b8378;
 }
 
@@ -109,7 +113,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--accent);
+  background: var(--accent-ink);
   color: #fff;
   padding: 12px 20px;
   border-radius: var(--radius-input);
@@ -119,7 +123,7 @@
     background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
   &:hover {
-    background: var(--accent-hover);
+    background: #974c34;
     transform: translateY(-1px);
   }
 }

@@ -57,7 +57,7 @@ function WorkIndex() {
                   className={
                     filter === value
                       ? "underline decoration-1 underline-offset-[3px]"
-                      : "text-ink-soft transition-colors hover:text-accent"
+                      : "text-ink-soft transition-colors hover:text-accent-ink"
                   }
                 >
                   {t.work.filters[value]}

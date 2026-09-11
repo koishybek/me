@@ -50,7 +50,7 @@ export function Hero() {
           <motion.span {...line(0.16, reduced)} className="block">
             {t.hero.line2}{" "}
             <span className="relative inline-block px-2">
-              <span className="font-serif italic text-accent">{t.hero.accent}</span>
+              <span className="font-serif italic text-accent-ink">{t.hero.accent}</span>
               <PencilCircle reduced={reduced} />
             </span>
           </motion.span>
@@ -64,7 +64,7 @@ export function Hero() {
           <a href="#work" className="btn-filled">
             {t.hero.primary}
           </a>
-          <a href="#contact" className="link-underline text-accent">
+          <a href="#contact" className="link-underline text-accent-ink">
             {t.hero.secondary}
           </a>
         </motion.div>

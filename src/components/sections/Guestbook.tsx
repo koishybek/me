@@ -164,7 +164,7 @@ export function Guestbook() {
               className="hidden"
               aria-hidden
             />
-            <button type="submit" className="link-underline shrink-0 text-accent" disabled={busy}>
+            <button type="submit" className="link-underline shrink-0 text-accent-ink" disabled={busy}>
               {t.guestbook.sign}
             </button>
           </form>
@@ -184,7 +184,7 @@ export function Guestbook() {
 
         {entries.length > 0 && (
           <Item variants={revealChild}>
-            <Link to="/guestbook" className="link-underline text-accent">
+            <Link to="/guestbook" className="link-underline text-accent-ink">
               {t.guestbook.seeAll}
             </Link>
           </Item>

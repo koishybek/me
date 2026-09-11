@@ -58,7 +58,7 @@ export function SelectedWork() {
         </div>
 
         <Item variants={revealChild}>
-          <Link to="/work" className="link-underline mt-8 inline-block text-accent">
+          <Link to="/work" className="link-underline mt-8 inline-block text-accent-ink">
             {t.work.allProjects}
           </Link>
         </Item>
