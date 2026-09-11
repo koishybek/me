@@ -30,6 +30,8 @@ export const Route = createFileRoute("/work/$slug")({
 
 function WorkDetail() {
   const project = Route.useLoaderData();
+  const { locale } = Route.useRouteContext();
+  const body = project.body?.[locale];
   const index = projects.findIndex((p) => p.slug === project.slug);
   const prev = projects[index - 1];
   const next = projects[index + 1];
@@ -88,10 +90,12 @@ function WorkDetail() {
             </Item>
 
             <Item variants={revealChild} className="space-y-4 text-[17px]">
-              {project.body?.length ? (
-                project.body.map((p) => <p key={p}>{p}</p>)
+              {body?.length ? (
+                body.map((p) => <p key={p}>{p}</p>)
               ) : (
-                <p className="text-ink-soft">Case study coming soon.</p>
+                <p className="text-ink-soft">
+                  {locale === "ru" ? "Разбор скоро будет." : "Case study coming soon."}
+                </p>
               )}
             </Item>
           </div>
