@@ -1,6 +1,6 @@
 import type { Localized } from "./projects";
 
-export const SITE_URL = "https://display-snapshot-dupe.lovable.app";
+export const SITE_URL = "https://koishybek.me";
 
 export const SITE_DESCRIPTION =
   "AI / LLM engineer in Almaty. Two years of production work — RAG pipelines, LLM integration, IoT anomaly detection, and the apps people use on top of them.";
