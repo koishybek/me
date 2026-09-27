@@ -7,89 +7,38 @@ export const SITE_DESCRIPTION =
 
 export const site = {
   name: "Olzhas Koishybek",
+  /** Lowercase wordmark in the header. */
+  mark: "olzhas koishybek",
   role: "AI / LLM Engineer",
   city: "Almaty",
   email: "koishybek.o@gmail.com",
   github: "https://github.com/koishybek",
   telegram: "https://t.me/mrolzz",
+  telegramHandle: "@mrolzz",
+  /** Shown as written; the tel: link uses the digits below. */
+  phone: "+7 777 629 16 38",
   cvPath: "/Olzhas_Koishybek_CV.pdf",
-  /** Digits only, with country code — this is what wa.me expects. */
+  /** Digits only, with country code — this is what wa.me and tel: expect. */
   whatsapp: "77776291638",
 };
 
-export const experience: Localized<{ role: string; meta: string; lines: string[] }[]> = {
-  en: [
-    {
-      role: "AI Engineer",
-      meta: "Ozen · Feb–Aug 2026",
-      lines: [
-        "Built the model-integration layer of a live music-generation pipeline (6+ models, RAG, LLM-as-judge).",
-        "Scaled the corpus 51\u00d7.",
-      ],
-    },
-    {
-      role: "Data & Automation Engineer",
-      meta: "IoT-Exponenta · Oct 2024–Mar 2026",
-      lines: [
-        "Anomaly detection over 2M+ telemetry records from ~15,000 devices, ~92% accuracy.",
-        "Cut manual data QA by ~40%.",
-      ],
-    },
-    {
-      role: "Independent AI Developer",
-      meta: "Aug 2026–now",
-      lines: ["AI automation and web apps for small businesses in Kazakhstan."],
-    },
-  ],
-  ru: [
-    {
-      role: "AI-инженер",
-      meta: "Ozen · февраль–август 2026",
-      lines: [
-        "Построил слой интеграции моделей в живом пайплайне генерации музыки (6+ моделей, RAG, LLM-судья).",
-        "Увеличил корпус в 51 раз.",
-      ],
-    },
-    {
-      role: "Инженер по данным и автоматизации",
-      meta: "IoT-Exponenta · октябрь 2024 – март 2026",
-      lines: [
-        "Поиск аномалий по 2 000 000+ записей телеметрии с ~15 000 устройств, точность ~92%.",
-        "Сократил ручную проверку данных примерно на 40%.",
-      ],
-    },
-    {
-      role: "Независимый AI-разработчик",
-      meta: "с августа 2026",
-      lines: ["ИИ-автоматизация и веб-приложения для малого бизнеса в Казахстане."],
-    },
-  ],
-};
-
-export const recognition: Localized<string[]> = {
-  en: [
-    "Winner — Higgsfield Applications Contest ($5,000)",
-    "3rd of 300 — MentoriaHUB",
-    "3rd of 120 — Halyk OIY",
-    "4th of 300 — AgroHackathon",
-  ],
-  ru: [
-    "Победитель — Higgsfield Applications Contest ($5 000)",
-    "3-е место из 300 — MentoriaHUB",
-    "3-е место из 120 — Halyk OIY",
-    "4-е место из 300 — AgroHackathon",
-  ],
-};
-
-export const aboutParagraphs: Localized<string[]> = {
-  en: [
-    "I'm a third-year Computer Science student at KBTU, where I'm building a strong foundation in CS and solving real problems alongside it.",
-    "I spent two years in the US — first on a FLEX exchange program, then on Work & Travel. It taught me to be independent, open-minded and comfortable in new environments.",
-    "I speak Kazakh, Russian and English. I enjoy building things people actually use — whether it's an AI tool, a web app or something that makes everyday work a bit easier.",
-  ],
-  ru: [
-    "Учусь на третьем курсе КБТУ по компьютерным наукам — собираю крепкую базу и параллельно решаю настоящие задачи.",
-    "Два года прожил в США: сначала по обмену FLEX, потом по Work & Travel. Это научило меня самостоятельности, открытости и спокойствию в незнакомой среде.",
-    "Говорю на казахском, русском и английском. Люблю делать вещи, которыми действительно пользуются, — ИИ-инструмент, веб-приложение или просто то, что немного облегчает ежедневную работу.",
-  ],
+/** First screen: the name, then two short paragraphs. */
+export const intro: Localized<{ first: string; last: string; lines: string[] }> = {
+  en: {
+    first: "Olzhas",
+    last: "Koishybek",
+    lines: [
+      "AI / LLM engineer in Almaty with two years of production work — RAG pipelines, model integration, anomaly detection, and the apps people use on top of them.",
+      "I take products from brief to production: data, backend and interface. Third-year CS student at KBTU, open to full-time roles.",
+    ],
+  },
+  // The name stays in Latin on the Russian site too — that is how it is spelled everywhere else.
+  ru: {
+    first: "Olzhas",
+    last: "Koishybek",
+    lines: [
+      "AI / LLM-инженер из Алматы, два года в продакшене — RAG-пайплайны, интеграция моделей, поиск аномалий и приложения, которыми поверх этого пользуются люди.",
+      "Довожу продукты от брифа до продакшена: данные, бэкенд и интерфейс. Третий курс КБТУ, открыт к работе на фултайм.",
+    ],
+  },
 };

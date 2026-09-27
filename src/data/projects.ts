@@ -342,7 +342,11 @@ export const projects: Project[] = [
   },
 ];
 
-export const featuredSlugs = ["qulture", "caspianpulse", "metrix-montazh"] as const;
+export const FILTERS = ["all", "commercial", "product", "hackathon"] as const;
+export type Filter = (typeof FILTERS)[number];
+
+export const filterProjects = (list: Project[], filter: Filter) =>
+  filter === "all" ? list : list.filter((p) => p.category === filter);
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
 

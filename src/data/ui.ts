@@ -1,51 +1,63 @@
 /**
- * Every visible string that is not project data.
+ * Every visible string that is not project or timeline data.
  *
- * Project names, one-liners and case-study bodies live in src/data/projects.ts;
- * this file is the surrounding interface. Keys are grouped by where they appear.
+ * Project names, one-liners and case-study bodies live in src/data/projects.ts,
+ * the career in src/data/timeline.ts; this file is the surrounding interface.
  */
 import type { Locale } from "@/lib/locale";
 import type { Project } from "@/data/projects";
 
 type Dict = {
   nav: {
-    work: string;
-    guestbook: string;
     about: string;
-    contact: string;
+    experience: string;
+    work: string;
+    contacts: string;
+    guestbook: string;
     cv: string;
     menu: string;
     close: string;
+    home: string;
+    language: string;
   };
-  hero: {
-    kicker: string;
-    line1: string;
-    line2: string;
-    accent: string;
-    lede: string;
-    primary: string;
-    secondary: string;
+  stage: {
+    getInTouch: string;
+    cv: string;
+    details: string;
+    experience: string;
+    scroll: string;
+    now: string;
+    related: string;
+    close: string;
+    openDetails: string;
+    goTo: string;
+    step: string;
   };
   work: {
-    selected: string;
-    more: string;
+    title: string;
+    lede: string;
     all: string;
     allProjects: string;
     filters: { all: string; commercial: string; product: string; hackathon: string };
     backToWork: string;
     stack: string;
-    builtWith: string;
     year: string;
     status: string;
-    visit: string;
-    repo: string;
     openLive: string;
     viewCode: string;
-    liveAt: string;
     soon: string;
+    chapter: string;
+    prev: string;
+    next: string;
   };
-  experience: { title: string };
-  about: { title: string };
+  contacts: {
+    title: string;
+    call: string;
+    telegram: string;
+    email: string;
+    guestbook: string;
+    open: string;
+  };
   guestbook: {
     title: string;
     invite: string;
@@ -55,60 +67,68 @@ type Dict = {
     sign: string;
     waHint: string;
     waFallback: string;
-    seeAll: string;
-    allTitle: string;
     newestFirst: string;
     empty: string;
-    home: string;
     needFields: string;
     tooSoon: string;
     failed: string;
     thanks: string;
   };
-  footer: { title: string; open: string };
   notFound: { title: string; body: string; home: string };
   status: Record<Project["status"], string>;
 };
 
 const en: Dict = {
   nav: {
-    work: "Work",
-    guestbook: "Guestbook",
     about: "About",
-    contact: "Contact",
-    cv: "Download CV",
+    experience: "Experience",
+    work: "Work",
+    contacts: "Contacts",
+    guestbook: "Guestbook",
+    cv: "CV",
     menu: "Menu",
     close: "Close",
+    home: "Home",
+    language: "Language",
   },
-  hero: {
-    kicker: "AI / LLM Engineer · Almaty",
-    line1: "I build AI systems",
-    line2: "that actually",
-    accent: "ship.",
-    lede: "Two years of production experience — RAG pipelines, LLM integration, IoT anomaly detection and the apps people use on top of them. Currently a third-year CS student at KBTU, open to full-time roles.",
-    primary: "See my work",
-    secondary: "Get in touch →",
+  stage: {
+    getInTouch: "Get in touch",
+    cv: "Download CV",
+    details: "Details",
+    experience: "Experience",
+    scroll: "scroll",
+    now: "now",
+    related: "Related work",
+    close: "Close",
+    openDetails: "Open details",
+    goTo: "Go to",
+    step: "Step",
   },
   work: {
-    selected: "Selected work",
-    more: "More projects",
+    title: "Work",
+    lede: "Things I've built and shipped — client work, my own products and hackathon entries.",
     all: "All work",
-    allProjects: "All projects →",
+    allProjects: "All projects",
     filters: { all: "All", commercial: "Commercial", product: "Products", hackathon: "Hackathons" },
-    backToWork: "← All work",
+    backToWork: "All work",
     stack: "Stack",
-    builtWith: "Built with",
     year: "Year",
     status: "Status",
-    visit: "Visit →",
-    repo: "Repo →",
     openLive: "Open live site",
     viewCode: "View the code",
-    liveAt: "Live at",
     soon: "Case study coming soon.",
+    chapter: "Chapter",
+    prev: "Previous",
+    next: "Next",
   },
-  experience: { title: "Experience" },
-  about: { title: "About" },
+  contacts: {
+    title: "I'd be glad to talk about what I can build for your team",
+    call: "Call me",
+    telegram: "Message me on Telegram",
+    email: "Email me",
+    guestbook: "Sign the guestbook",
+    open: "Open to full-time AI / LLM engineering roles.",
+  },
   guestbook: {
     title: "Guestbook",
     invite: "Leave a note. Say where you're reading from — it reaches me on WhatsApp.",
@@ -118,17 +138,13 @@ const en: Dict = {
     sign: "Send",
     waHint: "Opens WhatsApp with your note ready to send.",
     waFallback: "WhatsApp did not open? Open it here.",
-    seeAll: "See all →",
-    allTitle: "Guestbook",
     newestFirst: "Every note, newest first.",
     empty: "No notes yet — be the first.",
-    home: "← Home",
     needFields: "Add your name and a short message.",
     tooSoon: "One note per minute, please.",
     failed: "Couldn't save that. Try again.",
     thanks: "Thanks for signing.",
   },
-  footer: { title: "Let's talk", open: "Open to full-time AI / LLM engineering roles." },
   notFound: {
     title: "Page not found",
     body: "The page you're looking for doesn't exist or has been moved.",
@@ -139,43 +155,55 @@ const en: Dict = {
 
 const ru: Dict = {
   nav: {
-    work: "Работы",
-    guestbook: "Гостевая",
     about: "Обо мне",
-    contact: "Контакты",
-    cv: "Скачать резюме",
+    experience: "Опыт",
+    work: "Работы",
+    contacts: "Контакты",
+    guestbook: "Гостевая",
+    cv: "Резюме",
     menu: "Меню",
     close: "Закрыть",
+    home: "На главную",
+    language: "Язык",
   },
-  hero: {
-    kicker: "AI / LLM инженер · Алматы",
-    line1: "Делаю ИИ-системы,",
-    line2: "которые реально",
-    accent: "работают.",
-    lede: "Два года продакшена — RAG-пайплайны, интеграция LLM, поиск аномалий в IoT и приложения, которыми поверх этого пользуются люди. Сейчас на третьем курсе КБТУ по компьютерным наукам, открыт к работе на фултайм.",
-    primary: "Смотреть работы",
-    secondary: "Связаться →",
+  stage: {
+    getInTouch: "Связаться",
+    cv: "Скачать резюме",
+    details: "Подробнее",
+    experience: "Опыт",
+    scroll: "листайте",
+    now: "сейчас",
+    related: "Связанные работы",
+    close: "Закрыть",
+    openDetails: "Открыть подробности",
+    goTo: "Перейти",
+    step: "Шаг",
   },
   work: {
-    selected: "Избранные работы",
-    more: "Другие проекты",
+    title: "Работы",
+    lede: "То, что я построил и запустил, — клиентские проекты, свои продукты и хакатоны.",
     all: "Все работы",
-    allProjects: "Все проекты →",
+    allProjects: "Все проекты",
     filters: { all: "Все", commercial: "Коммерческие", product: "Продукты", hackathon: "Хакатоны" },
-    backToWork: "← Все работы",
+    backToWork: "Все работы",
     stack: "Стек",
-    builtWith: "Сделано на",
     year: "Год",
     status: "Статус",
-    visit: "Открыть →",
-    repo: "Репозиторий →",
     openLive: "Открыть сайт",
     viewCode: "Посмотреть код",
-    liveAt: "Работает на",
     soon: "Разбор скоро будет.",
+    chapter: "Этап",
+    prev: "Назад",
+    next: "Дальше",
   },
-  experience: { title: "Опыт" },
-  about: { title: "Обо мне" },
+  contacts: {
+    title: "Буду рад обсудить, что я могу сделать для вашей команды",
+    call: "Позвонить",
+    telegram: "Написать в Telegram",
+    email: "Написать на почту",
+    guestbook: "Оставить запись в гостевой",
+    open: "Открыт к фултайм-работе в AI / LLM инженерии.",
+  },
   guestbook: {
     title: "Гостевая книга",
     invite: "Оставьте запись. Напишите, откуда читаете — она придёт мне в WhatsApp.",
@@ -185,17 +213,13 @@ const ru: Dict = {
     sign: "Отправить",
     waHint: "Откроется WhatsApp с готовым сообщением.",
     waFallback: "WhatsApp не открылся? Откройте здесь.",
-    seeAll: "Все записи →",
-    allTitle: "Гостевая книга",
     newestFirst: "Все записи, новые сверху.",
     empty: "Записей пока нет — будьте первым.",
-    home: "← На главную",
     needFields: "Добавьте имя и короткое сообщение.",
     tooSoon: "Не чаще одной записи в минуту.",
     failed: "Не удалось сохранить. Попробуйте ещё раз.",
     thanks: "Спасибо за запись.",
   },
-  footer: { title: "Давайте поговорим", open: "Открыт к фултайм-работе в AI / LLM инженерии." },
   notFound: {
     title: "Страница не найдена",
     body: "Такой страницы нет или она переехала.",

@@ -1,47 +1,52 @@
+import { Link } from "@tanstack/react-router";
+import { headSrc } from "@/data/heads";
 import { site } from "@/data/site";
-import { Reveal, Item, revealChild } from "@/components/motion-primitives";
 import { useT } from "@/lib/useT";
 
+/** Footer for the inner pages: a small head, the ways to reach me, the fine print. */
 export function SiteFooter() {
-  const { t } = useT();
+  const { t, locale } = useT();
   return (
-    <footer id="contact" className="bg-paper-deep">
-      <Reveal className="container-page py-20 md:py-24">
-        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <div>
-            <Item variants={revealChild}>
-              <h2 className="section-title">{t.footer.title}</h2>
-            </Item>
-            <Item variants={revealChild}>
-              <p className="mt-2 text-[17px] text-ink-soft">{t.footer.open}</p>
-            </Item>
-            <Item variants={revealChild}>
-              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-[16px]">
-                <a className="link-underline" href={`mailto:${site.email}`}>
-                  {site.email}
-                </a>
-                <span className="text-ink-soft">·</span>
-                <a className="link-underline" href={site.github} target="_blank" rel="noreferrer">
-                  github.com/koishybek
-                </a>
-                <span className="text-ink-soft">·</span>
-                <a className="link-underline" href={site.telegram} target="_blank" rel="noreferrer">
-                  Telegram @mrolzz
-                </a>
-              </div>
-            </Item>
-          </div>
-          <Item variants={revealChild}>
-            <a href={site.cvPath} className="btn-filled" target="_blank" rel="noreferrer">
-              {t.nav.cv}
-            </a>
-          </Item>
+    <footer className="wrap mt-24 pb-10">
+      <div className="flex flex-col gap-10 border-t border-line pt-14 md:flex-row md:items-end md:justify-between">
+        <div className="flex items-center gap-5">
+          <img
+            src={headSrc("neutral", "sm")}
+            alt=""
+            className="-my-4 h-[96px] w-[94px] object-contain"
+          />
+          <p className="max-w-[360px] text-[22px] leading-[1.2] tracking-[-0.015em]">
+            {t.contacts.title}
+          </p>
         </div>
-
-        <p className="mt-16 text-[14px] text-ink-soft">
-          © 2026 {site.name} · {site.city}
-        </p>
-      </Reveal>
+        <div className="flex flex-col gap-1.5 text-[15px] md:items-end">
+          <a className="link-line self-start md:self-auto" href={`mailto:${site.email}`}>
+            {site.email}
+          </a>
+          <a
+            className="link-line self-start md:self-auto"
+            href={site.telegram}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Telegram {site.telegramHandle}
+          </a>
+          <a
+            className="link-line self-start md:self-auto"
+            href={site.github}
+            target="_blank"
+            rel="noreferrer"
+          >
+            github.com/koishybek
+          </a>
+        </div>
+      </div>
+      <p className="mt-14 text-[12px] text-ink-2">
+        © 2026 {site.name} · {locale === "ru" ? "Алматы" : site.city} ·{" "}
+        <Link to="/guestbook" className="link-line text-ink">
+          {t.nav.guestbook}
+        </Link>
+      </p>
     </footer>
   );
 }

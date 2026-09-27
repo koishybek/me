@@ -17,10 +17,8 @@ const UA =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36";
 
 const FAMILIES = [
-  "Instrument+Sans:wght@400;500;600",
-  "Instrument+Serif:ital@1",
-  "Golos+Text:wght@400;500;600",
-  "Playfair+Display:ital@1",
+  // One variable file per subset covers both weights.
+  "Onest:wght@400..500",
 ];
 
 // Cyrillic and latin only — we do not serve Greek or Vietnamese readers.

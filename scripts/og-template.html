@@ -1,13 +1,13 @@
 <!doctype html>
 <meta charset="utf-8" />
 <title>og</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link
-  href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Instrument+Serif:ital@1&display=swap"
-  rel="stylesheet"
-/>
+<!-- Rendered by scripts/build-assets.ts from this folder, so paths go up to public/. -->
 <style>
+  @font-face {
+    font-family: "Onest";
+    font-weight: 400 500;
+    src: url("../public/fonts/onest-normal-400_500-latin.woff2") format("woff2");
+  }
   * {
     margin: 0;
     padding: 0;
@@ -19,37 +19,78 @@
     height: 630px;
   }
   body {
-    background: #f6f3ec;
-    color: #2a2825;
-    font-family: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 0 96px;
+    position: relative;
+    overflow: hidden;
+    background: #fff;
+    color: #0e0e0e;
+    font-family: "Onest", ui-sans-serif, system-ui, sans-serif;
+  }
+  .mark {
+    position: absolute;
+    top: 44px;
+    left: 64px;
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .copy {
+    position: absolute;
+    left: 64px;
+    top: 200px;
   }
   h1 {
-    font-size: 82px;
-    font-weight: 600;
-    letter-spacing: -0.025em;
-    line-height: 1.05;
-  }
-  .rule {
-    width: 64px;
-    height: 1px;
-    background: #c0664a;
-    margin: 34px 0;
+    font-size: 76px;
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    line-height: 1;
   }
   p {
-    font-size: 32px;
-    color: #7a756c;
-    letter-spacing: -0.005em;
+    margin-top: 28px;
+    font-size: 28px;
+    color: #707070;
+    letter-spacing: -0.01em;
   }
-  em {
-    font-family: "Instrument Serif", Georgia, serif;
-    font-style: italic;
-    color: #c0664a;
+  .heads img {
+    position: absolute;
+    object-fit: contain;
+  }
+  .line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 64px;
+    height: 1px;
+    background: #e6e6e6;
+  }
+  .foot {
+    position: absolute;
+    bottom: 50px;
+    right: 64px;
+    padding-left: 16px;
+    background: #fff;
+    font-size: 22px;
+    font-weight: 500;
   }
 </style>
-<h1>Olzhas Koishybek</h1>
-<div class="rule"></div>
-<p>AI / LLM Engineer <span style="color: #c0b9ab">·</span> Almaty</p>
+<div class="mark">olzhas koishybek</div>
+<div class="copy">
+  <h1>Olzhas<br />Koishybek</h1>
+  <p>AI / LLM Engineer · Almaty</p>
+</div>
+<div class="heads">
+  <!-- Same shared canvas as the site: eyes at 50% / 62% of each box. -->
+  <img
+    src="../public/heads/neutral.webp"
+    style="left: 505px; top: 64px; width: 390px; height: 398px"
+  />
+  <img
+    src="../public/heads/borik.webp"
+    style="left: 842px; top: 152px; width: 220px; height: 225px"
+  />
+  <img
+    src="../public/heads/headphones.webp"
+    style="left: 1026px; top: 194px; width: 146px; height: 149px"
+  />
+</div>
+<div class="line"></div>
+<div class="foot">koishybek.me</div>

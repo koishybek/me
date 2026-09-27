@@ -1,11 +1,14 @@
 import type { Project } from "@/data/projects";
+import { headSrc } from "@/data/heads";
+import { chapterFor } from "@/data/timeline";
 
+/** The project's screenshot, or — for work with nothing to show — the head from its chapter. */
 export function ProjectShot({
   project,
   className = "",
   eager = false,
 }: {
-  project: Pick<Project, "name" | "imageUrl">;
+  project: Pick<Project, "name" | "imageUrl" | "slug">;
   className?: string;
   eager?: boolean;
 }) {
@@ -19,11 +22,15 @@ export function ProjectShot({
       />
     );
   }
+  const head = chapterFor(project.slug)?.head ?? "neutral";
   return (
-    <div
-      className={`flex h-full w-full items-center justify-center bg-paper-deep text-[14px] text-ink-soft ${className}`}
-    >
-      {project.name}
+    <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-chip">
+      <img
+        src={headSrc(head, "sm")}
+        alt=""
+        className="h-[42%] max-h-[260px] w-auto object-contain"
+      />
+      <span className="text-[14px] font-medium">{project.name}</span>
     </div>
   );
 }

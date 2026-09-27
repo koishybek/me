@@ -1,9 +1,8 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { Nav } from "@/components/Nav";
-import { Grain } from "@/components/Grain";
+import { createFileRoute } from "@tanstack/react-router";
+import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { GuestbookCard, useGuestbook } from "@/components/sections/Guestbook";
-import { Reveal, Item, revealChild } from "@/components/motion-primitives";
+import { GuestbookCard, GuestbookForm, useGuestbook } from "@/components/Guestbook";
+import { headSrc } from "@/data/heads";
 import { useT } from "@/lib/useT";
 
 export const Route = createFileRoute("/guestbook")({
@@ -25,33 +24,39 @@ export const Route = createFileRoute("/guestbook")({
 
 function GuestbookPage() {
   const { t } = useT();
-  const { entries } = useGuestbook(200);
+  const { entries, loaded, reload } = useGuestbook(200);
 
   return (
     <>
-      <Grain />
-      <Nav />
-      <main className="container-page py-16">
-        <Link to="/" className="link-underline text-[16px]">
-          {t.guestbook.home}
-        </Link>
-        <Reveal className="mt-8">
-          <Item variants={revealChild}>
-            <h1 className="section-title">{t.guestbook.allTitle}</h1>
-          </Item>
-          <Item variants={revealChild}>
-            <p className="mt-2 text-[17px] text-ink-soft">{t.guestbook.newestFirst}</p>
-          </Item>
+      <SiteHeader />
+      <main className="wrap pt-[calc(var(--header-h)+8svh)]">
+        <div className="flex items-end gap-4">
+          <img
+            src={headSrc("summer", "sm")}
+            alt=""
+            className="-mb-2 h-[88px] w-[86px] object-contain"
+          />
+          <h1 className="text-[clamp(40px,4.4vw,72px)] leading-none tracking-[-0.035em]">
+            {t.guestbook.title}
+          </h1>
+        </div>
+        <p className="mt-5 max-w-[520px] text-[15px] leading-[1.55] text-ink-2">
+          {t.guestbook.invite}
+        </p>
 
-          <div className="mt-8 flex flex-wrap gap-4">
-            {entries.map((e) => (
-              <GuestbookCard key={e.id} e={e} />
-            ))}
-            {entries.length === 0 && (
-              <p className="text-[16px] text-ink-soft">{t.guestbook.empty}</p>
-            )}
-          </div>
-        </Reveal>
+        <div className="mt-10 max-w-[980px]">
+          <GuestbookForm onSigned={() => void reload()} />
+        </div>
+
+        <p className="mt-16 text-[14px] font-medium">{t.guestbook.newestFirst}</p>
+        <div className="mt-5 gap-3 [column-fill:_balance] sm:columns-2 lg:columns-3 [&>*]:mb-3">
+          {entries.map((e) => (
+            <GuestbookCard key={e.id} e={e} />
+          ))}
+        </div>
+        {loaded && entries.length === 0 && (
+          <p className="text-[15px] text-ink-2">{t.guestbook.empty}</p>
+        )}
       </main>
       <SiteFooter />
     </>

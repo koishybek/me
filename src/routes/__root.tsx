@@ -21,14 +21,16 @@ function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">{t.notFound.title}</h2>
-        <p className="mt-2 text-sm text-muted-foreground">{t.notFound.body}</p>
+        <img
+          src="/heads/cowboy-sm.webp"
+          alt=""
+          className="mx-auto h-[132px] w-[130px] object-contain"
+        />
+        <h1 className="mt-4 text-[64px] leading-none tracking-[-0.04em]">404</h1>
+        <h2 className="mt-4 text-[20px]">{t.notFound.title}</h2>
+        <p className="mt-2 text-[15px] text-ink-2">{t.notFound.body}</p>
         <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
+          <Link to="/" className="chip-btn">
             {t.notFound.home}
           </Link>
         </div>
@@ -47,10 +49,8 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
+        <h1 className="text-[22px] tracking-[-0.015em]">This page didn't load</h1>
+        <p className="mt-2 text-[15px] text-ink-2">
           Something went wrong on our end. You can try refreshing or head back home.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
@@ -59,14 +59,11 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="chip-btn !bg-ink !text-white"
           >
             Try again
           </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
+          <a href="/" className="chip-btn">
             Go home
           </a>
         </div>
@@ -80,6 +77,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient; loca
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "theme-color", content: "#ffffff" },
       { title: "Olzhas Koishybek — AI / LLM Engineer" },
       { name: "description", content: SITE_DESCRIPTION },
       { name: "author", content: "Olzhas Koishybek" },
@@ -101,17 +99,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient; loca
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.png", type: "image/png", sizes: "64x64" },
       { rel: "alternate icon", href: "/favicon.ico", type: "image/x-icon" },
-      { rel: "apple-touch-icon", href: "/favicon.svg" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       // Fonts are self-hosted (see scripts/fetch-fonts.mjs) so first paint does
-      // not wait on a third party. Instrument Sans/Serif carry no Cyrillic, so
-      // Golos Text and Playfair Display supply it per glyph via unicode-range.
+      // not wait on a third party. One variable Onest file per script covers
+      // both weights; the latin one is needed on every page.
       {
         rel: "preload",
         as: "font",
         type: "font/woff2",
-        href: "/fonts/instrument-sans-normal-400-latin.woff2",
+        href: "/fonts/onest-normal-400_500-latin.woff2",
         crossOrigin: "anonymous",
       },
     ],

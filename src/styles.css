@@ -3,183 +3,566 @@
 @source "../src";
 
 /*
- * Warm editorial design system — koishybek.dev
- * All colors, radii and type scale live here as tokens.
+ * koishybek.me — white, quiet, one typeface. The heads carry the personality;
+ * everything else stays out of their way. All colours and motion live here.
  */
 
 @theme inline {
-  --color-paper: var(--paper);
-  --color-paper-deep: var(--paper-deep);
+  --color-bg: var(--bg);
   --color-ink: var(--ink);
-  --color-ink-soft: var(--ink-soft);
-  --color-hairline: var(--hairline);
-  --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
-  --color-accent-ink: var(--accent-ink);
-  --color-pencil: var(--pencil);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-chip: var(--chip);
+  --color-chip-hover: var(--chip-hover);
 
-  --color-background: var(--paper);
+  --color-background: var(--bg);
   --color-foreground: var(--ink);
-  --color-border: var(--hairline);
-  --color-muted-foreground: var(--ink-soft);
-  --color-primary: var(--accent);
-  --color-primary-foreground: #ffffff;
+  --color-border: var(--line);
+  --color-muted-foreground: var(--ink-2);
 
-  --radius-card: 16px;
-  --radius-photo: 24px;
-  --radius-input: 8px;
-
-  /* Instrument Sans/Serif carry no Cyrillic, so the Russian site falls through
-     per glyph to Golos Text / Playfair Display. Latin is unaffected. */
-  --font-sans: "Instrument Sans", "Golos Text", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Instrument Serif", "Playfair Display", Georgia, serif;
-  --font-hand: "Caveat", cursive;
+  --font-sans: "Onest", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 :root {
-  --paper: #f6f3ec;
-  --paper-deep: #eee9de;
-  --ink: #2a2825;
-  --ink-soft: #6b665d;
-  --hairline: rgba(42, 40, 37, 0.14);
-  --accent: #c0664a;
-  --accent-hover: #a9573d;
-  /* Same hue, darkened for text and button labels: #c0664a is 3.62:1 on paper
-     and 4.01:1 behind white, both under AA. Decorative accent stays #c0664a. */
-  --accent-ink: #9e5138;
-  --pencil: #8b8378;
+  --bg: #ffffff;
+  --ink: #0e0e0e;
+  /* 4.95:1 on white — body copy that has to stay readable. */
+  --ink-2: #707070;
+  /* 3.2:1 — only for type at 24px and up, where AA asks for 3:1. */
+  --ink-3: #8e8e8e;
+  --line: #e6e6e6;
+  --chip: #f1f1f1;
+  --chip-hover: #e7e7e7;
+
+  --gutter: clamp(16px, 2.8vw, 48px);
+  --header-h: 64px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-io: cubic-bezier(0.7, 0, 0.2, 1);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    /* The details sheet locks scrolling; keep the scrollbar's room so nothing shifts. */
+    scrollbar-gutter: stable;
   }
 
   body {
-    background-color: var(--paper);
+    background-color: var(--bg);
     color: var(--ink);
     font-family: var(--font-sans);
-    font-size: 18px;
-    line-height: 1.6;
+    font-size: 16px;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   ::selection {
-    background: rgba(192, 102, 74, 0.18);
+    background: #111;
+    color: #fff;
   }
 
   :focus-visible {
-    outline: 1px solid var(--ink);
+    outline: 1.5px solid var(--ink);
     outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  img {
+    -webkit-user-drag: none;
   }
 }
 
-@utility container-page {
+@utility wrap {
   width: 100%;
-  max-width: 1180px;
+  max-width: 1360px;
   margin-inline: auto;
-  padding-inline: 20px;
-  @media (min-width: 768px) {
-    padding-inline: 56px;
-  }
+  padding-inline: var(--gutter);
 }
 
-@utility section-title {
-  font-size: 30px;
-  line-height: 1.1;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  @media (min-width: 768px) {
-    font-size: 40px;
-  }
-}
-
-@utility hairline-b {
-  border-bottom: 1px solid var(--hairline);
-}
-
-@utility link-underline {
-  color: var(--ink);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-  transition: color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-  &:hover {
-    color: var(--accent);
-  }
-}
-
-@utility btn-filled {
+/* The grey button from the reference: "Details", "Get in touch". */
+@utility chip-btn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  background: var(--accent-ink);
-  color: #fff;
-  padding: 12px 20px;
-  border-radius: var(--radius-input);
-  font-size: 16px;
-  font-weight: 500;
-  transition:
-    background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-  &:hover {
-    background: #974c34;
-    transform: translateY(-1px);
-  }
-}
-
-@utility btn-filled-lg {
   gap: 8px;
-  padding: 14px 24px;
-  font-size: 17px;
-}
-
-@utility btn-outline {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border: 1px solid var(--hairline);
+  height: 34px;
+  padding-inline: 14px;
+  border-radius: 7px;
+  background: var(--chip);
   color: var(--ink);
-  background: transparent;
-  padding: 12px 20px;
-  border-radius: var(--radius-input);
-  font-size: 16px;
-  font-weight: 500;
-  transition:
-    border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-    color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-  &:hover {
-    border-color: var(--accent-ink);
-    color: var(--accent-ink);
-    transform: translateY(-1px);
-  }
-}
-
-/* The live-site address shown over a project screenshot. */
-@utility url-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--paper);
-  border: 1px solid var(--hairline);
-  border-radius: 999px;
-  padding: 7px 14px;
   font-size: 14px;
   font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s var(--ease-out);
+  &:hover {
+    background: var(--chip-hover);
+  }
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+/* Square icon button in the contacts row. */
+@utility icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+  background: var(--chip);
   color: var(--ink);
-  transition: color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    background-color 0.2s ease,
+    transform 0.25s var(--ease-out);
+  &:hover {
+    background: var(--chip-hover);
+    transform: translateY(-2px);
+  }
+}
+
+@utility nav-link {
+  color: var(--ink-2);
+  transition: color 0.2s ease;
+  &:hover,
+  &[data-current="true"] {
+    color: var(--ink);
+  }
+}
+
+@utility link-line {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.35s var(--ease-out);
+  &:hover {
+    background-size: 100% 1px;
+  }
+}
+
+/* ------------------------------------------------------------------------ */
+/* Stage: About + Experience. The section is tall; its inner frame is pinned  */
+/* and every scroll step swaps which head sits in which slot.                 */
+/* ------------------------------------------------------------------------ */
+
+.stage {
+  --steps: 8;
+  --step-h: 100svh;
+  position: relative;
+  /* Each step gets one --step-h of scroll; the last one keeps a little dwell. */
+  height: calc(var(--step-h) * (var(--steps) - 0.4) + 100svh);
+}
+
+.stage-pin {
+  /* Head box size and the line the heads sit on — shared by heads and marks. */
+  --box: min(49.5svh, 31.5vw);
+  --y: 47svh;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.stage-probe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: var(--step-h);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.stage-anchor {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.stage-heads {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/*
+ * Every head image shares one canvas: same face width, eyes at the same spot
+ * (50% / 62% of the box). 58.5% is the visual centre of a bare head, so hats
+ * grow upwards the way they would on a real person.
+ */
+.head {
+  --x: 106vw;
+  --s: 0.26;
+  --o: 0;
+  --b: 0px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--box);
+  aspect-ratio: 0.9794;
+  transform: translate3d(calc(var(--x) - 50%), calc(var(--y) - 58.5%), 0) scale(var(--s));
+  transform-origin: 50% 58.5%;
+  opacity: var(--o);
+  filter: blur(var(--b));
+  transition:
+    transform 1.05s var(--ease-io),
+    opacity 0.75s var(--ease-io),
+    filter 0.75s var(--ease-io);
+  will-change: transform, opacity;
+}
+
+.head[data-slot="past"] {
+  --x: 27vw;
+  --s: 1.1;
+  --b: 18px;
+}
+.head[data-slot="0"] {
+  --x: 50vw;
+  --s: 1;
+  --o: 1;
+}
+.head[data-slot="1"] {
+  --x: 71vw;
+  --s: 0.56;
+  --o: 1;
+}
+.head[data-slot="2"] {
+  --x: 87.5vw;
+  --s: 0.37;
+  --o: 1;
+}
+.head[data-slot="0"],
+.head[data-slot="1"],
+.head[data-slot="2"] {
+  pointer-events: auto;
+}
+.head[data-slot="1"],
+.head[data-slot="2"] {
+  cursor: pointer;
+}
+
+.head-float {
+  width: 100%;
+  height: 100%;
+  animation: head-float 7s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -1.7s);
+}
+
+.head-tilt {
+  width: 100%;
+  height: 100%;
+  transform: perspective(1400px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-origin: 50% 58.5%;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.head img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+
+.head[data-slot="1"]:hover .head-tilt,
+.head[data-slot="2"]:hover .head-tilt {
+  transform: scale(1.06);
+}
+
+@keyframes head-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1.1%);
+  }
+}
+
+/*
+ * Small "expand" mark at the top right of the head in focus. --cx/--cy are
+ * that head's drawn corner inside its box (see HEAD_CORNER), so the mark
+ * clears a mortarboard as well as a bare head, and glides between them.
+ */
+.head-expand {
+  --hx: 50vw;
+  position: absolute;
+  left: calc(var(--hx) - var(--box) * 0.5 + var(--box) * var(--cx, 0.8) + 6px);
+  top: calc(var(--y) + var(--box) / 0.9794 * (var(--cy, 0.2) - 0.585) - 10px);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.4s ease,
+    left 1.05s var(--ease-io),
+    top 1.05s var(--ease-io);
+}
+.head-expand[data-on="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.stage-copy {
+  position: absolute;
+  left: var(--gutter);
+  top: var(--header-h);
+  bottom: 14svh;
+  width: min(30vw, 470px);
+}
+
+.copy {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(calc(-50% + 14px));
+  opacity: 0;
+  filter: blur(8px);
+  pointer-events: none;
+  transition:
+    opacity 0.45s ease,
+    filter 0.45s ease,
+    transform 0.7s var(--ease-out);
+}
+.copy[data-state="past"] {
+  transform: translateY(calc(-50% - 14px));
+}
+.copy[data-state="active"] {
+  transform: translateY(-50%);
+  opacity: 1;
+  filter: none;
+  pointer-events: auto;
+  transition-delay: 0.2s;
+}
+
+.stage-foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 7svh;
+  height: 32px;
+}
+
+.foot-layer {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.5s ease;
+}
+.foot-layer[data-on="false"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* A hairline that runs edge to edge, with the dates sitting on top of it. */
+.timeline-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--line);
+}
+
+.date {
+  position: relative;
+  display: inline-grid;
+  background: var(--bg);
+  padding-inline: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0.02em;
+}
+.date > * {
+  grid-area: 1 / 1;
+  transition: opacity 0.4s ease;
+}
+.date [data-hidden="true"] {
+  opacity: 0;
+}
+
+.reel {
+  display: inline-block;
+  height: 20px;
+  overflow: hidden;
+  vertical-align: top;
+}
+.reel-strip {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.9s var(--ease-io);
+  transition-delay: calc(var(--d) * 45ms);
+}
+.reel-strip > span {
+  height: 20px;
+  text-align: center;
+}
+
+.scroll-hint {
+  animation: hint 2.4s ease-in-out infinite;
+}
+@keyframes hint {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+/* Tablet: narrower copy, heads pushed right. */
+@media (max-width: 1023px) {
+  .stage-pin {
+    --box: min(42svh, 40vw);
+  }
+  .head[data-slot="0"] {
+    --x: 60vw;
+  }
+  .head[data-slot="1"] {
+    --x: 82vw;
+  }
+  .head[data-slot="2"] {
+    --x: 95vw;
+  }
+  .head[data-slot="past"] {
+    --x: 34vw;
+  }
+  .stage-copy {
+    width: 36vw;
+  }
+  .head-expand {
+    --hx: 60vw;
+  }
+}
+
+/* Phone: heads on top, copy underneath, dates at the bottom. */
+@media (max-width: 767px) {
+  .stage {
+    --step-h: 82svh;
+  }
+  .stage-pin {
+    --box: min(62vw, 36svh);
+    --y: 31svh;
+  }
+  .head[data-slot="past"] {
+    --x: 12vw;
+    --s: 1.06;
+  }
+  .head[data-slot="0"] {
+    --x: 40vw;
+  }
+  .head[data-slot="1"] {
+    --x: 78vw;
+    --s: 0.48;
+  }
+  .head[data-slot="2"] {
+    --x: 97vw;
+    --s: 0.34;
+  }
+  .head-expand {
+    display: none;
+  }
+  .stage-copy {
+    left: var(--gutter);
+    right: var(--gutter);
+    width: auto;
+    top: 52svh;
+    bottom: 12svh;
+  }
+  .copy {
+    top: 0;
+    transform: translateY(14px);
+  }
+  .copy[data-state="past"] {
+    transform: translateY(-14px);
+  }
+  .copy[data-state="active"] {
+    transform: none;
+  }
+  .stage-foot {
+    bottom: 6.5svh;
+  }
+  .scroll-hint {
+    top: calc(100% + 1.4svh) !important;
+  }
+}
+
+/* Side dots — one per stop on the page. */
+.dots {
+  position: fixed;
+  right: max(10px, calc(var(--gutter) - 14px));
+  top: 50%;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(-50%);
+}
+.dot {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 14px;
+}
+.dot::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #cfcfcf;
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s var(--ease-out);
+}
+.dot:hover::before {
+  background: #8e8e8e;
+}
+.dot[aria-current="true"]::before {
+  background: var(--ink);
+  transform: scale(1.4);
+}
+
+/* Work list: hovering one row quiets the rest. */
+@media (hover: hover) and (pointer: fine) {
+  .work-list:hover .work-row {
+    opacity: 0.32;
+  }
+  .work-list .work-row:hover {
+    opacity: 1;
+  }
+}
+.work-row {
+  transition: opacity 0.3s ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+  .head,
+  .copy,
+  .reel-strip,
+  .head-tilt {
+    transition-duration: 0.01s !important;
+    transition-delay: 0s !important;
+  }
+  .head,
+  .copy {
+    filter: none !important;
+  }
+  .head-float,
+  .scroll-hint {
+    animation: none;
+  }
 
-  /* Safety net. Reveals start at opacity 0 and are brought in by an observer;
-     if that never runs — reduced motion, a failed hydration, no JS — the page
-     would stay invisible. These win over the inline styles motion writes. */
+  /* Reveals start at opacity 0 and are brought in by an observer; if that
+     never runs, the content must not stay invisible. */
   [data-reveal],
   [data-reveal] * {
     opacity: 1 !important;
