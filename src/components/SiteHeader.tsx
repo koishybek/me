@@ -1,8 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState, type MouseEvent } from "react";
+import { createPortal } from "react-dom";
 import { site } from "@/data/site";
 import { useT } from "@/lib/useT";
 import { chooseLocale, type Locale } from "@/lib/locale";
+import { useOpenDiscuss } from "@/components/discuss/DiscussProvider";
 
 export type Section = "about" | "experience" | "work" | "contacts";
 
@@ -20,6 +22,7 @@ export function SiteHeader({
   onNavigate?: (section: Section) => void;
 }) {
   const { t } = useT();
+  const openDiscuss = useOpenDiscuss();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -42,7 +45,7 @@ export function SiteHeader({
         <Link
           to="/"
           onClick={onNavigate ? go("about") : undefined}
-          className="text-[15px] font-medium tracking-[-0.01em]"
+          className="text-[14px] font-medium tracking-[-0.01em] whitespace-nowrap sm:text-[15px]"
         >
           {site.mark}
         </Link>
@@ -68,7 +71,18 @@ export function SiteHeader({
           ))}
         </nav>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2.5 md:gap-4">
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(false);
+              openDiscuss();
+            }}
+            className="h-8 rounded-full bg-ink px-3 text-[13px] md:px-3.5 font-medium whitespace-nowrap text-white transition-opacity hover:opacity-85 active:scale-[0.97]"
+          >
+            <span className="md:hidden">{t.discuss.ctaShort}</span>
+            <span className="max-md:hidden">{t.discuss.cta}</span>
+          </button>
           <LangSwitch />
           <button
             type="button"
@@ -81,33 +95,37 @@ export function SiteHeader({
         </div>
       </div>
 
-      {open && (
-        <div className="fixed inset-x-0 top-[var(--header-h)] bottom-0 z-40 flex flex-col bg-white px-[var(--gutter)] pt-8 pb-10 md:hidden">
-          <nav className="flex flex-col gap-4">
-            {SECTIONS.map((s) => (
-              <Link
-                key={s}
-                to="/"
-                hash={s}
-                activeOptions={{ includeHash: true }}
-                onClick={go(s)}
-                aria-current={current === s ? "location" : undefined}
-                className="text-[34px] leading-tight tracking-[-0.02em]"
-              >
-                {t.nav[s]}
+      {/* Portalled: the header's backdrop-filter makes it the containing block
+          for fixed children, which would squeeze the menu into 64px. */}
+      {open &&
+        createPortal(
+          <div className="fixed inset-x-0 top-[var(--header-h)] bottom-0 z-40 flex flex-col bg-white px-[var(--gutter)] pt-8 pb-10 md:hidden">
+            <nav className="flex flex-col gap-4">
+              {SECTIONS.map((s) => (
+                <Link
+                  key={s}
+                  to="/"
+                  hash={s}
+                  activeOptions={{ includeHash: true }}
+                  onClick={go(s)}
+                  aria-current={current === s ? "location" : undefined}
+                  className="text-[34px] leading-tight tracking-[-0.02em]"
+                >
+                  {t.nav[s]}
+                </Link>
+              ))}
+            </nav>
+            <div className="mt-auto flex flex-col gap-3 text-[15px] text-ink-2">
+              <Link to="/guestbook" onClick={() => setOpen(false)}>
+                {t.nav.guestbook}
               </Link>
-            ))}
-          </nav>
-          <div className="mt-auto flex flex-col gap-3 text-[15px] text-ink-2">
-            <Link to="/guestbook" onClick={() => setOpen(false)}>
-              {t.nav.guestbook}
-            </Link>
-            <a href={site.cvPath} target="_blank" rel="noreferrer">
-              {t.stage.cv}
-            </a>
-          </div>
-        </div>
-      )}
+              <a href={site.cvPath} target="_blank" rel="noreferrer">
+                {t.stage.cv}
+              </a>
+            </div>
+          </div>,
+          document.body,
+        )}
     </header>
   );
 }

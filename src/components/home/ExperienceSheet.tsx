@@ -58,7 +58,11 @@ export function ExperienceSheet({
   }, [item, onClose]);
 
   const c = item?.copy[locale];
-  const related = item?.related.map(getProject).filter((p) => p !== undefined) ?? [];
+  const related =
+    item?.related
+      .map(getProject)
+      .filter((p) => p !== undefined)
+      .slice(0, 8) ?? [];
 
   return (
     <AnimatePresence>

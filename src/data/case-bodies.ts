@@ -310,4 +310,266 @@ export const caseBodies: Record<string, Localized<string[]>> = {
       "Я также участвовал в разработке бэкенда под этим — монолит и два сервиса, — на котором работают одиночная генерация, best-of-N и обратная связь по вовлечённости.",
     ],
   },
+  franchone: {
+    en: [
+      "FRANCHONE builds and launches franchises in Kazakhstan. Their ERP had been written by another developer, and when the two parted ways the company got the GitHub repository and nothing else — no hosting, no database, no accounts, no spec, although the code kept citing paragraphs of one. I took it over as a freelance job: new accounts for every service, a clean production, and the system moved to the company's own domain.",
+      "It's React and Vite over Convex, which holds the database, the server functions and the scheduled jobs in one place, with a Telegram bot for the team. Since then most of the work has been new modules on top: a deals board in the spirit of amoCRM, a knowledge base of product cards, KPIs, and a section that mirrors the company's social-media analytics from LiveDune.",
+      "The part I'm proudest of is the AI sales agent. It answers clients in Telegram and WhatsApp, but only from cards that a manager has published in the knowledge base — it has no other source of facts. When a client asks something the cards don't cover, or wants a person, the conversation goes to a manager with the context attached. The settings page has a test chat that runs the same agent against the same base without anything reaching a client.",
+      "The LiveDune section taught me to distrust a spec. The API returned more than the documentation promised, and some of it in Moscow time, which shifted posts by two hours for an Almaty team; the numbers only matched the LiveDune cabinet after I checked them against it field by field. Every request spends the client's paid quota, so everything is cached in Convex and the development copy runs without a token.",
+      "It's in daily use. The screenshots here come from the development copy, and the names of people on them are blurred.",
+    ],
+    ru: [
+      "FRANCHONE создаёт и запускает франшизы в Казахстане. Их ERP писал другой разработчик, и когда они разошлись, компании достался только GitHub-репозиторий — ни хостинга, ни базы, ни аккаунтов, ни ТЗ, хотя код постоянно ссылался на его пункты. Я взял это как фриланс-заказ: новые аккаунты во всех сервисах, чистый прод и переезд системы на собственный домен компании.",
+      "Это React и Vite поверх Convex, где в одном месте живут база, серверные функции и задачи по расписанию, плюс Telegram-бот для команды. Дальше большая часть работы — новые модули: доска сделок в духе amoCRM, база знаний из карточек продуктов, KPI и раздел, который зеркалит аналитику соцсетей компании из LiveDune.",
+      "Больше всего мне нравится ИИ-агент продаж. Он отвечает клиентам в Telegram и WhatsApp, но только по карточкам, которые менеджер опубликовал в базе знаний, — других источников фактов у него нет. Если клиент спрашивает то, чего в карточках нет, или просит человека, разговор уходит менеджеру вместе с контекстом. В настройках есть тестовый чат: тот же агент по той же базе, но клиенту ничего не уходит.",
+      "Раздел LiveDune научил не верить спецификации. API отдавал больше, чем обещала документация, и часть — по московскому времени, из-за чего посты сдвигались на два часа для команды в Алматы; цифры сошлись с кабинетом LiveDune только после сверки поле за полем. Каждый запрос тратит платный лимит клиента, поэтому всё кэшируется в Convex, а dev-копия работает без токена.",
+      "Система в ежедневной работе. Скриншоты здесь — из dev-копии, имена людей на них размыты.",
+    ],
+  },
+  homemax: {
+    en: [
+      "Home Max Service sells repairs, cleaning and installation, passes each job to a master at a set rate and lives on the margin. Requests came from everywhere — calls, OLX, WhatsApp, Telegram, the website — and lived in people's heads. The CRM puts them in one place: a request becomes an order, the order goes to a feed, and a master takes it.",
+      "Taking an order is the one place where two people can collide, so it's a single atomic mutation in Convex: the first master to tap «Take» gets it, the second sees that it's gone. Around that sit the boring parts that make a service company run — clients, payments and refunds, payouts to masters, deadlines with escalations, an audit log of every action and a dashboard of the margin.",
+      "The AI does the reading. Calls are transcribed with Whisper and messages from every channel are parsed into a draft request — service, address, time — that an operator checks instead of typing. The main model sits behind an OpenAI-compatible gateway, with Llama on Cloudflare Workers AI as a fallback, so a provider outage doesn't stop the intake.",
+      "Masters get their own cabinet as an installable PWA and a Telegram bot; clients get notifications. It's React 19 on Cloudflare Workers with Convex behind it, and most server modules have their own tests. The live stand runs on demo data, and the code is public on GitHub.",
+    ],
+    ru: [
+      "Home Max Service продаёт ремонт, уборку и монтаж, отдаёт каждый заказ мастеру по ставке и живёт на марже. Заявки приходили отовсюду — звонки, OLX, WhatsApp, Telegram, сайт — и жили в головах. CRM собирает их в одном месте: заявка становится заказом, заказ попадает в ленту, мастер его берёт.",
+      "Взять заказ — единственное место, где двое могут столкнуться, поэтому это одна атомарная мутация в Convex: кто первым нажал «Взять», тот и получил, второй видит, что заказ ушёл. Вокруг — скучные части, на которых держится сервисная компания: клиенты, оплаты и возвраты, выплаты мастерам, сроки с эскалациями, журнал всех действий и дашборд маржи.",
+      "ИИ читает за людей. Звонки расшифровываются Whisper'ом, а сообщения из всех каналов разбираются в черновик заявки — услуга, адрес, время, — который оператор проверяет, а не набирает. Основная модель стоит за OpenAI-совместимым шлюзом, запасная — Llama на Cloudflare Workers AI, так что падение провайдера не останавливает приём.",
+      "У мастеров свой кабинет как устанавливаемое PWA и Telegram-бот, клиенты получают уведомления. Это React 19 на Cloudflare Workers с Convex позади, у большинства серверных модулей свои тесты. Живой стенд работает на демо-данных, код открыт на GitHub.",
+    ],
+  },
+  "tasks-bot": {
+    en: [
+      "A small company wanted its tasks out of group chats. The brief was a Telegram bot, no web cabinet: a director, managers and masters, tasks with deadlines, reports with photos and files, review or return, overdue alerts, a summary every morning and evening, and everything mirrored into a Google Sheet.",
+      "All the logic is one Convex mutation that takes a Telegram update and moves a conversation along; dialogue state lives in a table. Outgoing messages aren't sent from there — they're written to an outbox and delivered by a separate action. That split is what makes it testable: 29 tests run the bot's whole flows and check the outbox, without a network.",
+      "People join by one-time invites from the director, so nobody can wander into the bot. A cron every five minutes catches deadlines and sends the summaries. The Google Sheet is updated with a debounce and a lock, so a burst of edits becomes one write and two writes never fight over a row.",
+      "Two things I learned the hard way: `\\b` in JavaScript regular expressions doesn't treat Cyrillic as word characters, which quietly broke the word «завтра» in deadlines, and Convex cron names must be ASCII. The bot is live and in use; the image here is a drawing of its real messages, because a bot has no screen to photograph.",
+    ],
+    ru: [
+      "Небольшая компания хотела вытащить задачи из групповых чатов. ТЗ — Telegram-бот без веб-кабинета: директор, руководители и мастера, задачи со сроками, отчёты с фото и файлами, проверка или возврат, уведомления о просрочке, сводка утром и вечером и всё это — зеркалом в Google Таблицу.",
+      "Вся логика — одна мутация Convex, которая принимает апдейт Telegram и двигает диалог дальше; состояние диалогов лежит в таблице. Исходящие сообщения оттуда не отправляются — они пишутся в outbox и доставляются отдельным экшеном. Именно это разделение делает бота тестируемым: 29 тестов прогоняют целые сценарии и проверяют outbox без сети.",
+      "Люди попадают в бота только по одноразовым приглашениям директора, случайный человек туда не зайдёт. Крон раз в пять минут ловит сроки и рассылает сводки. Google Таблица обновляется с задержкой и блокировкой: пачка правок превращается в одну запись, и две записи никогда не дерутся за строку.",
+      "Две вещи, которые дались больно: `\\b` в регулярках JavaScript не считает кириллицу буквами — это тихо ломало слово «завтра» в сроках, — а имена кронов в Convex должны быть латиницей. Бот работает; картинка здесь — рисунок его настоящих сообщений, потому что у бота нет экрана, который можно сфотографировать.",
+    ],
+  },
+  itkomek: {
+    en: [
+      "IT Komek is my development studio, and its site had to sell one idea: we show before we build. So the main block is a generator — you describe a product by voice or text, and in about half a minute you see what its interface could look like.",
+      "Voice goes to Whisper on Groq through a Cloudflare Worker. A language model then writes a JSON specification of the screen with every line of text in it, and code — not the model — assembles the image prompt from a template for that product type. The picture is drawn by GPT-Image-2, chosen because it renders small interface text, including Kazakh, without the mush other models produce.",
+      "The generator asks for no contact details. When someone likes their concept, it goes to us through a WhatsApp link with a page address; the Worker puts the concept on that page as its preview image, so the chat shows the picture itself rather than a bare link.",
+      "The site is in Russian, Kazakh and English, with the prices and services from the studio's real price list. React 19 on Cloudflare Workers, with Convex keeping the generated concepts.",
+    ],
+    ru: [
+      "IT Komek — моя студия разработки, и её сайт должен продавать одну мысль: сначала показываем, потом делаем. Поэтому главный блок — генератор: описываете продукт голосом или текстом и примерно через полминуты видите, как может выглядеть его интерфейс.",
+      "Голос идёт в Whisper на Groq через Cloudflare Worker. Потом языковая модель пишет JSON-спецификацию экрана со всеми строками текста, а промпт для картинки собирает код — не модель — по шаблону своего типа продукта. Рисует GPT-Image-2: он единственный пишет мелкий текст интерфейса, включая казахский, без каши, в которую его превращают другие модели.",
+      "Контакты генератор не просит. Если концепт понравился, он уходит к нам ссылкой в WhatsApp на страницу с ним; Worker ставит концепт превью этой страницы, поэтому в чате видна сама картинка, а не голая ссылка.",
+      "Сайт на русском, казахском и английском, цены и услуги — из настоящего прайса студии. React 19 на Cloudflare Workers, сгенерированные концепты хранит Convex.",
+    ],
+  },
+  skillhub: {
+    en: [
+      "SkillHub was a client brief for an online-learning platform: a PDF spec and four mockups. I built the web MVP — three cabinets for student, teacher and admin, courses and lessons, homework with grading, certificates, payments, notifications and live classes. The mobile app is the next stage.",
+      "The live classes are real WebRTC. The teacher's browser sends one stream to each student — a mesh, fine for a small group — and the handshake goes through a Convex table instead of a separate signalling server. Without a camera the teacher gets a demo screensaver, so a demo never shows a black box.",
+      "Authorisation is my own token sessions with role checks in every server function rather than a library, because three roles see the same data from three angles. Two Convex surprises shaped the code: field names in a response can't be Cyrillic, and the server runs in UTC, so «today at 19:00» in the demo data is counted from midnight in UTC+5.",
+      "Payments through Kaspi and Halyk are a demo; everything else works against a real backend. The stand has one-click demo logins for each role.",
+    ],
+    ru: [
+      "SkillHub — клиентский заказ на платформу онлайн-обучения: ТЗ в PDF и четыре макета. Я собрал веб-MVP — три кабинета для ученика, преподавателя и админа, курсы и уроки, домашки с проверкой, сертификаты, оплаты, уведомления и живые эфиры. Мобильное приложение — следующий этап.",
+      "Эфиры — настоящий WebRTC. Браузер преподавателя отправляет поток каждому ученику — mesh, для небольшой группы этого хватает, — а рукопожатие идёт через таблицу в Convex вместо отдельного сигнального сервера. Без камеры у преподавателя включается демо-заставка, чтобы демо никогда не показывало чёрный квадрат.",
+      "Авторизация — свои токен-сессии с проверкой роли в каждой серверной функции, а не библиотека: три роли смотрят на одни данные с трёх сторон. Код сформировали два сюрприза Convex: имена полей в ответе не могут быть кириллицей, а сервер живёт в UTC, поэтому «сегодня в 19:00» в демо-данных считается от полуночи по UTC+5.",
+      "Оплаты через Kaspi и Halyk — демо, всё остальное работает на настоящем бэкенде. На стенде есть вход в один клик для каждой роли.",
+    ],
+  },
+  agentix: {
+    en: [
+      "Built for the zhezHACK pitch: an AI salesperson that answers a small business's clients in WhatsApp in Kazakh and Russian, takes the order and sends a Kaspi payment link, plus a cabinet where the owner sees chats, orders and what the AI said.",
+      "Convex behind both the cabinet and the WhatsApp Cloud API webhook, an Astro landing page in front. Owners get Telegram notifications and a daily summary; sums in orders are checked in code, not trusted to the model.",
+    ],
+    ru: [
+      "Сделано к питчу zhezHACK: ИИ-продавец, который отвечает клиентам малого бизнеса в WhatsApp на казахском и русском, принимает заказ и присылает ссылку на оплату Kaspi, плюс кабинет, где владелец видит чаты, заказы и что сказал ИИ.",
+      "Convex за кабинетом и вебхуком WhatsApp Cloud API, лендинг на Astro впереди. Владельцу приходят уведомления и ежедневная сводка в Telegram; суммы в заказах проверяет код, а не модель.",
+    ],
+  },
+  bauyrdaq: {
+    en: [
+      "A QR menu for Bauyrdaq, a Kazakh fast-food cafe. The QR codes are already printed, so the address can never change — everything else moved underneath it: the menu now lives in Cloudflare D1, and the old host only proxies the API.",
+      "The owners edit prices and photos in an admin panel. The menu is one versioned document, so two people editing at once get a conflict instead of silently overwriting each other, and the last hundred versions are kept for rollback.",
+    ],
+    ru: [
+      "QR-меню для Bauyrdaq, казахского фастфуда. QR-коды уже напечатаны, поэтому адрес менять нельзя никогда — всё остальное переехало под ним: меню теперь живёт в Cloudflare D1, а старый хостинг только проксирует API.",
+      "Владельцы меняют цены и фото в админке. Меню — один документ с версией, поэтому двое, правящих одновременно, получают конфликт, а не тихо затирают друг друга, и последние сто версий хранятся для отката.",
+    ],
+  },
+  "hr-komanda": {
+    en: [
+      "A client spec and 24 mockups for an HR platform covering the whole path of a person through a company: vacancies, testing, interviews, offers, onboarding, employee records. Nine roles, two languages — Russian and Kazakh — and a cabinet for the candidate.",
+      "The codebase is split into modules that each own their server functions, seed data, routes and translations, so several agents could build it in parallel without stepping on each other. The whole demo is live, with one-click logins for every role.",
+    ],
+    ru: [
+      "ТЗ и 24 макета HR-платформы на весь путь человека через компанию: вакансии, тестирование, собеседования, офферы, адаптация, кадровые данные. Девять ролей, два языка — русский и казахский — и кабинет кандидата.",
+      "Код разбит на модули, у каждого свои серверные функции, сиды, маршруты и переводы, чтобы несколько агентов могли строить его параллельно, не мешая друг другу. Всё демо живое, с входом в один клик для каждой роли.",
+    ],
+  },
+  skillora: {
+    en: [
+      "An EdTech MVP built from a client's spec and mockups before the backend existed: lessons stream as HLS with the viewer's email as a watermark, homework is submitted and graded, certificates come out as PDFs.",
+      "The data lives in the browser for now, synced between tabs, so a teacher and a student can sit side by side in two tabs — including a real WebRTC live class signalled over BroadcastChannel.",
+    ],
+    ru: [
+      "EdTech-MVP по ТЗ и макетам клиента, собранный до появления бэкенда: уроки идут в HLS с email зрителя водяным знаком, домашки сдаются и проверяются, сертификаты выходят в PDF.",
+      "Данные пока живут в браузере и синхронизируются между вкладками, поэтому преподаватель и ученик могут сидеть рядом в двух вкладках — включая настоящий WebRTC-эфир с сигналингом через BroadcastChannel.",
+    ],
+  },
+  karman: {
+    en: [
+      "A money tracker for myself that I actually keep using because I don't type into it. I say «coffee twelve hundred, taxi two and a half thousand», Whisper transcribes it, and a model splits it into entries with categories.",
+      "It's a PWA, tenge only, and the data never leaves the phone — IndexedDB, no account. It shows how much I can spend today from the month's budget and what's left of income by the 50/30/20 rule.",
+    ],
+    ru: [
+      "Учёт денег для себя, которым я правда пользуюсь, потому что ничего в него не печатаю. Говорю «кофе тысяча двести, такси две пятьсот» — Whisper расшифровывает, а модель раскладывает на записи с категориями.",
+      "Это PWA, только тенге, данные никогда не покидают телефон — IndexedDB, без аккаунта. Показывает, сколько можно потратить сегодня из бюджета месяца и что остаётся от дохода по правилу 50/30/20.",
+    ],
+  },
+  "life-secretary": {
+    en: [
+      "My own secretary in Telegram: I send a voice note, a text or a photo, and it becomes tasks, calendar events and notes, with a plan in the morning, a wrap-up in the evening and reminders in between. Events go straight into Google Calendar.",
+      "It runs on a Cloudflare Worker with one Durable Object holding the state, a durable queue and the alarms. The model on Groq only understands; a deterministic planner decides. The model makes one tool call per turn, which lost items from long voice notes, so it now answers with a single JSON of all actions — and an eval of real phrases keeps it honest.",
+    ],
+    ru: [
+      "Мой личный секретарь в Telegram: отправляю голосовое, текст или фото — получаются задачи, события в календаре и заметки, утром план, вечером итоги, между ними напоминания. События сразу попадают в Google Календарь.",
+      "Работает на Cloudflare Worker с одним Durable Object, где лежат состояние, надёжная очередь и будильники. Модель на Groq только понимает, решает детерминированный планировщик. Модель делает один вызов инструмента за ход и теряла пункты из длинных голосовых, поэтому теперь отвечает одним JSON со всеми действиями — а eval на настоящих фразах держит её в рамках.",
+    ],
+  },
+  "alaska-offers": {
+    en: [
+      "A CRM that looks for summer work for me and a few student friends on J-1 visas. It searches Google Places for businesses in Alaskan towns, reads their sites with an AI model to find the right email, scores them and sends a personal letter from me.",
+      "Places is used in its free ID-only mode, with paid details fetched once per new business, and rejected ones are remembered so they're never paid for twice. Replies and progress come to a Telegram bot.",
+    ],
+    ru: [
+      "CRM, которая ищет летнюю работу мне и паре друзей-студентов по визе J-1. Ищет бизнесы в городах Аляски через Google Places, читает их сайты ИИ-моделью, чтобы найти нужный email, оценивает и отправляет личное письмо от моего имени.",
+      "Places используется в бесплатном режиме «только ID», платные детали запрашиваются один раз на новый бизнес, а отсеянные запоминаются, чтобы никогда не платить за них дважды. Ответы и прогресс приходят в Telegram-бота.",
+    ],
+  },
+  cargoruqsat: {
+    en: [
+      "Trucks crossing from Kazakhstan to China book a place in the border queue online, and the good dates go in minutes. This bot watches two crossings — Nur Zholy–Khorgos and Kalzhat–Dulaty — and grabs the earliest date the moment it appears.",
+      "The free places turned out to be visible without logging in, so monitoring never touches the client's account. The site recalculates about every twenty minutes, so the bot sleeps until the next expected refresh, and it counts booking attempts, because five unfinished ones in a day block the account for three hours.",
+    ],
+    ru: [
+      "Грузовики, идущие из Казахстана в Китай, бронируют место в очереди на границе онлайн, и хорошие даты уходят за минуты. Этот бот следит за двумя переходами — Нур Жолы – Хоргос и Калжат – Дулаты — и забирает самую раннюю дату, как только она появляется.",
+      "Свободные места оказались видны без входа, поэтому мониторинг вообще не трогает аккаунт клиента. Сайт пересчитывается примерно раз в двадцать минут, и бот спит до следующего ожидаемого обновления, а попытки брони считает: пять незавершённых за сутки блокируют аккаунт на три часа.",
+    ],
+  },
+  "focus-bali": {
+    en: [
+      "A landing page for a closed nine-day VIP tour to Bali, in Kazakh for a Kazakh-speaking audience: the programme day by day, the villa, the yacht, the experts who travel with the group, and the price.",
+      "The hero is a video cut clean of any baked-in text, with the typography set on top so it stays sharp. Images I didn't have were generated, and the fonts were chosen for full Kazakh coverage.",
+    ],
+    ru: [
+      "Лендинг закрытого девятидневного VIP-тура на Бали, на казахском для казахоязычной аудитории: программа по дням, вилла, яхта, эксперты, которые едут с группой, и цена.",
+      "Первый экран — видео, очищенное от вшитого текста, а типографика поставлена поверх, чтобы оставаться чёткой. Недостающие картинки сгенерированы, шрифты подобраны с полным покрытием казахских букв.",
+    ],
+  },
+  kerege: {
+    en: [
+      "A site for KEREGE, a showroom of decorative wall panels in Shymkent and Almaty. It's deliberately not a shop: three actions — write on WhatsApp, get a route to the showroom, become a partner — and prices are discussed in chat.",
+      "The catalogue photos came from different shoots, so I wrote a script that evens out their backgrounds to one tone and feathers the edges, and the catalogue stopped looking like a collage.",
+    ],
+    ru: [
+      "Сайт для KEREGE — шоурума декоративных стеновых панелей в Шымкенте и Алматы. Это намеренно не магазин: три действия — написать в WhatsApp, построить маршрут до шоурума, стать партнёром, — а цены обсуждаются в чате.",
+      "Фото каталога были с разных съёмок, поэтому я написал скрипт, который выравнивает их фон в один тон и растушёвывает края, — каталог перестал выглядеть коллажем.",
+    ],
+  },
+  tenderai: {
+    en: [
+      "The interface of a B2B tender platform, rebuilt from a v0 export to a written spec and adapted to Kazakhstan: tenge, and the state, Samruk-Kazyna and commercial procurement sources instead of the Russian laws in the spec.",
+      "Lots move across a kanban, each tender opens in a modal on top of the board or as its own page from a direct link, and an AI analysis of every lot is simulated. 93 unit tests and 45 end-to-end tests.",
+    ],
+    ru: [
+      "Интерфейс B2B-платформы тендеров, пересобранный из экспорта v0 по письменному ТЗ и адаптированный под Казахстан: тенге и источники — госзакуп, Самрук-Казына и коммерческие закупки — вместо российских законов из ТЗ.",
+      "Лоты двигаются по канбану, каждый тендер открывается модалкой поверх доски или отдельной страницей по прямой ссылке, ИИ-анализ лота симулируется. 93 юнит-теста и 45 end-to-end.",
+    ],
+  },
+  "bereke-auto": {
+    en: [
+      "A fleet-rental company's CRM, inherited after its developer vanished, with the source only on the server. Kaspi invoices to drivers had stopped arriving, and before that some went to drivers whose contracts were already closed.",
+      "Reading the system through its own API: the Kaspi session died because someone logged into the cashier's account from another device, and closed contracts kept billing because the driver fell back to a per-driver daily amount that was never reset. Private client work, so no screenshots.",
+    ],
+    ru: [
+      "CRM компании по аренде авто, доставшаяся после исчезнувшего разработчика, с исходниками только на сервере. Счета Kaspi водителям перестали приходить, а до этого часть уходила тем, у кого договор уже закрыт.",
+      "Разобрал систему через её же API: сессия Kaspi умирала, потому что кто-то входил в аккаунт кассира с другого устройства, а закрытые договоры продолжали выставлять счета, потому что водитель откатывался на личную ежедневную сумму, которую никто не обнулял. Закрытая клиентская работа, поэтому без скриншотов.",
+    ],
+  },
+  "story-shorts": {
+    en: [
+      "A pipeline for vertical story videos: give it a topic, and Claude writes the script and the scenes as Remotion components, edge-tts voices it, ffmpeg mixes the music under the voice, Remotion renders, and a QC step checks the result.",
+      "The hard part was timing. The speech engine's word timestamps run up to 135 ms ahead of the actual sound depending on the speaking rate, so the pipeline calibrates them per episode from the silences in the audio.",
+    ],
+    ru: [
+      "Конвейер вертикальных видео-историй: даёшь тему — Claude пишет сценарий и сцены как компоненты Remotion, edge-tts озвучивает, ffmpeg сводит музыку под голос, Remotion рендерит, а шаг QC проверяет результат.",
+      "Самым сложным оказался тайминг. Метки слов из синтеза речи опережают реальный звук до 135 мс в зависимости от темпа, поэтому конвейер калибрует их на каждый эпизод по паузам в аудио.",
+    ],
+  },
+  "kommo-mcp": {
+    en: [
+      "An MCP server that lets Claude and other assistants work with a Kommo CRM account: 23 tools for leads, contacts, companies, tasks and notes, plus read-only pipelines, users and custom fields. Deleting is deliberately not among them.",
+      "It ships twice from the same tool logic: as a local server over stdio and as a remote one on a Cloudflare Worker with Durable Objects.",
+    ],
+    ru: [
+      "MCP-сервер, через который Claude и другие ассистенты работают с аккаунтом Kommo CRM: 23 инструмента для сделок, контактов, компаний, задач и заметок, плюс только чтение воронок, пользователей и полей. Удаления среди них намеренно нет.",
+      "Поставляется дважды из одной и той же логики инструментов: локальным сервером по stdio и удалённым — на Cloudflare Worker с Durable Objects.",
+    ],
+  },
+  "dramify-bot": {
+    en: [
+      "For an animation studio that makes films about couples: when a deal reaches the «Script» stage, the bot asks the client for their love story in Telegram, then writes a strict frame-by-frame brief with a fixed prompt and puts it into the CRM deal with a review task.",
+      "Each deal has its own Durable Object with the conversation and a silence timer. The brief is validated and gets one corrective retry; if it still fails, a person takes over.",
+    ],
+    ru: [
+      "Для студии, которая делает анимационные ролики о парах: когда сделка доходит до этапа «Сценарий», бот просит у клиента историю любви в Telegram, пишет строгое покадровое ТЗ по фиксированному промпту и кладёт его в сделку CRM с задачей на проверку.",
+      "У каждой сделки свой Durable Object с диалогом и таймером тишины. ТЗ проверяется и получает одну попытку исправления; если и она не прошла — подключается человек.",
+    ],
+  },
+  topbir: {
+    en: [
+      "A public pay-to-rank leaderboard: companies pay through Stripe Checkout to stand higher, and the minimum to overtake is the leader's total plus a dollar. No accounts at all.",
+      "Only the Stripe webhook moves a company's total, money is kept in cents, and ties go to whoever claimed first.",
+    ],
+    ru: [
+      "Публичный лидерборд «плати и поднимайся»: компании платят через Stripe Checkout, чтобы стоять выше, а минимальная цена обгона — сумма лидера плюс доллар. Без аккаунтов вообще.",
+      "Сумму компании двигает только вебхук Stripe, деньги хранятся в центах, а при равенстве выше тот, кто заплатил раньше.",
+    ],
+  },
+  higgsapi: {
+    en: [
+      "A team entry for the Higgsfield contest: an AI video editor forked from Diffusion Studio. I was on the frontend and the UX/UI.",
+      "My part was the AI-edit flow and a comparison curtain that slides between the original clip and the AI variation, in SolidJS with Kobalte.",
+    ],
+    ru: [
+      "Командная работа на конкурс Higgsfield: ИИ-видеоредактор на основе Diffusion Studio. Я отвечал за фронтенд и UX/UI.",
+      "Моя часть — сценарий ИИ-правок и шторка сравнения, которая ездит между исходным клипом и вариантом от ИИ, на SolidJS с Kobalte.",
+    ],
+  },
+  "threads-botty": {
+    en: [
+      "A Node CLI with no dependencies for the Threads API: OAuth, posting, replies and token refresh from the terminal.",
+      "The bug worth remembering: OAuth returns the user id as a number larger than JavaScript can hold, so JSON.parse rounded it and every later request failed. A big-int-safe parser fixed it.",
+    ],
+    ru: [
+      "Node CLI без зависимостей для API Threads: OAuth, посты, ответы и продление токена из терминала.",
+      "Баг, который стоит помнить: OAuth отдаёт id пользователя числом больше, чем помещается в JavaScript, JSON.parse его округлял — и все следующие запросы падали. Починил парсером, безопасным для больших чисел.",
+    ],
+  },
+  jobfinder: {
+    en: [
+      "A personal pipeline that looks for fully remote jobs open to someone in Kazakhstan: discovery across job boards, enrichment, and scoring against my CV.",
+      "The gates are soft on purpose — a job is only blocked by an explicit restriction, not by missing data — and the facts it may use about me are pulled from the CV by regular expressions, not by a model.",
+    ],
+    ru: [
+      "Личный конвейер, который ищет полностью удалённые вакансии, открытые для человека из Казахстана: сбор с площадок, обогащение и оценка по моему резюме.",
+      "Фильтры намеренно мягкие — вакансию блокирует только явное ограничение, а не отсутствие данных, — а факты обо мне, которые можно использовать, достаются из резюме регулярками, а не моделью.",
+    ],
+  },
 };

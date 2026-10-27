@@ -6,6 +6,7 @@ import { usePrefersReducedMotion } from "@/components/motion-primitives";
 import { HEADS, headSrc } from "@/data/heads";
 import { site } from "@/data/site";
 import { useT } from "@/lib/useT";
+import { useOpenDiscuss } from "@/components/discuss/DiscussProvider";
 
 /** Every look from the page, flicking by like a slot machine. Click for the next. */
 function CyclingHead({ label }: { label: string }) {
@@ -48,6 +49,7 @@ function CyclingHead({ label }: { label: string }) {
 
 export function Contacts({ sectionRef }: { sectionRef: RefObject<HTMLElement | null> }) {
   const { t, locale } = useT();
+  const openDiscuss = useOpenDiscuss();
   const channels = [
     { label: t.contacts.call, value: site.phone, href: `tel:+${site.whatsapp}` },
     { label: t.contacts.telegram, value: site.telegramHandle, href: site.telegram },
@@ -71,6 +73,14 @@ export function Contacts({ sectionRef }: { sectionRef: RefObject<HTMLElement | n
         <h2 className="mt-6 max-w-[640px] text-[clamp(26px,2.5vw,38px)] leading-[1.15] tracking-[-0.02em]">
           {t.contacts.title}
         </h2>
+        <button
+          type="button"
+          onClick={openDiscuss}
+          className="mt-7 inline-flex h-12 items-center gap-2.5 rounded-full bg-ink px-6 text-[15px] font-medium text-white transition-opacity hover:opacity-85 active:scale-[0.97]"
+        >
+          <WhatsappIcon size={18} />
+          {t.discuss.cta}
+        </button>
 
         <div className="mt-14 grid w-full max-w-[1120px] gap-9 md:mt-16 md:grid-cols-3 md:gap-6">
           {channels.map((c) => (

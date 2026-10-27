@@ -14,6 +14,7 @@ import type { Locale } from "../lib/locale";
 import { ui } from "../data/ui";
 import { SITE_URL, SITE_DESCRIPTION } from "../data/site";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { DiscussProvider } from "../components/discuss/DiscussProvider";
 
 function NotFoundComponent() {
   const { locale } = Route.useRouteContext();
@@ -141,7 +142,9 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <DiscussProvider>
+        <Outlet />
+      </DiscussProvider>
     </QueryClientProvider>
   );
 }

@@ -57,7 +57,6 @@ function Index() {
           goTo={home.goTo}
           stageRef={home.stageRef}
           probeRef={home.probeRef}
-          contactsStop={steps + 1}
         />
         <WorkSection sectionRef={home.workRef} />
         <Contacts sectionRef={home.contactsRef} />

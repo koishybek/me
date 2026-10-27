@@ -31,7 +31,24 @@ export const timeline: TimelineItem[] = [
     head: "borik",
     start: { y: 2026, m: 8 },
     end: "now",
-    related: ["qulture", "dramify", "janjurek", "axion", "auction"],
+    related: [
+      "qulture",
+      "franchone",
+      "homemax",
+      "tasks-bot",
+      "itkomek",
+      "skillhub",
+      "hr-komanda",
+      "bauyrdaq",
+      "bereke-auto",
+      "cargoruqsat",
+      "kommo-mcp",
+      "dramify-bot",
+      "dramify",
+      "janjurek",
+      "axion",
+      "auction",
+    ],
     copy: {
       en: {
         org: "Independent practice",
@@ -99,7 +116,15 @@ export const timeline: TimelineItem[] = [
     head: "laurel",
     start: { y: 2026 },
     end: { y: 2026 },
-    related: ["viral-trend-presets", "mentoriahub", "caspianpulse", "bahandi", "kompra-mcp"],
+    related: [
+      "viral-trend-presets",
+      "agentix",
+      "mentoriahub",
+      "caspianpulse",
+      "bahandi",
+      "kompra-mcp",
+      "higgsapi",
+    ],
     copy: {
       en: {
         org: "Hackathons & contests",
@@ -134,7 +159,7 @@ export const timeline: TimelineItem[] = [
     head: "summer",
     start: { y: 2025 },
     end: { y: 2025 },
-    related: ["swat"],
+    related: ["swat", "alaska-offers"],
     copy: {
       en: {
         org: "Work & Travel USA",

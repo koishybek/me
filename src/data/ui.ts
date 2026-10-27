@@ -36,6 +36,11 @@ type Dict = {
   work: {
     title: string;
     lede: string;
+    featured: string;
+    more: string;
+    moreLede: string;
+    showAll: string;
+    collapse: string;
     all: string;
     allProjects: string;
     filters: { all: string; commercial: string; product: string; hackathon: string };
@@ -49,6 +54,23 @@ type Dict = {
     chapter: string;
     prev: string;
     next: string;
+  };
+  discuss: {
+    cta: string;
+    ctaShort: string;
+    title: string;
+    lede: string;
+    company: string;
+    companyPh: string;
+    need: string;
+    types: string[];
+    phone: string;
+    send: string;
+    hint: string;
+    sent: string;
+    reopen: string;
+    close: string;
+    messageHeading: string;
   };
   contacts: {
     title: string;
@@ -107,6 +129,11 @@ const en: Dict = {
   work: {
     title: "Work",
     lede: "Things I've built and shipped — client work, my own products and hackathon entries.",
+    featured: "Selected",
+    more: "More projects",
+    moreLede: "Everything else: client sites and bots, my own tools, hackathons.",
+    showAll: "Show all",
+    collapse: "Collapse",
     all: "All work",
     allProjects: "All projects",
     filters: { all: "All", commercial: "Commercial", product: "Products", hackathon: "Hackathons" },
@@ -120,6 +147,23 @@ const en: Dict = {
     chapter: "Chapter",
     prev: "Previous",
     next: "Next",
+  },
+  discuss: {
+    cta: "Discuss a project",
+    ctaShort: "Discuss",
+    title: "Let's discuss your project",
+    lede: "Leave the company and a number — WhatsApp opens with the message to me ready to send.",
+    company: "Company",
+    companyPh: "Company or project name",
+    need: "What you need",
+    types: ["Website", "Telegram bot", "CRM / ERP", "AI agent", "Other"],
+    phone: "Phone",
+    send: "Send to WhatsApp",
+    hint: "I usually reply within a day.",
+    sent: "WhatsApp opened in a new tab.",
+    reopen: "Open it again",
+    close: "Close",
+    messageHeading: "New request · koishybek.me",
   },
   contacts: {
     title: "I'd be glad to talk about what I can build for your team",
@@ -182,6 +226,11 @@ const ru: Dict = {
   work: {
     title: "Работы",
     lede: "То, что я построил и запустил, — клиентские проекты, свои продукты и хакатоны.",
+    featured: "Избранное",
+    more: "Ещё проекты",
+    moreLede: "Всё остальное: сайты и боты для клиентов, свои инструменты, хакатоны.",
+    showAll: "Показать все",
+    collapse: "Свернуть",
     all: "Все работы",
     allProjects: "Все проекты",
     filters: { all: "Все", commercial: "Коммерческие", product: "Продукты", hackathon: "Хакатоны" },
@@ -195,6 +244,23 @@ const ru: Dict = {
     chapter: "Этап",
     prev: "Назад",
     next: "Дальше",
+  },
+  discuss: {
+    cta: "Обсудить проект",
+    ctaShort: "Обсудить",
+    title: "Обсудим ваш проект",
+    lede: "Оставьте компанию и номер — откроется WhatsApp с готовым сообщением мне.",
+    company: "Компания",
+    companyPh: "Название компании или проекта",
+    need: "Что нужно",
+    types: ["Сайт", "Telegram-бот", "CRM / ERP", "AI-агент", "Другое"],
+    phone: "Телефон",
+    send: "Отправить в WhatsApp",
+    hint: "Обычно отвечаю в течение дня.",
+    sent: "WhatsApp открылся в новой вкладке.",
+    reopen: "Открыть ещё раз",
+    close: "Закрыть",
+    messageHeading: "Новая заявка · koishybek.me",
   },
   contacts: {
     title: "Буду рад обсудить, что я могу сделать для вашей команды",
@@ -225,7 +291,7 @@ const ru: Dict = {
     body: "Такой страницы нет или она переехала.",
     home: "На главную",
   },
-  status: { live: "В работе", prototype: "Прототип", private: "Закрытый", archived: "В архиве" },
+  status: { live: "Работает", prototype: "Прототип", private: "Закрытый", archived: "В архиве" },
 };
 
 export const ui: Record<Locale, Dict> = { en, ru };

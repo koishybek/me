@@ -15,6 +15,7 @@ import { HEAD_CORNER, HEAD_SIZES, headSrc, headSrcSet } from "@/data/heads";
 import { intro, site } from "@/data/site";
 import { STAGE_HEADS, timeline, type TimelineItem } from "@/data/timeline";
 import { useT } from "@/lib/useT";
+import { useOpenDiscuss } from "@/components/discuss/DiscussProvider";
 
 const slotOf = (index: number, step: number) => {
   const d = index - step;
@@ -34,15 +35,14 @@ export function Stage({
   goTo,
   stageRef,
   probeRef,
-  contactsStop,
 }: {
   step: number;
   goTo: (stop: number) => void;
   stageRef: RefObject<HTMLElement | null>;
   probeRef: RefObject<HTMLDivElement | null>;
-  contactsStop: number;
 }) {
   const { t, locale } = useT();
+  const openDiscuss = useOpenDiscuss();
   const fine = useFinePointer();
   const reduced = usePrefersReducedMotion();
   const tilts = useRef<(HTMLDivElement | null)[]>([]);
@@ -187,7 +187,7 @@ export function Stage({
               </p>
             ))}
             <div className="mt-7 flex flex-wrap gap-2 max-md:mt-5">
-              <button type="button" className="chip-btn group" onClick={() => goTo(contactsStop)}>
+              <button type="button" className="chip-btn group" onClick={openDiscuss}>
                 {t.stage.getInTouch}
                 <Asterisk
                   size={13}

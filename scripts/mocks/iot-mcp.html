@@ -1,0 +1,163 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>iot mcp</title>
+<!-- An MCP server has no screen of its own. Left: tool names exactly as in
+     server.py. Right: an illustrative exchange — the shape of a real session,
+     not a transcript, so it carries no real figures. -->
+<style>
+  @font-face {
+    font-family: "Onest";
+    font-weight: 400 500;
+    src: url("../../public/fonts/onest-normal-400_500-cyrillic.woff2") format("woff2");
+    unicode-range: U+0400-045F;
+  }
+  @font-face {
+    font-family: "Onest";
+    font-weight: 400 500;
+    src: url("../../public/fonts/onest-normal-400_500-latin.woff2") format("woff2");
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html,
+  body {
+    width: 1440px;
+    height: 900px;
+  }
+  body {
+    background: #f4f2ee;
+    font-family: "Onest", system-ui, sans-serif;
+    color: #141414;
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 28px;
+    padding: 64px 72px;
+  }
+  .tools {
+    background: #141414;
+    color: #d9d9d9;
+    border-radius: 18px;
+    padding: 24px;
+    font:
+      13px/1.85 ui-monospace,
+      Consolas,
+      monospace;
+    overflow: hidden;
+  }
+  .tools h4 {
+    font: 500 13px "Onest";
+    color: #fff;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .tools h4 span {
+    color: #7dd87d;
+  }
+  .tools div::before {
+    content: "▸ ";
+    color: #6b6b6b;
+  }
+  .tools .on {
+    color: #fff;
+  }
+  .tools .on::before {
+    color: #7dd87d;
+  }
+  .chat {
+    background: #fff;
+    border-radius: 18px;
+    padding: 36px 44px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: 0 30px 60px -40px rgba(0, 0, 0, 0.3);
+  }
+  .q {
+    align-self: flex-end;
+    background: #f1efe9;
+    border-radius: 16px;
+    padding: 14px 18px;
+    font-size: 17px;
+    max-width: 70%;
+  }
+  .calls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .call {
+    font:
+      13px ui-monospace,
+      Consolas,
+      monospace;
+    background: #f6f6f6;
+    border: 1px solid #e8e8e8;
+    border-radius: 999px;
+    padding: 6px 12px;
+  }
+  .call b {
+    color: #1f7a3a;
+    font-weight: 500;
+  }
+  .a {
+    font-size: 17px;
+    line-height: 1.6;
+    max-width: 88%;
+  }
+  .a p + p {
+    margin-top: 10px;
+  }
+  .muted {
+    color: #8a8a8a;
+    font-size: 13px;
+  }
+  .note {
+    margin-top: auto;
+    font-size: 12px;
+    color: #a0a0a0;
+  }
+</style>
+<div class="tools">
+  <h4>smart-metrix MCP <span>● 49 tools · read-only</span></h4>
+  <div>address_list</div>
+  <div>address_read</div>
+  <div>data_store_list</div>
+  <div>device_list</div>
+  <div>device_read</div>
+  <div>event_list</div>
+  <div class="on">event_type_list</div>
+  <div class="on">gateway_list</div>
+  <div class="on">gateway_stats</div>
+  <div>installation_place_list</div>
+  <div>location_list</div>
+  <div class="on">meter_list</div>
+  <div>meter_read</div>
+  <div>meter_model_list</div>
+  <div>meter_installation_list</div>
+  <div>meter_commands</div>
+  <div>…</div>
+</div>
+<div class="chat">
+  <p class="muted">Claude · подключён smart-metrix</p>
+  <div class="q">Какие шлюзы не выходили на связь с прошлой ночи и сколько счётчиков за ними?</div>
+  <div class="calls">
+    <span class="call"><b>gateway_list</b>(status="offline")</span>
+    <span class="call"><b>gateway_stats</b>(id=…)</span>
+    <span class="call"><b>meter_list</b>(gateway_id=…)</span>
+    <span class="call"><b>event_type_list</b>()</span>
+  </div>
+  <div class="a">
+    <p>
+      Нашёл шлюзы без связи после полуночи, по каждому — адрес, последний сеанс и список счётчиков
+      за ним.
+    </p>
+    <p>Показать события по этим счётчикам за неделю или выгрузить список для выезда бригады?</p>
+  </div>
+  <p class="note">
+    Только чтение: у ассистента нет команд и управления задвижками — запись в живую систему учёта
+    невозможна.
+  </p>
+</div>
