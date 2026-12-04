@@ -28,7 +28,7 @@
   --bg: #ffffff;
   --ink: #0e0e0e;
   /* 4.95:1 on white — body copy that has to stay readable. */
-  --ink-2: #707070;
+  --ink-2: #666666; /* 5.0:1 on --chip, 5.7:1 on white (WCAG AA) */
   /* 3.2:1 — only for type at 24px and up, where AA asks for 3:1. */
   --ink-3: #8e8e8e;
   --line: #e6e6e6;

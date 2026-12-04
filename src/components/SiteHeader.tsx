@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
 import { site } from "@/data/site";
 import { useT } from "@/lib/useT";
@@ -24,11 +24,23 @@ export function SiteHeader({
   const { t } = useT();
   const openDiscuss = useOpenDiscuss();
   const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     document.documentElement.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    // Focus the first link, close on Escape and hand focus back to the toggle.
+    menuRef.current?.querySelector<HTMLElement>("a,button")?.focus();
+    const toggle = toggleRef.current;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
     return () => {
       document.documentElement.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+      toggle?.focus({ preventScroll: true });
     };
   }, [open]);
 
@@ -87,8 +99,10 @@ export function SiteHeader({
           <LangSwitch />
           <button
             type="button"
+            ref={toggleRef}
             className="text-[14px] font-medium lg:hidden"
             aria-expanded={open}
+            aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
           >
             {open ? t.nav.close : t.nav.menu}
@@ -100,8 +114,12 @@ export function SiteHeader({
           for fixed children, which would squeeze the menu into 64px. */}
       {open &&
         createPortal(
-          <div className="fixed inset-x-0 top-[var(--header-h)] bottom-0 z-40 flex flex-col bg-white px-[var(--gutter)] pt-8 pb-10 lg:hidden">
-            <nav className="flex flex-col gap-4">
+          <div
+            id="mobile-menu"
+            ref={menuRef}
+            className="fixed inset-x-0 top-[var(--header-h)] bottom-0 z-40 flex flex-col bg-white px-[var(--gutter)] pt-8 pb-10 lg:hidden"
+          >
+            <nav aria-label={t.nav.menu} className="flex flex-col gap-4">
               {SECTIONS.map((s) => (
                 <Link
                   key={s}
@@ -160,7 +178,6 @@ function LangSwitch() {
             key={l}
             type="button"
             aria-pressed={on}
-            aria-label={LANG_LABEL[l].name}
             lang={l}
             onClick={() => !on && chooseLocale(l)}
             className={
@@ -170,6 +187,8 @@ function LangSwitch() {
             }
           >
             {LANG_LABEL[l].short}
+            {/* The accessible name starts with the visible label (WCAG 2.5.3) and adds the full name. */}
+            <span className="sr-only"> — {LANG_LABEL[l].name}</span>
           </button>
         );
       })}

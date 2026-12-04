@@ -81,7 +81,9 @@ function PrivacyPage() {
     <>
       <SiteHeader />
       <main className="wrap max-w-[760px] pt-[calc(var(--header-h)+8svh)] pb-24">
-        <h1 className="text-[clamp(36px,4vw,60px)] leading-none tracking-[-0.035em]">{p.title}</h1>
+        <h1 className="text-[clamp(32px,4vw,60px)] leading-[1.05] tracking-[-0.035em] [overflow-wrap:anywhere] hyphens-auto">
+          {p.title}
+        </h1>
         <p className="mt-4 text-[14px] text-ink-2">{p.updated}</p>
         <p className="mt-8 text-[18px] leading-relaxed">{p.lede}</p>
 
