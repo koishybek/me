@@ -6,7 +6,7 @@
 |---|---|---|
 | First version (iteration 0, 8–11 Sep 2026) | **Lovable** (vibe-coding platform) | Lovable-generated commits `5081cd0` … `580b6f9`; Lovable project metadata in `.lovable/project.json` and the original README |
 | Iterations 1–2 (Sep–Oct 2026) | AI-assisted edits | commit history (`b9a0d46` … `df37a8f`) |
-| Iteration 3, TSIS #01 (2–4 Dec 2026) | **Claude Code** (Anthropic CLI in VS Code), model **Claude Opus 5.5** (`claude-opus-5-5`); sub-agents for translation, code review and testing | `03_AI_Evidence.pdf` (exact prompts and complete responses), commits `6b8cae7` and later |
+| Iteration 3, TSIS #01 (2–4 Dec 2026) | **Claude Code** (Anthropic CLI in VS Code), model **Claude Opus 5.5** (`claude-opus-5-5`); sub-agents for translation, code review and testing | `03_AI_Evidence.pdf` (10 exchanges: prompts and complete responses), commits `6b8cae7` and later |
 
 
 ## 4.2 Initial prompt and first usable output

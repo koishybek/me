@@ -13,8 +13,9 @@ prompts, every task carried its context:
 - **Relevant files** — the reviewer got the brief's requirements and the code paths to look at; the test agent got
   the site facts (routes, labels, cookie names) it needed.
 
-Six meaningful exchanges with exact prompts and complete responses are in **`03_AI_Evidence.pdf`** (planning,
-implementation, debugging, refactoring, testing, review).
+Ten exchanges with their prompts and complete responses are in **`03_AI_Evidence.pdf`** (planning,
+implementation, debugging, refactoring, testing, review). The six prompts I wrote for sub-agents are verbatim; my four
+chat messages to the assistant were informal Russian and are given translated into English, with the meaning unchanged.
 
 ## 7.2 Agentic code review
 
@@ -51,4 +52,4 @@ was re-run on the deployed site (05-testing.md).
 
 During implementation the AI also proposed and verified fixes that were not in the formal review, e.g. the header
 did not fit three languages on phones (found by measuring 27 language × width combinations), and the first screen
-hid its buttons on 360×640 phones. Both were fixed and re-measured (exchange E4 in `03_AI_Evidence.pdf`).
+hid its buttons on 360×640 phones. Both were fixed and re-measured (exchanges E3 and E5 in `03_AI_Evidence.pdf`).
