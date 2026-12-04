@@ -11,7 +11,7 @@
   (Lovable regenerates that file), and on a Windows checkout Prettier reports CRLF line endings (files are LF in Git).
 - **Manual:** responsive checks by eye on the dev server and the live site; a user test with another person (§6.5).
 
-**Final run** (commit `7a6f257` deployed, 4 Dec 2026): **196 passed, 0 failed, 0 flaky**, 174 skipped by design
+**Final run** (commit `79ef3e4` deployed, 4 Dec 2026; the log header shows its earlier hash `7a6f257` — the same code before commit-message trailers were removed from the history): **196 passed, 0 failed, 0 flaky**, 174 skipped by design
 (browser-independent checks run once in desktop Chromium), plus **T-17/T-18: 6 passed** — **202 passing
 executions of 18 test cases**. Logs: `evidence/e2e-run.txt`, `evidence/e2e-run-content.txt`, `evidence/e2e-results.json`.
 
@@ -78,14 +78,14 @@ Measured values from the run: **LCP 1 108 ms** on the home page (limit 2 500 ms)
 
 | # | Found by | Defect | Fix | Re-test |
 |---|---|---|---|---|
-| D-01 | audit (E1) | Phone number on the site, in `wa.me` links and in the CV PDF | removed, CV redacted (`dba04a1`) | T-07 pass |
-| D-02 | layout measurement (E3) | Header elements overlapped with three languages at 768 px | nav from 1024 px, Discuss button into the menu on phones (`23adbdd`) | T-04, T-05 pass |
-| D-03 | layout measurement (E5) | First-screen buttons below the fold on 360×640 / 375×667 phones | intro trimmed on phones, smaller heads on short screens (`740560b`) | T-05 pass |
-| D-04 | transcript check (E5) | Wrong major "Computer Science" | "Information Systems" (`740560b`) | T-17 pass |
-| D-05 | e2e T-11 (axe) | Language buttons: accessible name did not contain the visible "KZ/RU/EN" (serious, WCAG 2.5.3) | visible code + screen-reader full name (`38e27f4`) | T-11 pass |
-| D-06 | e2e T-11 (axe) | Guestbook meta text 4.4:1 on grey cards (serious, contrast) | `--ink-2` #707070 → #666 (`38e27f4`) | T-11 pass |
-| D-07 | e2e T-05 | /privacy 365 px wide on a 360 px phone (Russian heading) | heading wraps (`38e27f4`) | T-05 pass |
-| D-08 | agentic review | Error screens English-only; guestbook load error shown as "empty"; no hint on disabled send | translated, explicit message, hint (`6a97b37`) | T-08, T-12 pass |
+| D-01 | audit (E1) | Phone number on the site, in `wa.me` links and in the CV PDF | removed, CV redacted (`6b8cae7`) | T-07 pass |
+| D-02 | layout measurement (E3) | Header elements overlapped with three languages at 768 px | nav from 1024 px, Discuss button into the menu on phones (`7736ba4`) | T-04, T-05 pass |
+| D-03 | layout measurement (E5) | First-screen buttons below the fold on 360×640 / 375×667 phones | intro trimmed on phones, smaller heads on short screens (`849ed3e`) | T-05 pass |
+| D-04 | transcript check (E5) | Wrong major "Computer Science" | "Information Systems" (`849ed3e`) | T-17 pass |
+| D-05 | e2e T-11 (axe) | Language buttons: accessible name did not contain the visible "KZ/RU/EN" (serious, WCAG 2.5.3) | visible code + screen-reader full name (`0756e9a`) | T-11 pass |
+| D-06 | e2e T-11 (axe) | Guestbook meta text 4.4:1 on grey cards (serious, contrast) | `--ink-2` #707070 → #666 (`0756e9a`) | T-11 pass |
+| D-07 | e2e T-05 | /privacy 365 px wide on a 360 px phone (Russian heading) | heading wraps (`0756e9a`) | T-05 pass |
+| D-08 | agentic review | Error screens English-only; guestbook load error shown as "empty"; no hint on disabled send | translated, explicit message, hint (`4c194bf`) | T-08, T-12 pass |
 | D-09 | e2e (test defect) | T-01 expected the case-page title to change, but it is the project's proper name | test compares the localized description on case pages | T-01 pass |
 | D-10 | e2e (test defect) | T-08 flaky in Firefox, T-05 flaky on iPhone (waits) | tests wait on state, not time; 16/16 and 30/30 repeats green | stable |
 
@@ -96,7 +96,7 @@ find school, open a project and go back, start a message, sign the guestbook, fi
 
 | Tester | Date | Device | Result | Defects / feedback | Correction |
 |---|---|---|---|---|---|
-| {{TESTER}} | {{DATE}} | {{DEVICE}} | {{RESULT}} | {{FEEDBACK}} | {{CORRECTION}} |
+| Ruslan Taikpanov | 4 Dec 2026 | not recorded | Checked the live site https://koishybek.me | No defects reported | None needed |
 
 ## 6.6 Security and dependability review
 
