@@ -3,21 +3,21 @@
  *
  * On the server we read the `lang` cookie, then Accept-Language, so the first
  * paint is already in the right language; on the client the same cookie, then
- * navigator.language. Anything that looks Russian gets Russian; every other
- * reader gets English.
+ * navigator.language. Kazakh gets Kazakh, anything else from the region gets
+ * Russian, every other reader gets English.
  */
 import { createIsomorphicFn } from "@tanstack/react-start";
 import { getRequestHeader } from "@tanstack/react-start/server";
 
-export const LOCALES = ["en", "ru"] as const;
+export const LOCALES = ["kk", "ru", "en"] as const;
 export type Locale = (typeof LOCALES)[number];
 
 export const DEFAULT_LOCALE: Locale = "en";
 
 const COOKIE = "lang";
 
-/** Languages whose speakers should get the Russian copy. */
-const RUSSIAN_TAGS = ["ru", "kk", "be", "uk", "ky", "uz", "tg", "az", "hy"];
+/** Languages whose speakers should get the Russian copy (Kazakh has its own). */
+const RUSSIAN_TAGS = ["ru", "be", "uk", "ky", "uz", "tg", "az", "hy"];
 
 /**
  * Pick a locale from an Accept-Language value or a single browser tag.
@@ -39,6 +39,7 @@ export function pickLocale(header: string | undefined | null): Locale {
 
   for (const entry of ranked) {
     const base = entry.tag.split("-")[0] ?? "";
+    if (base === "kk") return "kk";
     if (RUSSIAN_TAGS.includes(base)) return "ru";
     if (base === "en") return "en";
   }
@@ -47,7 +48,7 @@ export function pickLocale(header: string | undefined | null): Locale {
 
 /** The locale saved by the header switch, if there is one. */
 export function localeFromCookie(cookie: string | undefined | null): Locale | null {
-  const match = cookie?.match(/(?:^|;\s*)lang=(en|ru)(?:;|$)/);
+  const match = cookie?.match(/(?:^|;\s*)lang=(kk|en|ru)(?:;|$)/);
   return match ? (match[1] as Locale) : null;
 }
 

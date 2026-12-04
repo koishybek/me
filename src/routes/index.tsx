@@ -8,17 +8,15 @@ import { Dots } from "@/components/home/Dots";
 import { useHomeScroll } from "@/components/home/useHomeScroll";
 import { STAGE_HEADS, timeline } from "@/data/timeline";
 import { useT } from "@/lib/useT";
-
-const description =
-  "Two years of production experience — RAG pipelines, LLM integration, IoT anomaly detection and the apps people use on top of them. Almaty-based, open to full-time roles.";
+import { ui } from "@/data/ui";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
+  head: ({ match }) => ({
     meta: [
-      { title: "Olzhas Koishybek — AI / LLM Engineer" },
-      { name: "description", content: description },
-      { property: "og:title", content: "Olzhas Koishybek — AI / LLM Engineer" },
-      { property: "og:description", content: description },
+      { title: ui[match.context.locale].meta.title },
+      { name: "description", content: ui[match.context.locale].meta.description },
+      { property: "og:title", content: ui[match.context.locale].meta.title },
+      { property: "og:description", content: ui[match.context.locale].meta.description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

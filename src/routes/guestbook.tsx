@@ -4,21 +4,22 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { GuestbookCard, GuestbookForm, useGuestbook } from "@/components/Guestbook";
 import { headSrc } from "@/data/heads";
 import { useT } from "@/lib/useT";
+import { ui } from "@/data/ui";
 
 export const Route = createFileRoute("/guestbook")({
-  head: () => ({
-    meta: [
-      { title: "Guestbook — Olzhas Koishybek" },
-      {
-        name: "description",
-        content: "Notes left by people reading Olzhas Koishybek's portfolio, from all over.",
-      },
-      { property: "og:title", content: "Guestbook — Olzhas Koishybek" },
-      { property: "og:description", content: "Notes left by readers from all over." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: ({ match }) => {
+    const m = ui[match.context.locale].meta;
+    return {
+      meta: [
+        { title: m.guestbookTitle },
+        { name: "description", content: m.guestbookDescription },
+        { property: "og:title", content: m.guestbookTitle },
+        { property: "og:description", content: m.guestbookDescription },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+    };
+  },
   component: GuestbookPage,
 });
 

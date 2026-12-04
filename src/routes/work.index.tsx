@@ -5,25 +5,22 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { ProjectFilters, ProjectList } from "@/components/ProjectList";
 import { filterProjects, projects, type Filter } from "@/data/projects";
 import { useT } from "@/lib/useT";
+import { ui } from "@/data/ui";
 
 export const Route = createFileRoute("/work/")({
-  head: () => ({
-    meta: [
-      { title: "All work — Olzhas Koishybek" },
-      {
-        name: "description",
-        content:
-          "Every project by Olzhas Koishybek — AI tools, MCP servers, offline-first apps and GIS work built in Kazakhstan.",
-      },
-      { property: "og:title", content: "All work — Olzhas Koishybek" },
-      {
-        property: "og:description",
-        content: "AI tools, MCP servers, offline-first apps and GIS work.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: ({ match }) => {
+    const m = ui[match.context.locale].meta;
+    return {
+      meta: [
+        { title: m.workTitle },
+        { name: "description", content: m.workDescription },
+        { property: "og:title", content: m.workTitle },
+        { property: "og:description", content: m.workDescription },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+    };
+  },
   component: WorkIndex,
 });
 

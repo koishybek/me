@@ -52,7 +52,7 @@ export function SiteHeader({
 
         <nav
           aria-label={t.nav.menu}
-          className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 text-[14px] md:flex"
+          className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 text-[14px] lg:flex"
         >
           {SECTIONS.map((s) => (
             <Link
@@ -71,22 +71,23 @@ export function SiteHeader({
           ))}
         </nav>
 
-        <div className="flex items-center gap-2.5 md:gap-4">
+        <div className="flex items-center gap-2.5 lg:gap-4">
           <button
             type="button"
             onClick={() => {
               setOpen(false);
               openDiscuss();
             }}
-            className="h-8 rounded-full bg-ink px-3 text-[13px] md:px-3.5 font-medium whitespace-nowrap text-white transition-opacity hover:opacity-85 active:scale-[0.97]"
+            // Below 640px the three-language switch needs the room; the button moves into the menu.
+            className="h-8 rounded-full bg-ink px-3 text-[13px] md:px-3.5 font-medium whitespace-nowrap text-white transition-opacity hover:opacity-85 active:scale-[0.97] max-sm:hidden"
           >
-            <span className="md:hidden">{t.discuss.ctaShort}</span>
-            <span className="max-md:hidden">{t.discuss.cta}</span>
+            <span className="lg:hidden">{t.discuss.ctaShort}</span>
+            <span className="max-lg:hidden">{t.discuss.cta}</span>
           </button>
           <LangSwitch />
           <button
             type="button"
-            className="text-[14px] font-medium md:hidden"
+            className="text-[14px] font-medium lg:hidden"
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
           >
@@ -99,7 +100,7 @@ export function SiteHeader({
           for fixed children, which would squeeze the menu into 64px. */}
       {open &&
         createPortal(
-          <div className="fixed inset-x-0 top-[var(--header-h)] bottom-0 z-40 flex flex-col bg-white px-[var(--gutter)] pt-8 pb-10 md:hidden">
+          <div className="fixed inset-x-0 top-[var(--header-h)] bottom-0 z-40 flex flex-col bg-white px-[var(--gutter)] pt-8 pb-10 lg:hidden">
             <nav className="flex flex-col gap-4">
               {SECTIONS.map((s) => (
                 <Link
@@ -115,6 +116,16 @@ export function SiteHeader({
                 </Link>
               ))}
             </nav>
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                openDiscuss();
+              }}
+              className="mt-8 h-12 self-start rounded-full bg-ink px-6 text-[15px] font-medium text-white transition-opacity hover:opacity-85 active:scale-[0.97] sm:hidden"
+            >
+              {t.discuss.cta}
+            </button>
             <div className="mt-auto flex flex-col gap-3 text-[15px] text-ink-2">
               <Link to="/guestbook" onClick={() => setOpen(false)}>
                 {t.nav.guestbook}
@@ -130,10 +141,16 @@ export function SiteHeader({
   );
 }
 
-/** "RU (EN)": the language in use sits in a pill. */
+/** "KZ RU (EN)": the language in use sits in a pill. */
+const LANG_LABEL: Record<Locale, { short: string; name: string }> = {
+  kk: { short: "KZ", name: "Қазақша" },
+  ru: { short: "RU", name: "Русский" },
+  en: { short: "EN", name: "English" },
+};
+
 function LangSwitch() {
   const { t, locale } = useT();
-  const options: Locale[] = ["ru", "en"];
+  const options: Locale[] = ["kk", "ru", "en"];
   return (
     <div role="group" aria-label={t.nav.language} className="flex items-center gap-1">
       {options.map((l) => {
@@ -143,6 +160,8 @@ function LangSwitch() {
             key={l}
             type="button"
             aria-pressed={on}
+            aria-label={LANG_LABEL[l].name}
+            lang={l}
             onClick={() => !on && chooseLocale(l)}
             className={
               on
@@ -150,7 +169,7 @@ function LangSwitch() {
                 : "px-[5px] py-px text-[12px] font-medium uppercase text-ink-2 transition-colors hover:text-ink"
             }
           >
-            {l}
+            {LANG_LABEL[l].short}
           </button>
         );
       })}

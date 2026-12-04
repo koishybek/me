@@ -16,15 +16,16 @@ export const Route = createFileRoute("/work/$slug")({
     if (!project) throw notFound();
     return project;
   },
-  head: ({ loaderData }) => {
+  head: ({ loaderData, match }) => {
     if (!loaderData) return { meta: [] };
     const image = `${SITE_URL}${loaderData.imageUrl ?? "/og.jpg"}`;
+    const description = line(loaderData, match.context.locale);
     return {
       meta: [
         { title: `${loaderData.name} — Olzhas Koishybek` },
-        { name: "description", content: loaderData.oneLiner },
+        { name: "description", content: description },
         { property: "og:title", content: `${loaderData.name} — Olzhas Koishybek` },
-        { property: "og:description", content: loaderData.oneLiner },
+        { property: "og:description", content: description },
         { property: "og:type", content: "article" },
         { property: "og:image", content: image },
         { name: "twitter:card", content: "summary_large_image" },
