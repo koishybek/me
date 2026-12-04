@@ -178,14 +178,21 @@ export function Stage({
               <br />
               {intro[locale].last}
             </h1>
-            {intro[locale].lines.map((line) => (
+            {intro[locale].lines.map((line, i) => (
               <p
                 key={line}
-                className="mt-5 max-w-[440px] text-[15px] leading-[1.55] text-ink-2 max-md:mt-3 max-md:text-[14px]"
+                // On phones only the first paragraph fits under the heads; the second one
+                // (studies, open to work) is repeated in the KBTU chapter and in Contacts.
+                className={`mt-5 max-w-[440px] text-[15px] leading-[1.55] text-ink-2 max-md:mt-3 max-md:text-[14px] ${i > 0 ? "max-md:hidden" : ""}`}
               >
                 {line}
               </p>
             ))}
+            <p className="mt-5 max-w-[440px] text-[13px] leading-[1.55] text-ink-2 max-md:mt-3">
+              <span className="font-medium text-ink">{intro[locale].offline.label}</span>
+              {" — "}
+              {intro[locale].offline.items.join(" · ")}
+            </p>
             <div className="mt-7 flex flex-wrap gap-2 max-md:mt-5">
               <button type="button" className="chip-btn group" onClick={openDiscuss}>
                 {t.stage.getInTouch}

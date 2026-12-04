@@ -58,6 +58,7 @@ export function ExperienceSheet({
   }, [item, onClose]);
 
   const c = item?.copy[locale];
+  const courses = item?.courses?.[locale];
   const related =
     item?.related
       .map(getProject)
@@ -131,6 +132,29 @@ export function ExperienceSheet({
                   </li>
                 ))}
               </ul>
+
+              {courses && (
+                <section className="mt-9" aria-labelledby="sheet-courses">
+                  <h4 id="sheet-courses" className="text-[14px] font-medium">
+                    {courses.title}
+                  </h4>
+                  {courses.groups.map((g) => (
+                    <div key={g.label} className="mt-4">
+                      <p className="text-[13px] text-ink-2">{g.label}</p>
+                      <ul className="mt-2 flex flex-wrap gap-1.5">
+                        {g.items.map((name) => (
+                          <li
+                            key={name}
+                            className="rounded-full bg-chip px-3 py-1.5 text-[13px] leading-tight"
+                          >
+                            {name}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </section>
+              )}
 
               {related.length > 0 && (
                 <>

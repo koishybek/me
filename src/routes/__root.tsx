@@ -6,15 +6,17 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import type { Locale } from "../lib/locale";
 import { ui } from "../data/ui";
-import { SITE_URL, SITE_DESCRIPTION } from "../data/site";
+import { SITE_URL } from "../data/site";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { DiscussProvider } from "../components/discuss/DiscussProvider";
+import { CookieNotice } from "../components/CookieNotice";
 
 function NotFoundComponent() {
   const { locale } = Route.useRouteContext();
@@ -40,7 +42,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -74,47 +76,51 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient; locale: Locale }>()({
-  head: () => ({
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "theme-color", content: "#ffffff" },
-      { title: "Olzhas Koishybek — AI / LLM Engineer" },
-      { name: "description", content: SITE_DESCRIPTION },
-      { name: "author", content: "Olzhas Koishybek" },
-      { property: "og:site_name", content: "Olzhas Koishybek" },
-      { property: "og:title", content: "Olzhas Koishybek — AI / LLM Engineer" },
-      { property: "og:description", content: SITE_DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { property: "og:image", content: `${SITE_URL}/og.jpg` },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Olzhas Koishybek — AI / LLM Engineer, Almaty" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Olzhas Koishybek — AI / LLM Engineer" },
-      { name: "twitter:description", content: SITE_DESCRIPTION },
-      { name: "twitter:image", content: `${SITE_URL}/og.jpg` },
-    ],
-    links: [
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
-      { rel: "icon", href: "/favicon.png", type: "image/png", sizes: "64x64" },
-      { rel: "alternate icon", href: "/favicon.ico", type: "image/x-icon" },
-      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
-      // Fonts are self-hosted (see scripts/fetch-fonts.mjs) so first paint does
-      // not wait on a third party. One variable Onest file per script covers
-      // both weights; the latin one is needed on every page.
-      {
-        rel: "preload",
-        as: "font",
-        type: "font/woff2",
-        href: "/fonts/onest-normal-400_500-latin.woff2",
-        crossOrigin: "anonymous",
-      },
-    ],
-  }),
+  head: ({ match }) => {
+    const m = ui[match.context.locale].meta;
+    return {
+      meta: [
+        { charSet: "utf-8" },
+        { name: "viewport", content: "width=device-width, initial-scale=1" },
+        { name: "theme-color", content: "#ffffff" },
+        { title: m.title },
+        { name: "description", content: m.description },
+        { name: "author", content: "Olzhas Koishybek" },
+        { property: "og:site_name", content: "Olzhas Koishybek" },
+        { property: "og:locale", content: m.ogLocale },
+        { property: "og:title", content: m.title },
+        { property: "og:description", content: m.description },
+        { property: "og:type", content: "website" },
+        { property: "og:image", content: `${SITE_URL}/og.jpg` },
+        { property: "og:image:width", content: "1200" },
+        { property: "og:image:height", content: "630" },
+        { property: "og:image:alt", content: m.ogAlt },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: m.title },
+        { name: "twitter:description", content: m.description },
+        { name: "twitter:image", content: `${SITE_URL}/og.jpg` },
+      ],
+      links: [
+        {
+          rel: "stylesheet",
+          href: appCss,
+        },
+        { rel: "icon", href: "/favicon.png", type: "image/png", sizes: "64x64" },
+        { rel: "alternate icon", href: "/favicon.ico", type: "image/x-icon" },
+        { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+        // Fonts are self-hosted (see scripts/fetch-fonts.mjs) so first paint does
+        // not wait on a third party. One variable Onest file per script covers
+        // both weights; the latin one is needed on every page.
+        {
+          rel: "preload",
+          as: "font",
+          type: "font/woff2",
+          href: "/fonts/onest-normal-400_500-latin.woff2",
+          crossOrigin: "anonymous",
+        },
+      ],
+    };
+  },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
@@ -144,6 +150,7 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <DiscussProvider>
         <Outlet />
+        <CookieNotice />
       </DiscussProvider>
     </QueryClientProvider>
   );

@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useInView } from "motion/react";
 import { useEffect, useRef, useState, type RefObject } from "react";
-import { DownloadIcon, GithubIcon, TelegramIcon, WhatsappIcon } from "@/components/icons";
+import { DownloadIcon, GithubIcon, LinkedinIcon, TelegramIcon } from "@/components/icons";
 import { usePrefersReducedMotion } from "@/components/motion-primitives";
 import { HEADS, headSrc } from "@/data/heads";
 import { site } from "@/data/site";
@@ -48,17 +48,16 @@ function CyclingHead({ label }: { label: string }) {
 }
 
 export function Contacts({ sectionRef }: { sectionRef: RefObject<HTMLElement | null> }) {
-  const { t, locale } = useT();
+  const { t } = useT();
   const openDiscuss = useOpenDiscuss();
   const channels = [
-    { label: t.contacts.call, value: site.phone, href: `tel:+${site.whatsapp}` },
     { label: t.contacts.telegram, value: site.telegramHandle, href: site.telegram },
     { label: t.contacts.email, value: site.email, href: `mailto:${site.email}` },
   ];
   const socials = [
     { label: "GitHub", href: site.github, icon: <GithubIcon /> },
+    { label: "LinkedIn", href: site.linkedin, icon: <LinkedinIcon /> },
     { label: "Telegram", href: site.telegram, icon: <TelegramIcon /> },
-    { label: "WhatsApp", href: `https://wa.me/${site.whatsapp}`, icon: <WhatsappIcon /> },
     { label: t.stage.cv, href: site.cvPath, icon: <DownloadIcon /> },
   ];
 
@@ -69,7 +68,7 @@ export function Contacts({ sectionRef }: { sectionRef: RefObject<HTMLElement | n
       className="relative flex min-h-[100svh] flex-col items-center px-[var(--gutter)] pt-[calc(var(--header-h)+6svh)] pb-8 text-center"
     >
       <div className="flex flex-1 flex-col items-center justify-center">
-        <CyclingHead label={locale === "ru" ? "Следующий образ" : "Next look"} />
+        <CyclingHead label={t.contacts.nextLook} />
         <h2 className="mt-6 max-w-[640px] text-[clamp(26px,2.5vw,38px)] leading-[1.15] tracking-[-0.02em]">
           {t.contacts.title}
         </h2>
@@ -78,11 +77,11 @@ export function Contacts({ sectionRef }: { sectionRef: RefObject<HTMLElement | n
           onClick={openDiscuss}
           className="mt-7 inline-flex h-12 items-center gap-2.5 rounded-full bg-ink px-6 text-[15px] font-medium text-white transition-opacity hover:opacity-85 active:scale-[0.97]"
         >
-          <WhatsappIcon size={18} />
+          <TelegramIcon size={18} />
           {t.discuss.cta}
         </button>
 
-        <div className="mt-14 grid w-full max-w-[1120px] gap-9 md:mt-16 md:grid-cols-3 md:gap-6">
+        <div className="mt-14 grid w-full max-w-[760px] gap-9 md:mt-16 md:grid-cols-2 md:gap-6">
           {channels.map((c) => (
             <div key={c.label}>
               <p className="text-[14px] font-medium">{c.label}</p>
@@ -118,9 +117,13 @@ export function Contacts({ sectionRef }: { sectionRef: RefObject<HTMLElement | n
       <footer className="mt-16 flex flex-col items-center gap-1.5 text-[12px] text-ink-2">
         <p>{t.contacts.open}</p>
         <p>
-          © 2026 {site.name} · {locale === "ru" ? "Алматы" : site.city} ·{" "}
+          © 2026 {site.name} · {t.contacts.city} ·{" "}
           <Link to="/guestbook" className="link-line text-ink">
             {t.contacts.guestbook}
+          </Link>{" "}
+          ·{" "}
+          <Link to="/privacy" className="link-line text-ink">
+            {t.nav.privacy}
           </Link>
         </p>
       </footer>
