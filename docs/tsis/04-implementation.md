@@ -4,11 +4,10 @@
 
 | Phase | Tool and model | Evidence |
 |---|---|---|
-| First version (iteration 0, 8–11 Sep 2026) | **Lovable** (vibe-coding platform, free tokens) | Lovable-generated commits `5081cd0` … `580b6f9`; Lovable project metadata in `.lovable/project.json` and the original README |
-| Iterations 1–2 (Sep–Oct 2026) | AI-assisted edits | commit history (`b9a0d46` … `9cb6fde`) |
-| Iteration 3, TSIS #01 (2–4 Dec 2026) | **Claude Code** (Anthropic CLI in VS Code), model **Claude Opus 5.5** (`claude-opus-5-5`); sub-agents for translation, code review and testing | `03_AI_Evidence.pdf` (exact prompts and complete responses), commits `dba04a1` and later |
+| First version (iteration 0, 8–11 Sep 2026) | **Lovable** (vibe-coding platform) | Lovable-generated commits `5081cd0` … `580b6f9`; Lovable project metadata in `.lovable/project.json` and the original README |
+| Iterations 1–2 (Sep–Oct 2026) | AI-assisted edits | commit history (`b9a0d46` … `df37a8f`) |
+| Iteration 3, TSIS #01 (2–4 Dec 2026) | **Claude Code** (Anthropic CLI in VS Code), model **Claude Opus 5.5** (`claude-opus-5-5`); sub-agents for translation, code review and testing | `03_AI_Evidence.pdf` (exact prompts and complete responses), commits `6b8cae7` and later |
 
-No subscriptions were bought for this course.
 
 ## 4.2 Initial prompt and first usable output
 
@@ -41,11 +40,11 @@ in iteration 3.
 
 ## 4.4 Repository
 
-- GitHub: https://github.com/koishybek/display-snapshot-dupe (branch `main`, synced with Lovable).
+- GitHub: https://github.com/koishybek/me (branch `main`, synced with Lovable).
 - `README.md` — what the site is, stack, commands, structure, languages, privacy, licenses.
 - `AGENTS.md` — instructions for AI agents: scope, commands, conventions, acceptance criteria (definition of done).
 - `docs/tsis/` — this documentation; `docs/tsis/diagrams/*.mmd` — editable UML; `tests/e2e/` — test suite.
-- Commits since iteration 3 each describe one change and why (e.g. `dba04a1 Remove the phone number from the site and
+- Commits since iteration 3 each describe one change and why (e.g. `6b8cae7 Remove the phone number from the site and
   the downloadable CV`). Earlier Lovable commits are named "Changes" by the platform; I did not rewrite them because
   rewriting pushed history breaks the Lovable sync.
 
@@ -53,8 +52,8 @@ in iteration 3.
 
 | Found in generated code / content | Action |
 |---|---|
-| Phone number in contacts, `tel:` and `wa.me` links, and in the downloadable CV | Removed; CV redacted and re-centred (`dba04a1`) |
-| Fabricated / wrong claim: major shown as "BSc Computer Science" | Corrected to "Information Systems" from the transcript (`740560b`) |
+| Phone number in contacts, `tel:` and `wa.me` links, and in the downloadable CV | Removed; CV redacted and re-centred (`6b8cae7`) |
+| Fabricated / wrong claim: major shown as "BSc Computer Science" | Corrected to "Information Systems" from the transcript (`849ed3e`) |
 | Placeholder README ("Exactly As Seen … Implement exactly the screenshot") and template AGENTS.md | Rewritten with real scope, commands, conventions and acceptance criteria |
 | Unused `SITE_DESCRIPTION` constant, WhatsApp icon, `src/lib/utils.ts` | Deleted |
 | Unused packages `zod`, `clsx`, `tailwind-merge` | Removed from `package.json` |

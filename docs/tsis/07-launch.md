@@ -5,8 +5,8 @@
 | Item | Value |
 |---|---|
 | Public URL | **https://koishybek.me** (HTTPS only; `http://` redirects; `Strict-Transport-Security` set) |
-| Hosting | Vercel, deployed automatically from GitHub `main` (deviation from InfinityFree — see T1 §1.2 and design decision D3) |
-| Repository | https://github.com/koishybek/display-snapshot-dupe |
+| Hosting | Vercel free (Hobby) plan, deployed automatically from GitHub `main` (deviation from InfinityFree — see T1 §1.2 and design decision D3) |
+| Repository | https://github.com/koishybek/me |
 | Release tag | `v1.0-tsis01` |
 | Final commit | `{{COMMIT}}` |
 | Launch date of this release | 4 December 2026 |
@@ -27,7 +27,7 @@ Phone (390 × 844, Kazakh): ![kk phone](evidence/screenshots/home-kk-mobile-390x
 ## 8.3 Hosting and other known limitations
 
 - **Hosting deviation:** Vercel instead of InfinityFree, because the site renders on the server (Node), which
-  InfinityFree cannot run. Free tier, no purchase.
+  InfinityFree cannot run. Vercel's free plan is used, nothing was paid for hosting.
 - **One URL for all languages:** search engines index only the English version; shared links open in the reader's
   own language (design decision D2).
 - **Guestbook moderation:** notes appear immediately; length limits are enforced in the database, the

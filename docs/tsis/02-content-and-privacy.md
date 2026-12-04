@@ -69,7 +69,7 @@ photographs about another person are published only with that person's permissio
 
 | Risk | What could go wrong | What I did |
 |---|---|---|
-| Oversharing | Phone number in contacts, `wa.me` links and the CV; grades from the transcript | Phone removed everywhere (commit `dba04a1`); only course names published; automated test checks every page in every language |
+| Oversharing | Phone number in contacts, `wa.me` links and the CV; grades from the transcript | Phone removed everywhere (commit `6b8cae7`); only course names published; automated test checks every page in every language |
 | Copyright | Using someone else's images, fonts or text | Own photos and generated images of myself; font under OFL; icons drawn or used as profile links only; all text written for the site; licenses listed above |
 | False claims | AI-written copy exaggerating results | Every project claim traced to its own code, README or commits; numbers taken from the CV; the KBTU major corrected from "Computer Science" to "Information Systems" after checking the transcript |
 | Bias in generated text | Translations or descriptions that flatter, stereotype or change meaning | English is the source of truth; translators were told not to add claims; I read the Kazakh and Russian text as a native speaker; no generated text describes other people |

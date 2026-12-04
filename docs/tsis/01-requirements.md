@@ -1,7 +1,7 @@
 # T1 · Requirements baseline and Agile plan
 
 Project: koishybek.me — personal website of Olzhas Koishybek (KBTU, 24B032153)
-Live: https://koishybek.me · Repository: https://github.com/koishybek/display-snapshot-dupe
+Live: https://koishybek.me · Repository: https://github.com/koishybek/me
 
 ## 1.1 Target audience and user goals
 
@@ -18,14 +18,14 @@ Live: https://koishybek.me · Repository: https://github.com/koishybek/display-s
 a timeline of work, hackathons and education (KBTU, NIS Karaganda, FLEX); KBTU courses; 47 projects with case
 studies and filters; contacts without a phone number; a "Discuss a project" form; a guestbook; a privacy page.
 
-**Constraints.** Free tools only (Lovable free tokens, Claude Code, free Vercel and Supabase tiers); deadline
+**Constraints.** No purchases for the course (the brief forbids buying hosting, domains or subscriptions); free Vercel and Supabase tiers; deadline
 6 December 2026; truthful content only; must work on desktop and phones from 360 px; one developer.
 
 **Hosting deviation (declared).** The brief asks for InfinityFree hosting. The site uses server-side rendering
 (TanStack Start on Node), which InfinityFree (static files + PHP only) cannot run, and it was already live on Vercel
 under koishybek.me before the brief was published. I kept Vercel: free tier, HTTPS with HSTS, automatic deploys from
 GitHub. The custom domain koishybek.me predates this assignment: the site was pointed at it in September 2026
-(commit `6bffd4e`, "Point the site at koishybek.me"), before TSIS #01 was published.
+(commit `5e209b7`, "Point the site at koishybek.me"), before TSIS #01 was published.
 
 | ID | Risk | Likelihood / impact | Mitigation |
 |---|---|---|---|
@@ -128,9 +128,9 @@ publishing phone number, address, ID numbers, grades or documents.
 | Iteration | Dates | What was built | Evidence |
 |---|---|---|---|
 | 0 — Prototype | 8–11 Sep 2026 | Lovable template, first generated version from a screenshot prompt, guestbook route | commits `5081cd0` … `580b6f9` |
-| 1 — Content | 11–14 Sep 2026 | README, project screenshots, case studies in RU/EN, WCAG contrast fixes, photos, Vercel deploy | `b9a0d46` … `713c423` |
-| 2 — Redesign | 27 Oct 2026 | Scroll-driven timeline of heads, autumn projects, "Discuss a project", AutomateMe privacy page, TanStack security bump | `4760f2d` … `9cb6fde` |
-| 3 — TSIS #01 | 2–4 Dec 2026 | Audit against the brief, Kazakh, phone removal, education and courses, privacy and cookies, phone layout, tests, agentic review, documentation | `dba04a1` and later |
+| 1 — Content | 11–14 Sep 2026 | README, project screenshots, case studies in RU/EN, WCAG contrast fixes, photos, Vercel deploy | `b9a0d46` … `7cce0f9` |
+| 2 — Redesign | 27 Oct 2026 | Scroll-driven timeline of heads, autumn projects, "Discuss a project", AutomateMe privacy page, TanStack security bump | `79a5c0b` … `df37a8f` |
+| 3 — TSIS #01 | 2–4 Dec 2026 | Audit against the brief, Kazakh, phone removal, education and courses, privacy and cookies, phone layout, tests, agentic review, documentation | `6b8cae7` and later |
 
 Teacher supervision checkpoints from the brief, and what changed at each. Formal teacher feedback was not recorded
 in writing; the changes below come from reviewing the work against each checkpoint's criteria.
