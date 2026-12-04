@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { site } from "@/data/site";
 import { useT } from "@/lib/useT";
 
 export type Entry = {
@@ -48,15 +47,13 @@ export function useGuestbook(limit = 12) {
 
 /** Name, city, message → saved to Supabase and sent to me on WhatsApp. */
 export function GuestbookForm({ onSigned }: { onSigned: () => void }) {
-  const { t, locale } = useT();
+  const { t } = useT();
   const [name, setName] = useState("");
   const [city, setCity] = useState("");
   const [message, setMessage] = useState("");
   const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  // Kept so the note is still reachable if the browser blocked the popup.
-  const [waLink, setWaLink] = useState<string | null>(null);
 
   const sign = async () => {
     if (busy) return;
@@ -86,25 +83,6 @@ export function GuestbookForm({ onSigned }: { onSigned: () => void }) {
       .replace(/<[^>]*>/g, "")
       .trim()
       .slice(0, 60);
-
-    // Open WhatsApp before awaiting anything: a window.open() called after an
-    // await has left the click's gesture window, and browsers block it.
-    const heading = locale === "ru" ? "Гостевая книга · koishybek.me" : "Guestbook · koishybek.me";
-    const nameLabel = locale === "ru" ? "Имя" : "Name";
-    const cityLabel = locale === "ru" ? "Город" : "City";
-    const note = [
-      heading,
-      `${nameLabel}: ${cleanName}`,
-      cleanCity ? `${cityLabel}: ${cleanCity}` : null,
-      "",
-      cleanMessage,
-    ]
-      .filter((line) => line !== null)
-      .join("\n");
-
-    const waUrl = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(note)}`;
-    setWaLink(waUrl);
-    window.open(waUrl, "_blank", "noopener,noreferrer");
 
     setBusy(true);
     const { error } = await supabase.from("guestbook").insert({
@@ -176,16 +154,9 @@ export function GuestbookForm({ onSigned }: { onSigned: () => void }) {
         </button>
       </form>
 
-      <p className="mt-3 text-[13px] text-ink-2">{t.guestbook.waHint}</p>
-
       {status && (
         <p className="mt-2 text-[14px]" role="status">
-          {status}{" "}
-          {waLink && (
-            <a className="link-line text-ink-2" href={waLink} target="_blank" rel="noreferrer">
-              {t.guestbook.waFallback}
-            </a>
-          )}
+          {status}
         </p>
       )}
     </div>

@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { CloseIcon, WhatsappIcon } from "@/components/icons";
+import { CloseIcon, TelegramIcon } from "@/components/icons";
 import { EASE } from "@/components/motion-primitives";
 import { headSrc } from "@/data/heads";
 import { site } from "@/data/site";
@@ -22,7 +22,7 @@ const formatPhone = (d: string) => {
 
 /**
  * "Discuss a project": company, what they need, a phone number. Sending opens
- * WhatsApp with the request already written to me — nothing is stored here.
+ * Telegram with the request already written to me — nothing is stored here.
  */
 export function DiscussSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t } = useT();
@@ -86,10 +86,10 @@ export function DiscussSheet({ open, onClose }: { open: boolean; onClose: () => 
     ]
       .filter((line) => line !== null)
       .join("\n");
-    const url = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
+    const url = `${site.telegram}?text=${encodeURIComponent(text)}`;
     // Called straight from the submit, so the browser counts it as a user gesture.
     // No "noopener" in the features: with it window.open always returns null and
-    // the fallback below would send this page to WhatsApp as well.
+    // the fallback below would send this page to Telegram as well.
     const win = window.open(url, "_blank");
     if (win) win.opener = null;
     else window.location.href = url;
@@ -206,7 +206,7 @@ export function DiscussSheet({ open, onClose }: { open: boolean; onClose: () => 
                 disabled={!ready}
                 className="mt-1 inline-flex h-[52px] items-center justify-center gap-2.5 rounded-[12px] bg-ink text-[16px] font-medium text-white transition-opacity disabled:opacity-30"
               >
-                <WhatsappIcon size={19} />
+                <TelegramIcon size={19} />
                 {d.send}
               </button>
               <p className="text-center text-[13px] text-ink-2">
