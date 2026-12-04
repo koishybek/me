@@ -45,6 +45,7 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
+  const t = ui[Route.useRouteContext().locale].error;
   useEffect(() => {
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
   }, [error]);
@@ -52,10 +53,8 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-[22px] tracking-[-0.015em]">This page didn't load</h1>
-        <p className="mt-2 text-[15px] text-ink-2">
-          Something went wrong on our end. You can try refreshing or head back home.
-        </p>
+        <h1 className="text-[22px] tracking-[-0.015em]">{t.title}</h1>
+        <p className="mt-2 text-[15px] text-ink-2">{t.body}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
             onClick={() => {
@@ -64,10 +63,10 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             }}
             className="chip-btn !bg-ink !text-white"
           >
-            Try again
+            {t.retry}
           </button>
           <a href="/" className="chip-btn">
-            Go home
+            {t.home}
           </a>
         </div>
       </div>

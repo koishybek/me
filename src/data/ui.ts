@@ -55,6 +55,8 @@ type Dict = {
     chapter: string;
     prev: string;
     next: string;
+    /** Appended to a project name in screenshot alt text. */
+    shot: string;
   };
   discuss: {
     cta: string;
@@ -72,6 +74,8 @@ type Dict = {
     reopen: string;
     close: string;
     messageHeading: string;
+    /** Shown under the disabled send button: what is still missing. */
+    needed: string;
   };
   contacts: {
     title: string;
@@ -95,8 +99,10 @@ type Dict = {
     tooSoon: string;
     failed: string;
     thanks: string;
+    loadFailed: string;
   };
   notFound: { title: string; body: string; home: string };
+  error: { title: string; body: string; retry: string; home: string };
   /** The one-line notice about the language cookie. */
   cookie: { text: string; ok: string; more: string };
   /** Page <title>, description and Open Graph tags. */
@@ -161,6 +167,7 @@ const en: Dict = {
     chapter: "Chapter",
     prev: "Previous",
     next: "Next",
+    shot: "screenshot",
   },
   discuss: {
     cta: "Discuss a project",
@@ -178,6 +185,7 @@ const en: Dict = {
     reopen: "Open it again",
     close: "Close",
     messageHeading: "New request · koishybek.me",
+    needed: "Add the company and a 10-digit number to send.",
   },
   contacts: {
     title: "I'd be glad to talk about what I can build for your team",
@@ -201,10 +209,17 @@ const en: Dict = {
     tooSoon: "One note per minute, please.",
     failed: "Couldn't save that. Try again.",
     thanks: "Thanks for signing.",
+    loadFailed: "Couldn't load the notes. Refresh the page to try again.",
   },
   notFound: {
     title: "Page not found",
     body: "The page you're looking for doesn't exist or has been moved.",
+    home: "Go home",
+  },
+  error: {
+    title: "This page didn't load",
+    body: "Something went wrong on my side. Try again or go back home.",
+    retry: "Try again",
     home: "Go home",
   },
   cookie: {
@@ -276,6 +291,7 @@ const ru: Dict = {
     chapter: "Этап",
     prev: "Назад",
     next: "Дальше",
+    shot: "скриншот",
   },
   discuss: {
     cta: "Обсудить проект",
@@ -293,6 +309,7 @@ const ru: Dict = {
     reopen: "Открыть ещё раз",
     close: "Закрыть",
     messageHeading: "Новая заявка · koishybek.me",
+    needed: "Чтобы отправить, укажите компанию и номер из 10 цифр.",
   },
   contacts: {
     title: "Буду рад обсудить, что я могу сделать для вашей команды",
@@ -316,10 +333,17 @@ const ru: Dict = {
     tooSoon: "Не чаще одной записи в минуту.",
     failed: "Не удалось сохранить. Попробуйте ещё раз.",
     thanks: "Спасибо за запись.",
+    loadFailed: "Не удалось загрузить записи. Обновите страницу.",
   },
   notFound: {
     title: "Страница не найдена",
     body: "Такой страницы нет или она переехала.",
+    home: "На главную",
+  },
+  error: {
+    title: "Страница не загрузилась",
+    body: "Что-то пошло не так на моей стороне. Попробуйте ещё раз или вернитесь на главную.",
+    retry: "Попробовать ещё раз",
     home: "На главную",
   },
   cookie: {
@@ -396,6 +420,7 @@ const kk: Dict = {
     chapter: "Кезең",
     prev: "Артқа",
     next: "Әрі қарай",
+    shot: "скриншот",
   },
   discuss: {
     cta: "Жобаны талқылау",
@@ -413,6 +438,7 @@ const kk: Dict = {
     reopen: "Қайта ашу",
     close: "Жабу",
     messageHeading: "Жаңа өтінім · koishybek.me",
+    needed: "Жіберу үшін компанияны және 10 саннан тұратын нөмірді көрсетіңіз.",
   },
   contacts: {
     title: "Командаңыз үшін не жасай алатынымды талқылауға қуанышты боламын",
@@ -436,10 +462,17 @@ const kk: Dict = {
     tooSoon: "Минутына бір жазбадан артық емес.",
     failed: "Сақтау мүмкін болмады. Қайталап көріңіз.",
     thanks: "Жазбаңызға рақмет.",
+    loadFailed: "Жазбаларды жүктеу мүмкін болмады. Бетті жаңартыңыз.",
   },
   notFound: {
     title: "Бет табылмады",
     body: "Мұндай бет жоқ немесе басқа жерге көшірілген.",
+    home: "Басты бетке",
+  },
+  error: {
+    title: "Бет жүктелмеді",
+    body: "Менің тарапымда бірдеңе дұрыс болмады. Қайталап көріңіз немесе басты бетке оралыңыз.",
+    retry: "Қайталау",
     home: "Басты бетке",
   },
   cookie: {

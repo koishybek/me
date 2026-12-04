@@ -1,6 +1,7 @@
 import type { Project } from "@/data/projects";
 import { headSrc } from "@/data/heads";
 import { chapterFor } from "@/data/timeline";
+import { useT } from "@/lib/useT";
 
 /** The project's screenshot, or — for work with nothing to show — the head from its chapter. */
 export function ProjectShot({
@@ -12,11 +13,12 @@ export function ProjectShot({
   className?: string;
   eager?: boolean;
 }) {
+  const { t } = useT();
   if (project.imageUrl) {
     return (
       <img
         src={project.imageUrl}
-        alt={`${project.name} screenshot`}
+        alt={`${project.name} — ${t.work.shot}`}
         loading={eager ? "eager" : "lazy"}
         className={`h-full w-full object-cover ${className}`}
       />

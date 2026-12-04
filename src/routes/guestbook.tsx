@@ -25,7 +25,7 @@ export const Route = createFileRoute("/guestbook")({
 
 function GuestbookPage() {
   const { t } = useT();
-  const { entries, loaded, reload } = useGuestbook(200);
+  const { entries, loaded, failed, reload } = useGuestbook(200);
 
   return (
     <>
@@ -55,7 +55,12 @@ function GuestbookPage() {
             <GuestbookCard key={e.id} e={e} />
           ))}
         </div>
-        {loaded && entries.length === 0 && (
+        {loaded && failed && (
+          <p className="text-[15px] text-ink-2" role="status">
+            {t.guestbook.loadFailed}
+          </p>
+        )}
+        {loaded && !failed && entries.length === 0 && (
           <p className="text-[15px] text-ink-2">{t.guestbook.empty}</p>
         )}
       </main>

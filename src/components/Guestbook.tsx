@@ -25,14 +25,16 @@ export function GuestbookCard({ e }: { e: Entry }) {
 export function useGuestbook(limit = 12) {
   const [entries, setEntries] = useState<Entry[]>([]);
   const [loaded, setLoaded] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   const load = async () => {
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from("guestbook")
       .select("id,name,city,message,created_at")
       .eq("approved", true)
       .order("created_at", { ascending: false })
       .limit(limit);
+    setFailed(Boolean(error));
     setEntries((data as Entry[]) ?? []);
     setLoaded(true);
   };
@@ -42,10 +44,10 @@ export function useGuestbook(limit = 12) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [limit]);
 
-  return { entries, loaded, reload: load };
+  return { entries, loaded, failed, reload: load };
 }
 
-/** Name, city, message → saved to Supabase and sent to me on WhatsApp. */
+/** Name, city, message → saved to Supabase and shown on the guestbook page. */
 export function GuestbookForm({ onSigned }: { onSigned: () => void }) {
   const { t } = useT();
   const [name, setName] = useState("");
@@ -121,6 +123,8 @@ export function GuestbookForm({ onSigned }: { onSigned: () => void }) {
           value={name}
           onChange={(e) => setName(e.target.value)}
           aria-label={t.guestbook.name}
+          maxLength={60}
+          autoComplete="given-name"
         />
         <input
           className={`${input} md:max-w-[170px]`}
@@ -128,6 +132,7 @@ export function GuestbookForm({ onSigned }: { onSigned: () => void }) {
           value={city}
           onChange={(e) => setCity(e.target.value)}
           aria-label={t.guestbook.city}
+          maxLength={60}
         />
         <input
           className={input}
@@ -135,6 +140,7 @@ export function GuestbookForm({ onSigned }: { onSigned: () => void }) {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           aria-label={t.guestbook.message}
+          maxLength={240}
         />
         <input
           tabIndex={-1}

@@ -3,7 +3,7 @@ export function renderErrorPage(): string {
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>This page didn't load</title>
+    <title>Бет жүктелмеді · Страница не загрузилась · This page didn't load</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <style>
       body { font: 15px/1.5 system-ui, -apple-system, sans-serif; background: #fafafa; color: #111; display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 1.5rem; }
@@ -18,11 +18,15 @@ export function renderErrorPage(): string {
   </head>
   <body>
     <div class="card">
+      <h1 lang="kk">Бет жүктелмеді</h1>
+      <p lang="kk">Менің тарапымда бірдеңе дұрыс болмады. Қайталап көріңіз немесе басты бетке оралыңыз.</p>
+      <h1 lang="ru">Страница не загрузилась</h1>
+      <p lang="ru">Что-то пошло не так на моей стороне. Попробуйте ещё раз или вернитесь на главную.</p>
       <h1>This page didn't load</h1>
-      <p>Something went wrong on our end. You can try refreshing or head back home.</p>
+      <p>Something went wrong on my side. Try again or go back home.</p>
       <div class="actions">
-        <button class="primary" onclick="location.reload()">Try again</button>
-        <a class="secondary" href="/">Go home</a>
+        <button class="primary" onclick="location.reload()">Қайталау · Ещё раз · Try again</button>
+        <a class="secondary" href="/">Басты бет · Главная · Home</a>
       </div>
     </div>
   </body>

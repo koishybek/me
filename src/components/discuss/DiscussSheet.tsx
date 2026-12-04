@@ -204,12 +204,17 @@ export function DiscussSheet({ open, onClose }: { open: boolean; onClose: () => 
               <button
                 type="submit"
                 disabled={!ready}
+                aria-describedby="discuss-status"
                 className="mt-1 inline-flex h-[52px] items-center justify-center gap-2.5 rounded-[12px] bg-ink text-[16px] font-medium text-white transition-opacity disabled:opacity-30"
               >
                 <TelegramIcon size={19} />
                 {d.send}
               </button>
-              <p className="text-center text-[13px] text-ink-2">
+              <p
+                id="discuss-status"
+                className="text-center text-[13px] text-ink-2"
+                aria-live="polite"
+              >
                 {sent ? (
                   <>
                     {d.sent}{" "}
@@ -217,8 +222,10 @@ export function DiscussSheet({ open, onClose }: { open: boolean; onClose: () => 
                       {d.reopen}
                     </a>
                   </>
-                ) : (
+                ) : ready ? (
                   d.hint
+                ) : (
+                  d.needed
                 )}
               </p>
             </form>
