@@ -33,3 +33,10 @@ dist-ssr
 *.sw?
 
 .vercel
+
+# Playwright artefacts
+test-results/
+playwright-report/
+blob-report/
+# generated report HTML
+docs/tsis/build/
