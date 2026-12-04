@@ -1,0 +1,13 @@
+# T-17/T-18 run against https://koishybek.me — 2026-12-04 06:35 UTC
+$ bunx playwright test tests/e2e/content.spec.ts --project=chromium --reporter=list
+
+Running 6 tests using 4 workers
+
+  ok 1 [chromium] › tests\e2e\content.spec.ts:28:5 › required content › T-17 education: KBTU major and school on the home page (kk) (485ms)
+  ok 4 [chromium] › tests\e2e\content.spec.ts:34:5 › required content › T-18 privacy statement covers cookie, guestbook, hosting, contact (ru) (504ms)
+  ok 3 [chromium] › tests\e2e\content.spec.ts:28:5 › required content › T-17 education: KBTU major and school on the home page (ru) (572ms)
+  ok 2 [chromium] › tests\e2e\content.spec.ts:34:5 › required content › T-18 privacy statement covers cookie, guestbook, hosting, contact (kk) (700ms)
+  ok 5 [chromium] › tests\e2e\content.spec.ts:28:5 › required content › T-17 education: KBTU major and school on the home page (en) (582ms)
+  ok 6 [chromium] › tests\e2e\content.spec.ts:34:5 › required content › T-18 privacy statement covers cookie, guestbook, hosting, contact (en) (519ms)
+
+  6 passed (2.0s)

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Render Mermaid sources</title>
+<style>body{margin:0;padding:16px;background:#fff;font-family:system-ui,sans-serif} .d{display:inline-block;padding:8px}</style>
+</head>
+<body>
+<!-- Renders a .mmd file given as ?f=name.mmd — used only to export PNGs for the report. -->
+<div class="d" id="out"></div>
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+  const f = new URLSearchParams(location.search).get("f");
+  const src = await (await fetch(f)).text();
+  mermaid.initialize({ startOnLoad: false, theme: "neutral", flowchart: { htmlLabels: true }, sequence: { mirrorActors: false } });
+  const { svg } = await mermaid.render("g", src);
+  document.getElementById("out").innerHTML = svg;
+  // Mermaid scales the SVG to the container; draw it at its natural size instead.
+  const el = document.querySelector("#out svg");
+  const vb = el.viewBox.baseVal;
+  el.style.maxWidth = "none";
+  el.setAttribute("width", String(vb.width));
+  el.setAttribute("height", String(vb.height));
+  document.body.dataset.done = "1";
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+%% Sequence diagram: switching language, then signing the guestbook (koishybek.me)
+sequenceDiagram
+    actor V as Visitor
+    participant B as Browser
+    participant H as SiteHeader / LangSwitch
+    participant S as Vercel SSR (TanStack Start)
+    participant L as lib/locale.ts
+    participant D as src/data/* (kk·ru·en)
+    participant G as Guestbook form
+    participant DB as Supabase (RLS)
+
+    V->>H: press "KZ"
+    H->>B: document.cookie = "lang=kk" (1 year, SameSite=Lax)
+    H->>B: location.reload() — same URL
+    B->>S: GET /work/qulture  (Cookie: lang=kk)
+    S->>L: detectLocale()
+    L-->>S: "kk" (cookie, else Accept-Language, else "en")
+    S->>D: ui.kk, caseBodies[slug].kk, privacy.kk …
+    D-->>S: localized strings
+    S-->>B: HTML <html lang="kk">, localized <title>/meta
+    B->>B: hydrate — client reads <html lang>, no repaint
+
+    V->>G: type name, city, message, press Send
+    G->>G: strip tags, trim, limit 60/60/240, 1 note per minute (localStorage)
+    alt name or message empty
+        G-->>V: validation message in kk
+    else valid
+        G->>DB: INSERT guestbook (anon key)
+        DB->>DB: RLS check: lengths 1–60 / 1–240
+        DB-->>G: 201 Created
+        G-->>V: "Жазбаңызға рақмет." + list reloads
+    end

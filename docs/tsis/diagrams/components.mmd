@@ -1,0 +1,23 @@
+%% Component diagram: koishybek.me
+flowchart LR
+    subgraph Client["Browser"]
+        UI["React components<br/>SiteHeader · Stage · ExperienceSheet<br/>WorkSection · ProjectList · Contacts<br/>DiscussSheet · Guestbook · CookieNotice"]
+        LS[("cookie: lang<br/>localStorage: gb:last,<br/>cookie-notice")]
+    end
+    subgraph Server["Vercel (Node, HTTPS + HSTS)"]
+        SSR["TanStack Start SSR<br/>src/server.ts · router.tsx"]
+        RT["Routes<br/>/ · /work · /work/$slug<br/>/guestbook · /privacy · 404"]
+        LOC["lib/locale.ts<br/>detectLocale · chooseLocale"]
+        DATA["src/data/* — content kk·ru·en<br/>ui · site · timeline · projects<br/>case-bodies · privacy"]
+        STATIC["public/ — heads, shots,<br/>fonts (Onest, OFL), CV, sitemap"]
+    end
+    SB[("Supabase Postgres<br/>table guestbook + RLS")]
+    TG["Telegram t.me/mrolzz"]
+
+    UI -- "GET page (cookie)" --> SSR
+    SSR --> RT --> DATA
+    SSR --> LOC
+    UI --> LS
+    UI -- "INSERT/SELECT (anon key)" --> SB
+    UI -- "Discuss form opens" --> TG
+    UI -- "images, fonts, CV" --> STATIC

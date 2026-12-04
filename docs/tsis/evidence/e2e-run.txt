@@ -1,0 +1,397 @@
+# E2E run against https://koishybek.me — commit 7a6f257 deployed — 2026-12-04 06:30 UTC
+$ PLAYWRIGHT_JSON_OUTPUT_NAME=docs/tsis/evidence/e2e-results.json bunx playwright test --reporter=list,json
+
+Running 370 tests using 4 workers
+
+[T-11 axe] /work/qulture (kk): 0 violation(s) []
+  ok   3 [chromium] › tests\e2e\a11y.spec.ts:55:5 › T-11 accessibility › T-11 axe scan /work/qulture (kk) (6.0s)
+[T-11 axe] / (kk): 0 violation(s) []
+  ok   1 [chromium] › tests\e2e\a11y.spec.ts:55:5 › T-11 accessibility › T-11 axe scan / (kk) (6.7s)
+[T-11 axe] /work (kk): 0 violation(s) []
+  ok   4 [chromium] › tests\e2e\a11y.spec.ts:55:5 › T-11 accessibility › T-11 axe scan /work (kk) (6.5s)
+[T-11 axe] /guestbook (kk): 0 violation(s) []
+  ok   2 [chromium] › tests\e2e\a11y.spec.ts:55:5 › T-11 accessibility › T-11 axe scan /guestbook (kk) (7.5s)
+[T-11 axe] /privacy (kk): 0 violation(s) []
+  ok   5 [chromium] › tests\e2e\a11y.spec.ts:55:5 › T-11 accessibility › T-11 axe scan /privacy (kk) (4.5s)
+  ok   7 [chromium] › tests\e2e\a11y.spec.ts:96:3 › T-11 accessibility › T-11 discuss dialog closes with Escape and returns focus (4.0s)
+  ok   8 [chromium] › tests\e2e\a11y.spec.ts:118:3 › T-11 accessibility › T-11 experience sheet closes with Escape and returns focus (4.8s)
+[T-13] http://koishybek.me/ → 308 https://koishybek.me/
+  ok  11 [chromium] › tests\e2e\deploy.spec.ts:12:3 › T-13 deployed-site checks › T-13 http redirects to https (366ms)
+[T-13] Strict-Transport-Security: max-age=63072000
+  ok  12 [chromium] › tests\e2e\deploy.spec.ts:20:3 › T-13 deployed-site checks › T-13 Strict-Transport-Security header (1.0s)
+  ok   9 [chromium] › tests\e2e\a11y.spec.ts:145:5 › T-14 KBTU details › T-14 KBTU courses grouped by year, no grades (kk) (3.2s)
+  ok  10 [chromium] › tests\e2e\a11y.spec.ts:145:5 › T-14 KBTU details › T-14 KBTU courses grouped by year, no grades (en) (3.1s)
+[T-13] CV: 200 application/pdf, 130390 bytes
+  ok  13 [chromium] › tests\e2e\deploy.spec.ts:31:3 › T-13 deployed-site checks › T-13 CV PDF is served (734ms)
+  ok   6 [chromium] › tests\e2e\a11y.spec.ts:82:3 › T-11 accessibility › T-11 every <img> has an alt attribute (8.3s)
+[T-15] LCP=1108 ms (element img, size 129584px²); transferred=938375 bytes (916.4 KiB, 18 requests via CDP; 940364 bytes via Resource Timing)
+  ok  14 [chromium] › tests\e2e\deploy.spec.ts:44:3 › T-15 performance › T-15 LCP and transferred bytes on / (cold load) (2.1s)
+  ok  16 [chromium] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot work kk 1440x900 (2.6s)
+  ok  17 [chromium] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot work-qulture kk 1440x900 (2.5s)
+  ok  18 [chromium] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot privacy kk 1440x900 (1.8s)
+  ok  15 [chromium] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot home kk 1440x900 (4.1s)
+  ok  21 [chromium] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot work-qulture ru 1440x900 (2.2s)
+  ok  22 [chromium] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot privacy ru 1440x900 (1.9s)
+  ok  20 [chromium] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot work ru 1440x900 (2.7s)
+  ok  19 [chromium] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot home ru 1440x900 (3.8s)
+  ok  25 [chromium] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot work-qulture en 1440x900 (2.3s)
+  ok  26 [chromium] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot privacy en 1440x900 (1.8s)
+  ok  24 [chromium] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot work en 1440x900 (2.9s)
+  ok  23 [chromium] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot home en 1440x900 (3.6s)
+  ok  27 [chromium] › tests\e2e\evidence.spec.ts:72:1 › EV screenshot home kk 390x844 (3.0s)
+[T-09] chromium mocked POST body: {"name":"xТест","city":"Алматы","message":"x e2e сәлем alert(1)"}
+  ok  28 [chromium] › tests\e2e\forms.spec.ts:46:5 › forms › T-08 discuss form validation and Telegram hand-off (kk) (2.8s)
+  ok  30 [chromium] › tests\e2e\forms.spec.ts:106:3 › forms › T-09 guestbook validation, mocked submit, HTML stripped (kk) (2.0s)
+  ok  29 [chromium] › tests\e2e\forms.spec.ts:46:5 › forms › T-08 discuss form validation and Telegram hand-off (en) (2.9s)
+  ok  32 [chromium] › tests\e2e\forms.spec.ts:201:3 › T-10 cookie notice › T-10 the notice's privacy link opens /privacy and counts as dismissal (3.0s)
+  ok  34 [chromium] › tests\e2e\i18n.spec.ts:56:5 › T-01 language switch on every main page › T-01 switch kk → ru → en on /work (3.0s)
+  ok  33 [chromium] › tests\e2e\i18n.spec.ts:56:5 › T-01 language switch on every main page › T-01 switch kk → ru → en on / (3.4s)
+  ok  35 [chromium] › tests\e2e\i18n.spec.ts:56:5 › T-01 language switch on every main page › T-01 switch kk → ru → en on /work/qulture (2.6s)
+  ok  36 [chromium] › tests\e2e\i18n.spec.ts:56:5 › T-01 language switch on every main page › T-01 switch kk → ru → en on /guestbook (2.7s)
+  ok  37 [chromium] › tests\e2e\i18n.spec.ts:56:5 › T-01 language switch on every main page › T-01 switch kk → ru → en on /privacy (3.5s)
+  ok  38 [chromium] › tests\e2e\i18n.spec.ts:105:7 › T-02 default language from Accept-Language › kk-KZ,kk;q=0.9 › T-02 Accept-Language kk-KZ → kk (1.9s)
+  ok  39 [chromium] › tests\e2e\i18n.spec.ts:105:7 › T-02 default language from Accept-Language › ru-RU,ru;q=0.9 › T-02 Accept-Language ru-RU → ru (1.9s)
+  ok  40 [chromium] › tests\e2e\i18n.spec.ts:105:7 › T-02 default language from Accept-Language › en-US,en;q=0.9 › T-02 Accept-Language en-US → en (1.8s)
+  ok  41 [chromium] › tests\e2e\i18n.spec.ts:121:3 › T-03 Kazakh characters and UTF-8 › T-03 Content-Type charset=utf-8 on every main page (kk) (1.4s)
+  ok  42 [chromium] › tests\e2e\i18n.spec.ts:133:5 › T-03 Kazakh characters and UTF-8 › T-03 Kazakh letters render on / (1.3s)
+  ok  43 [chromium] › tests\e2e\i18n.spec.ts:133:5 › T-03 Kazakh characters and UTF-8 › T-03 Kazakh letters render on /privacy (1.4s)
+  ok  44 [chromium] › tests\e2e\i18n.spec.ts:146:3 › T-03 Kazakh characters and UTF-8 › T-03 privacy heading in Kazakh (1.3s)
+  ok  31 [chromium] › tests\e2e\forms.spec.ts:171:3 › T-10 cookie notice › T-10 notice shows on first visit, closes, stays closed (10.9s)
+  ok  48 [chromium] › tests\e2e\i18n.spec.ts:186:5 › T-12 unknown URL → 404 › T-12 404 page with home link (kk) (1.9s)
+  ok  49 [chromium] › tests\e2e\i18n.spec.ts:186:5 › T-12 unknown URL → 404 › T-12 404 page with home link (ru) (2.3s)
+  ok  47 [chromium] › tests\e2e\i18n.spec.ts:161:5 › T-07 no phone number anywhere › T-07 no phone in HTML of main pages (en) (4.8s)
+  ok  46 [chromium] › tests\e2e\i18n.spec.ts:161:5 › T-07 no phone number anywhere › T-07 no phone in HTML of main pages (ru) (6.5s)
+  ok  45 [chromium] › tests\e2e\i18n.spec.ts:161:5 › T-07 no phone number anywhere › T-07 no phone in HTML of main pages (kk) (7.5s)
+  -   52 [chromium] › tests\e2e\ux.spec.ts:79:3 › T-04 navigation › T-04 mobile menu lists the four sections
+  ok  50 [chromium] › tests\e2e\i18n.spec.ts:186:5 › T-12 unknown URL → 404 › T-12 404 page with home link (en) (2.2s)
+  ok  53 [chromium] › tests\e2e\ux.spec.ts:105:3 › T-04 navigation › T-04 home → case → /work → back → back (3.0s)
+  ok  54 [chromium] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 360x640 kk (4.1s)
+  ok  51 [chromium] › tests\e2e\ux.spec.ts:46:3 › T-04 navigation › T-04 desktop header links scroll to their sections (6.2s)
+  ok  55 [chromium] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 360x640 ru (4.4s)
+  ok  56 [chromium] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 360x640 en (3.7s)
+  ok  57 [chromium] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 390x844 kk (4.1s)
+  ok  58 [chromium] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 390x844 ru (4.1s)
+  ok  59 [chromium] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 390x844 en (3.8s)
+  ok  60 [chromium] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 768x1024 kk (3.9s)
+  ok  61 [chromium] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 768x1024 ru (4.1s)
+  ok  63 [chromium] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 1280x800 kk (4.9s)
+  ok  62 [chromium] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 768x1024 en (5.1s)
+  ok  65 [chromium] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 1280x800 en (4.1s)
+  ok  66 [chromium] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 1920x1080 kk (5.4s)
+  -   69 [chromium] › tests\e2e\ux.spec.ts:183:5 › T-05 responsive layout › T-05 native device viewport kk
+  -   70 [chromium] › tests\e2e\ux.spec.ts:183:5 › T-05 responsive layout › T-05 native device viewport ru
+  -   71 [chromium] › tests\e2e\ux.spec.ts:183:5 › T-05 responsive layout › T-05 native device viewport en
+  ok  64 [chromium] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 1280x800 ru (15.1s)
+  ok  67 [chromium] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 1920x1080 ru (13.1s)
+  ok  68 [chromium] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 1920x1080 en (11.7s)
+  ok  73 [chromium] › tests\e2e\ux.spec.ts:251:3 › T-06 links and assets › T-06 contact links have the exact URLs (2.7s)
+  ok  74 [chromium] › tests\e2e\ux.spec.ts:282:3 › T-16 projects filter › T-16 each filter narrows the list to matching rows (2.0s)
+  -   76 [firefox] › tests\e2e\a11y.spec.ts:55:5 › T-11 accessibility › T-11 axe scan /work (kk)
+  -   77 [firefox] › tests\e2e\a11y.spec.ts:55:5 › T-11 accessibility › T-11 axe scan / (kk)
+  -   78 [firefox] › tests\e2e\a11y.spec.ts:55:5 › T-11 accessibility › T-11 axe scan /guestbook (kk)
+  -   75 [firefox] › tests\e2e\a11y.spec.ts:55:5 › T-11 accessibility › T-11 axe scan /work/qulture (kk)
+  -   79 [firefox] › tests\e2e\a11y.spec.ts:55:5 › T-11 accessibility › T-11 axe scan /privacy (kk)
+  ok  81 [firefox] › tests\e2e\a11y.spec.ts:96:3 › T-11 accessibility › T-11 discuss dialog closes with Escape and returns focus (4.4s)
+[T-06] chromium: 51 internal links, 23 images checked
+  ok  72 [chromium] › tests\e2e\ux.spec.ts:211:3 › T-06 links and assets › T-06 internal links and images return 200 (21.4s)
+  ok  82 [firefox] › tests\e2e\a11y.spec.ts:118:3 › T-11 accessibility › T-11 experience sheet closes with Escape and returns focus (5.1s)
+  -   84 [firefox] › tests\e2e\deploy.spec.ts:12:3 › T-13 deployed-site checks › T-13 http redirects to https
+  -   85 [firefox] › tests\e2e\deploy.spec.ts:20:3 › T-13 deployed-site checks › T-13 Strict-Transport-Security header
+  -   86 [firefox] › tests\e2e\deploy.spec.ts:31:3 › T-13 deployed-site checks › T-13 CV PDF is served
+  -   87 [firefox] › tests\e2e\deploy.spec.ts:44:3 › T-15 performance › T-15 LCP and transferred bytes on / (cold load)
+  -   88 [firefox] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot home kk 1440x900
+  -   89 [firefox] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot work kk 1440x900
+  -   90 [firefox] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot work-qulture kk 1440x900
+  -   91 [firefox] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot privacy kk 1440x900
+  -   92 [firefox] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot home ru 1440x900
+  -   93 [firefox] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot work ru 1440x900
+  -   94 [firefox] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot work-qulture ru 1440x900
+  -   95 [firefox] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot privacy ru 1440x900
+  -   96 [firefox] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot home en 1440x900
+  -   97 [firefox] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot work en 1440x900
+  -   98 [firefox] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot work-qulture en 1440x900
+  -   99 [firefox] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot privacy en 1440x900
+  -  100 [firefox] › tests\e2e\evidence.spec.ts:72:1 › EV screenshot home kk 390x844
+  ok  80 [firefox] › tests\e2e\a11y.spec.ts:82:3 › T-11 accessibility › T-11 every <img> has an alt attribute (8.4s)
+  ok  83 [firefox] › tests\e2e\a11y.spec.ts:145:5 › T-14 KBTU details › T-14 KBTU courses grouped by year, no grades (kk) (5.6s)
+  ok 101 [firefox] › tests\e2e\forms.spec.ts:46:5 › forms › T-08 discuss form validation and Telegram hand-off (kk) (4.1s)
+  ok 102 [firefox] › tests\e2e\forms.spec.ts:46:5 › forms › T-08 discuss form validation and Telegram hand-off (en) (4.0s)
+[T-09] firefox mocked POST body: {"name":"xТест","city":"Алматы","message":"x e2e сәлем alert(1)"}
+  ok 104 [firefox] › tests\e2e\forms.spec.ts:106:3 › forms › T-09 guestbook validation, mocked submit, HTML stripped (kk) (2.6s)
+  ok 106 [firefox] › tests\e2e\forms.spec.ts:201:3 › T-10 cookie notice › T-10 the notice's privacy link opens /privacy and counts as dismissal (4.1s)
+  ok 107 [firefox] › tests\e2e\i18n.spec.ts:56:5 › T-01 language switch on every main page › T-01 switch kk → ru → en on / (4.6s)
+  ok 108 [firefox] › tests\e2e\i18n.spec.ts:56:5 › T-01 language switch on every main page › T-01 switch kk → ru → en on /work (4.4s)
+  ok 109 [firefox] › tests\e2e\i18n.spec.ts:56:5 › T-01 language switch on every main page › T-01 switch kk → ru → en on /work/qulture (4.2s)
+  ok 103 [firefox] › tests\e2e\a11y.spec.ts:145:5 › T-14 KBTU details › T-14 KBTU courses grouped by year, no grades (en) (12.9s)
+  ok 105 [firefox] › tests\e2e\forms.spec.ts:171:3 › T-10 cookie notice › T-10 notice shows on first visit, closes, stays closed (12.5s)
+  ok 110 [firefox] › tests\e2e\i18n.spec.ts:56:5 › T-01 language switch on every main page › T-01 switch kk → ru → en on /guestbook (4.0s)
+  ok 112 [firefox] › tests\e2e\i18n.spec.ts:105:7 › T-02 default language from Accept-Language › kk-KZ,kk;q=0.9 › T-02 Accept-Language kk-KZ → kk (2.6s)
+  ok 111 [firefox] › tests\e2e\i18n.spec.ts:56:5 › T-01 language switch on every main page › T-01 switch kk → ru → en on /privacy (3.9s)
+  ok 114 [firefox] › tests\e2e\i18n.spec.ts:105:7 › T-02 default language from Accept-Language › en-US,en;q=0.9 › T-02 Accept-Language en-US → en (2.6s)
+  ok 115 [firefox] › tests\e2e\i18n.spec.ts:121:3 › T-03 Kazakh characters and UTF-8 › T-03 Content-Type charset=utf-8 on every main page (kk) (1.6s)
+  ok 113 [firefox] › tests\e2e\i18n.spec.ts:105:7 › T-02 default language from Accept-Language › ru-RU,ru;q=0.9 › T-02 Accept-Language ru-RU → ru (3.9s)
+  -  119 [firefox] › tests\e2e\i18n.spec.ts:161:5 › T-07 no phone number anywhere › T-07 no phone in HTML of main pages (kk)
+  -  120 [firefox] › tests\e2e\i18n.spec.ts:161:5 › T-07 no phone number anywhere › T-07 no phone in HTML of main pages (ru)
+  ok 116 [firefox] › tests\e2e\i18n.spec.ts:133:5 › T-03 Kazakh characters and UTF-8 › T-03 Kazakh letters render on / (2.2s)
+  -  121 [firefox] › tests\e2e\i18n.spec.ts:161:5 › T-07 no phone number anywhere › T-07 no phone in HTML of main pages (en)
+  ok 118 [firefox] › tests\e2e\i18n.spec.ts:146:3 › T-03 Kazakh characters and UTF-8 › T-03 privacy heading in Kazakh (1.7s)
+  ok 117 [firefox] › tests\e2e\i18n.spec.ts:133:5 › T-03 Kazakh characters and UTF-8 › T-03 Kazakh letters render on /privacy (1.7s)
+  ok 122 [firefox] › tests\e2e\i18n.spec.ts:186:5 › T-12 unknown URL → 404 › T-12 404 page with home link (kk) (2.5s)
+  ok 123 [firefox] › tests\e2e\i18n.spec.ts:186:5 › T-12 unknown URL → 404 › T-12 404 page with home link (ru) (2.8s)
+  ok 124 [firefox] › tests\e2e\i18n.spec.ts:186:5 › T-12 unknown URL → 404 › T-12 404 page with home link (en) (4.2s)
+  -  128 [firefox] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 360x640 kk
+  -  129 [firefox] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 360x640 ru
+  -  126 [firefox] › tests\e2e\ux.spec.ts:79:3 › T-04 navigation › T-04 mobile menu lists the four sections
+  -  130 [firefox] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 360x640 en
+  ok 127 [firefox] › tests\e2e\ux.spec.ts:105:3 › T-04 navigation › T-04 home → case → /work → back → back (4.0s)
+  -  132 [firefox] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 390x844 ru
+  -  131 [firefox] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 390x844 kk
+  -  133 [firefox] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 390x844 en
+  -  135 [firefox] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 768x1024 ru
+  -  136 [firefox] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 768x1024 en
+  -  137 [firefox] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 1280x800 kk
+  -  138 [firefox] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 1280x800 ru
+  ok 125 [firefox] › tests\e2e\ux.spec.ts:46:3 › T-04 navigation › T-04 desktop header links scroll to their sections (8.6s)
+  -  139 [firefox] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 1280x800 en
+  -  140 [firefox] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 1920x1080 kk
+  -  142 [firefox] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 1920x1080 en
+  -  134 [firefox] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 768x1024 kk
+  -  143 [firefox] › tests\e2e\ux.spec.ts:183:5 › T-05 responsive layout › T-05 native device viewport kk
+  -  141 [firefox] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 1920x1080 ru
+  -  144 [firefox] › tests\e2e\ux.spec.ts:183:5 › T-05 responsive layout › T-05 native device viewport ru
+  -  145 [firefox] › tests\e2e\ux.spec.ts:183:5 › T-05 responsive layout › T-05 native device viewport en
+  ok 147 [firefox] › tests\e2e\ux.spec.ts:251:3 › T-06 links and assets › T-06 contact links have the exact URLs (2.5s)
+  ok 148 [firefox] › tests\e2e\ux.spec.ts:282:3 › T-16 projects filter › T-16 each filter narrows the list to matching rows (3.0s)
+  -  149 [webkit] › tests\e2e\a11y.spec.ts:55:5 › T-11 accessibility › T-11 axe scan / (kk)
+  -  150 [webkit] › tests\e2e\a11y.spec.ts:55:5 › T-11 accessibility › T-11 axe scan /work (kk)
+  -  151 [webkit] › tests\e2e\a11y.spec.ts:55:5 › T-11 accessibility › T-11 axe scan /guestbook (kk)
+  -  153 [webkit] › tests\e2e\a11y.spec.ts:55:5 › T-11 accessibility › T-11 axe scan /privacy (kk)
+  -  152 [webkit] › tests\e2e\a11y.spec.ts:55:5 › T-11 accessibility › T-11 axe scan /work/qulture (kk)
+  ok 156 [webkit] › tests\e2e\a11y.spec.ts:118:3 › T-11 accessibility › T-11 experience sheet closes with Escape and returns focus (4.1s)
+  ok 155 [webkit] › tests\e2e\a11y.spec.ts:96:3 › T-11 accessibility › T-11 discuss dialog closes with Escape and returns focus (4.4s)
+  ok 154 [webkit] › tests\e2e\a11y.spec.ts:82:3 › T-11 accessibility › T-11 every <img> has an alt attribute (6.4s)
+  -  159 [webkit] › tests\e2e\deploy.spec.ts:12:3 › T-13 deployed-site checks › T-13 http redirects to https
+  -  160 [webkit] › tests\e2e\deploy.spec.ts:20:3 › T-13 deployed-site checks › T-13 Strict-Transport-Security header
+  -  161 [webkit] › tests\e2e\deploy.spec.ts:31:3 › T-13 deployed-site checks › T-13 CV PDF is served
+  -  162 [webkit] › tests\e2e\deploy.spec.ts:44:3 › T-15 performance › T-15 LCP and transferred bytes on / (cold load)
+  -  163 [webkit] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot home kk 1440x900
+  -  164 [webkit] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot work kk 1440x900
+  -  165 [webkit] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot work-qulture kk 1440x900
+  -  166 [webkit] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot privacy kk 1440x900
+  -  167 [webkit] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot home ru 1440x900
+  -  168 [webkit] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot work ru 1440x900
+  -  169 [webkit] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot work-qulture ru 1440x900
+  -  170 [webkit] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot privacy ru 1440x900
+  -  171 [webkit] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot home en 1440x900
+  -  172 [webkit] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot work en 1440x900
+  -  173 [webkit] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot work-qulture en 1440x900
+  -  174 [webkit] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot privacy en 1440x900
+  -  175 [webkit] › tests\e2e\evidence.spec.ts:72:1 › EV screenshot home kk 390x844
+  ok 158 [webkit] › tests\e2e\a11y.spec.ts:145:5 › T-14 KBTU details › T-14 KBTU courses grouped by year, no grades (en) (6.6s)
+  ok 157 [webkit] › tests\e2e\a11y.spec.ts:145:5 › T-14 KBTU details › T-14 KBTU courses grouped by year, no grades (kk) (6.8s)
+[T-06] firefox: 51 internal links, 23 images checked
+  ok 146 [firefox] › tests\e2e\ux.spec.ts:211:3 › T-06 links and assets › T-06 internal links and images return 200 (17.9s)
+  ok 176 [webkit] › tests\e2e\forms.spec.ts:46:5 › forms › T-08 discuss form validation and Telegram hand-off (kk) (6.0s)
+[T-09] webkit mocked POST body: {"name":"xТест","city":"Алматы","message":"x e2e сәлем alert(1)"}
+  ok 178 [webkit] › tests\e2e\forms.spec.ts:106:3 › forms › T-09 guestbook validation, mocked submit, HTML stripped (kk) (3.6s)
+  ok 177 [webkit] › tests\e2e\forms.spec.ts:46:5 › forms › T-08 discuss form validation and Telegram hand-off (en) (5.8s)
+  ok 179 [webkit] › tests\e2e\forms.spec.ts:201:3 › T-10 cookie notice › T-10 the notice's privacy link opens /privacy and counts as dismissal (4.2s)
+  ok 181 [webkit] › tests\e2e\i18n.spec.ts:56:5 › T-01 language switch on every main page › T-01 switch kk → ru → en on / (6.8s)
+  ok 182 [webkit] › tests\e2e\i18n.spec.ts:56:5 › T-01 language switch on every main page › T-01 switch kk → ru → en on /work (5.9s)
+  ok 183 [webkit] › tests\e2e\i18n.spec.ts:56:5 › T-01 language switch on every main page › T-01 switch kk → ru → en on /work/qulture (6.5s)
+  ok 184 [webkit] › tests\e2e\i18n.spec.ts:56:5 › T-01 language switch on every main page › T-01 switch kk → ru → en on /guestbook (4.4s)
+  ok 186 [webkit] › tests\e2e\i18n.spec.ts:105:7 › T-02 default language from Accept-Language › kk-KZ,kk;q=0.9 › T-02 Accept-Language kk-KZ → kk (3.0s)
+  ok 180 [webkit] › tests\e2e\forms.spec.ts:171:3 › T-10 cookie notice › T-10 notice shows on first visit, closes, stays closed (13.3s)
+  ok 185 [webkit] › tests\e2e\i18n.spec.ts:56:5 › T-01 language switch on every main page › T-01 switch kk → ru → en on /privacy (4.6s)
+  ok 189 [webkit] › tests\e2e\i18n.spec.ts:121:3 › T-03 Kazakh characters and UTF-8 › T-03 Content-Type charset=utf-8 on every main page (kk) (1.4s)
+  ok 187 [webkit] › tests\e2e\i18n.spec.ts:105:7 › T-02 default language from Accept-Language › ru-RU,ru;q=0.9 › T-02 Accept-Language ru-RU → ru (2.9s)
+  ok 190 [webkit] › tests\e2e\i18n.spec.ts:133:5 › T-03 Kazakh characters and UTF-8 › T-03 Kazakh letters render on / (1.8s)
+  -  193 [webkit] › tests\e2e\i18n.spec.ts:161:5 › T-07 no phone number anywhere › T-07 no phone in HTML of main pages (kk)
+  -  194 [webkit] › tests\e2e\i18n.spec.ts:161:5 › T-07 no phone number anywhere › T-07 no phone in HTML of main pages (ru)
+  -  195 [webkit] › tests\e2e\i18n.spec.ts:161:5 › T-07 no phone number anywhere › T-07 no phone in HTML of main pages (en)
+  ok 188 [webkit] › tests\e2e\i18n.spec.ts:105:7 › T-02 default language from Accept-Language › en-US,en;q=0.9 › T-02 Accept-Language en-US → en (3.0s)
+  ok 191 [webkit] › tests\e2e\i18n.spec.ts:133:5 › T-03 Kazakh characters and UTF-8 › T-03 Kazakh letters render on /privacy (1.7s)
+  ok 192 [webkit] › tests\e2e\i18n.spec.ts:146:3 › T-03 Kazakh characters and UTF-8 › T-03 privacy heading in Kazakh (2.1s)
+  ok 196 [webkit] › tests\e2e\i18n.spec.ts:186:5 › T-12 unknown URL → 404 › T-12 404 page with home link (kk) (3.2s)
+  -  200 [webkit] › tests\e2e\ux.spec.ts:79:3 › T-04 navigation › T-04 mobile menu lists the four sections
+  ok 197 [webkit] › tests\e2e\i18n.spec.ts:186:5 › T-12 unknown URL → 404 › T-12 404 page with home link (ru) (3.6s)
+  ok 198 [webkit] › tests\e2e\i18n.spec.ts:186:5 › T-12 unknown URL → 404 › T-12 404 page with home link (en) (3.0s)
+  -  202 [webkit] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 360x640 kk
+  -  203 [webkit] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 360x640 ru
+  -  204 [webkit] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 360x640 en
+  -  205 [webkit] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 390x844 kk
+  -  206 [webkit] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 390x844 ru
+  -  207 [webkit] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 390x844 en
+  -  208 [webkit] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 768x1024 kk
+  -  209 [webkit] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 768x1024 ru
+  -  210 [webkit] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 768x1024 en
+  -  211 [webkit] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 1280x800 kk
+  -  212 [webkit] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 1280x800 ru
+  -  213 [webkit] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 1280x800 en
+  -  214 [webkit] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 1920x1080 kk
+  -  215 [webkit] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 1920x1080 ru
+  -  216 [webkit] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 1920x1080 en
+  -  217 [webkit] › tests\e2e\ux.spec.ts:183:5 › T-05 responsive layout › T-05 native device viewport kk
+  ok 201 [webkit] › tests\e2e\ux.spec.ts:105:3 › T-04 navigation › T-04 home → case → /work → back → back (5.0s)
+  ok 199 [webkit] › tests\e2e\ux.spec.ts:46:3 › T-04 navigation › T-04 desktop header links scroll to their sections (7.4s)
+  -  219 [webkit] › tests\e2e\ux.spec.ts:183:5 › T-05 responsive layout › T-05 native device viewport en
+  -  218 [webkit] › tests\e2e\ux.spec.ts:183:5 › T-05 responsive layout › T-05 native device viewport ru
+  ok 221 [webkit] › tests\e2e\ux.spec.ts:251:3 › T-06 links and assets › T-06 contact links have the exact URLs (3.0s)
+  ok 222 [webkit] › tests\e2e\ux.spec.ts:282:3 › T-16 projects filter › T-16 each filter narrows the list to matching rows (4.3s)
+  -  223 [mobile-chrome] › tests\e2e\a11y.spec.ts:55:5 › T-11 accessibility › T-11 axe scan / (kk)
+  -  224 [mobile-chrome] › tests\e2e\a11y.spec.ts:55:5 › T-11 accessibility › T-11 axe scan /work (kk)
+  -  226 [mobile-chrome] › tests\e2e\a11y.spec.ts:55:5 › T-11 accessibility › T-11 axe scan /privacy (kk)
+  -  225 [mobile-chrome] › tests\e2e\a11y.spec.ts:55:5 › T-11 accessibility › T-11 axe scan /guestbook (kk)
+  -  229 [mobile-chrome] › tests\e2e\a11y.spec.ts:55:5 › T-11 accessibility › T-11 axe scan /work/qulture (kk)
+  ok 230 [mobile-chrome] › tests\e2e\a11y.spec.ts:118:3 › T-11 accessibility › T-11 experience sheet closes with Escape and returns focus (2.7s)
+  ok 228 [mobile-chrome] › tests\e2e\a11y.spec.ts:96:3 › T-11 accessibility › T-11 discuss dialog closes with Escape and returns focus (4.0s)
+  ok 227 [mobile-chrome] › tests\e2e\a11y.spec.ts:82:3 › T-11 accessibility › T-11 every <img> has an alt attribute (4.4s)
+  -  233 [mobile-chrome] › tests\e2e\deploy.spec.ts:12:3 › T-13 deployed-site checks › T-13 http redirects to https
+  -  234 [mobile-chrome] › tests\e2e\deploy.spec.ts:20:3 › T-13 deployed-site checks › T-13 Strict-Transport-Security header
+  -  235 [mobile-chrome] › tests\e2e\deploy.spec.ts:31:3 › T-13 deployed-site checks › T-13 CV PDF is served
+  -  236 [mobile-chrome] › tests\e2e\deploy.spec.ts:44:3 › T-15 performance › T-15 LCP and transferred bytes on / (cold load)
+  -  237 [mobile-chrome] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot home kk 1440x900
+  -  238 [mobile-chrome] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot work kk 1440x900
+  -  239 [mobile-chrome] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot work-qulture kk 1440x900
+  -  240 [mobile-chrome] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot privacy kk 1440x900
+  -  241 [mobile-chrome] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot home ru 1440x900
+  -  242 [mobile-chrome] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot work ru 1440x900
+  -  243 [mobile-chrome] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot work-qulture ru 1440x900
+  -  244 [mobile-chrome] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot privacy ru 1440x900
+  -  245 [mobile-chrome] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot home en 1440x900
+  -  246 [mobile-chrome] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot work en 1440x900
+  -  247 [mobile-chrome] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot work-qulture en 1440x900
+  -  248 [mobile-chrome] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot privacy en 1440x900
+  -  249 [mobile-chrome] › tests\e2e\evidence.spec.ts:72:1 › EV screenshot home kk 390x844
+  ok 250 [mobile-chrome] › tests\e2e\forms.spec.ts:46:5 › forms › T-08 discuss form validation and Telegram hand-off (kk) (2.6s)
+  ok 231 [mobile-chrome] › tests\e2e\a11y.spec.ts:145:5 › T-14 KBTU details › T-14 KBTU courses grouped by year, no grades (kk) (5.2s)
+  ok 232 [mobile-chrome] › tests\e2e\a11y.spec.ts:145:5 › T-14 KBTU details › T-14 KBTU courses grouped by year, no grades (en) (5.0s)
+[T-09] mobile-chrome mocked POST body: {"name":"xТест","city":"Алматы","message":"x e2e сәлем alert(1)"}
+  ok 252 [mobile-chrome] › tests\e2e\forms.spec.ts:106:3 › forms › T-09 guestbook validation, mocked submit, HTML stripped (kk) (1.6s)
+  ok 251 [mobile-chrome] › tests\e2e\forms.spec.ts:46:5 › forms › T-08 discuss form validation and Telegram hand-off (en) (4.3s)
+  ok 254 [mobile-chrome] › tests\e2e\forms.spec.ts:201:3 › T-10 cookie notice › T-10 the notice's privacy link opens /privacy and counts as dismissal (3.2s)
+  ok 255 [mobile-chrome] › tests\e2e\i18n.spec.ts:56:5 › T-01 language switch on every main page › T-01 switch kk → ru → en on / (2.9s)
+[T-06] webkit: 51 internal links, 23 images checked
+  ok 220 [webkit] › tests\e2e\ux.spec.ts:211:3 › T-06 links and assets › T-06 internal links and images return 200 (20.9s)
+  ok 256 [mobile-chrome] › tests\e2e\i18n.spec.ts:56:5 › T-01 language switch on every main page › T-01 switch kk → ru → en on /work (2.6s)
+  ok 257 [mobile-chrome] › tests\e2e\i18n.spec.ts:56:5 › T-01 language switch on every main page › T-01 switch kk → ru → en on /work/qulture (2.6s)
+  ok 258 [mobile-chrome] › tests\e2e\i18n.spec.ts:56:5 › T-01 language switch on every main page › T-01 switch kk → ru → en on /privacy (2.7s)
+  ok 260 [mobile-chrome] › tests\e2e\i18n.spec.ts:105:7 › T-02 default language from Accept-Language › kk-KZ,kk;q=0.9 › T-02 Accept-Language kk-KZ → kk (2.1s)
+  ok 259 [mobile-chrome] › tests\e2e\i18n.spec.ts:56:5 › T-01 language switch on every main page › T-01 switch kk → ru → en on /guestbook (3.2s)
+  ok 253 [mobile-chrome] › tests\e2e\forms.spec.ts:171:3 › T-10 cookie notice › T-10 notice shows on first visit, closes, stays closed (10.9s)
+  ok 263 [mobile-chrome] › tests\e2e\i18n.spec.ts:121:3 › T-03 Kazakh characters and UTF-8 › T-03 Content-Type charset=utf-8 on every main page (kk) (1.4s)
+  ok 262 [mobile-chrome] › tests\e2e\i18n.spec.ts:105:7 › T-02 default language from Accept-Language › en-US,en;q=0.9 › T-02 Accept-Language en-US → en (2.0s)
+  ok 264 [mobile-chrome] › tests\e2e\i18n.spec.ts:133:5 › T-03 Kazakh characters and UTF-8 › T-03 Kazakh letters render on / (1.6s)
+  -  267 [mobile-chrome] › tests\e2e\i18n.spec.ts:161:5 › T-07 no phone number anywhere › T-07 no phone in HTML of main pages (kk)
+  -  268 [mobile-chrome] › tests\e2e\i18n.spec.ts:161:5 › T-07 no phone number anywhere › T-07 no phone in HTML of main pages (ru)
+  -  269 [mobile-chrome] › tests\e2e\i18n.spec.ts:161:5 › T-07 no phone number anywhere › T-07 no phone in HTML of main pages (en)
+  ok 261 [mobile-chrome] › tests\e2e\i18n.spec.ts:105:7 › T-02 default language from Accept-Language › ru-RU,ru;q=0.9 › T-02 Accept-Language ru-RU → ru (3.4s)
+  ok 266 [mobile-chrome] › tests\e2e\i18n.spec.ts:146:3 › T-03 Kazakh characters and UTF-8 › T-03 privacy heading in Kazakh (1.2s)
+  ok 265 [mobile-chrome] › tests\e2e\i18n.spec.ts:133:5 › T-03 Kazakh characters and UTF-8 › T-03 Kazakh letters render on /privacy (1.5s)
+  -  273 [mobile-chrome] › tests\e2e\ux.spec.ts:46:3 › T-04 navigation › T-04 desktop header links scroll to their sections
+  ok 270 [mobile-chrome] › tests\e2e\i18n.spec.ts:186:5 › T-12 unknown URL → 404 › T-12 404 page with home link (kk) (2.3s)
+  ok 271 [mobile-chrome] › tests\e2e\i18n.spec.ts:186:5 › T-12 unknown URL → 404 › T-12 404 page with home link (ru) (2.4s)
+  -  276 [mobile-chrome] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 360x640 kk
+  -  277 [mobile-chrome] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 360x640 ru
+  -  278 [mobile-chrome] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 360x640 en
+  -  279 [mobile-chrome] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 390x844 kk
+  -  280 [mobile-chrome] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 390x844 ru
+  -  281 [mobile-chrome] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 390x844 en
+  ok 272 [mobile-chrome] › tests\e2e\i18n.spec.ts:186:5 › T-12 unknown URL → 404 › T-12 404 page with home link (en) (3.5s)
+  -  282 [mobile-chrome] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 768x1024 kk
+  -  283 [mobile-chrome] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 768x1024 ru
+  -  284 [mobile-chrome] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 768x1024 en
+  -  285 [mobile-chrome] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 1280x800 kk
+  -  286 [mobile-chrome] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 1280x800 ru
+  -  287 [mobile-chrome] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 1280x800 en
+  -  288 [mobile-chrome] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 1920x1080 kk
+  -  289 [mobile-chrome] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 1920x1080 ru
+  ok 275 [mobile-chrome] › tests\e2e\ux.spec.ts:105:3 › T-04 navigation › T-04 home → case → /work → back → back (2.9s)
+  -  290 [mobile-chrome] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 1920x1080 en
+  ok 274 [mobile-chrome] › tests\e2e\ux.spec.ts:79:3 › T-04 navigation › T-04 mobile menu lists the four sections (4.5s)
+  ok 291 [mobile-chrome] › tests\e2e\ux.spec.ts:183:5 › T-05 responsive layout › T-05 native device viewport kk (4.8s)
+  ok 293 [mobile-chrome] › tests\e2e\ux.spec.ts:183:5 › T-05 responsive layout › T-05 native device viewport en (4.8s)
+  ok 292 [mobile-chrome] › tests\e2e\ux.spec.ts:183:5 › T-05 responsive layout › T-05 native device viewport ru (5.2s)
+  ok 295 [mobile-chrome] › tests\e2e\ux.spec.ts:251:3 › T-06 links and assets › T-06 contact links have the exact URLs (1.8s)
+  ok 296 [mobile-chrome] › tests\e2e\ux.spec.ts:282:3 › T-16 projects filter › T-16 each filter narrows the list to matching rows (2.0s)
+  -  297 [mobile-safari] › tests\e2e\a11y.spec.ts:55:5 › T-11 accessibility › T-11 axe scan / (kk)
+  -  299 [mobile-safari] › tests\e2e\a11y.spec.ts:55:5 › T-11 accessibility › T-11 axe scan /guestbook (kk)
+  -  298 [mobile-safari] › tests\e2e\a11y.spec.ts:55:5 › T-11 accessibility › T-11 axe scan /work (kk)
+  -  300 [mobile-safari] › tests\e2e\a11y.spec.ts:55:5 › T-11 accessibility › T-11 axe scan /work/qulture (kk)
+  -  301 [mobile-safari] › tests\e2e\a11y.spec.ts:55:5 › T-11 accessibility › T-11 axe scan /privacy (kk)
+  ok 303 [mobile-safari] › tests\e2e\a11y.spec.ts:96:3 › T-11 accessibility › T-11 discuss dialog closes with Escape and returns focus (3.8s)
+  ok 304 [mobile-safari] › tests\e2e\a11y.spec.ts:118:3 › T-11 accessibility › T-11 experience sheet closes with Escape and returns focus (7.3s)
+  ok 302 [mobile-safari] › tests\e2e\a11y.spec.ts:82:3 › T-11 accessibility › T-11 every <img> has an alt attribute (8.8s)
+  -  307 [mobile-safari] › tests\e2e\deploy.spec.ts:12:3 › T-13 deployed-site checks › T-13 http redirects to https
+  -  308 [mobile-safari] › tests\e2e\deploy.spec.ts:20:3 › T-13 deployed-site checks › T-13 Strict-Transport-Security header
+  -  309 [mobile-safari] › tests\e2e\deploy.spec.ts:31:3 › T-13 deployed-site checks › T-13 CV PDF is served
+  -  310 [mobile-safari] › tests\e2e\deploy.spec.ts:44:3 › T-15 performance › T-15 LCP and transferred bytes on / (cold load)
+  -  311 [mobile-safari] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot home kk 1440x900
+  -  312 [mobile-safari] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot work kk 1440x900
+  -  313 [mobile-safari] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot work-qulture kk 1440x900
+  -  314 [mobile-safari] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot privacy kk 1440x900
+  -  315 [mobile-safari] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot home ru 1440x900
+  -  316 [mobile-safari] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot work ru 1440x900
+  -  317 [mobile-safari] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot work-qulture ru 1440x900
+  -  318 [mobile-safari] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot privacy ru 1440x900
+  -  319 [mobile-safari] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot home en 1440x900
+  -  320 [mobile-safari] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot work en 1440x900
+  -  321 [mobile-safari] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot work-qulture en 1440x900
+  -  322 [mobile-safari] › tests\e2e\evidence.spec.ts:57:5 › EV screenshot privacy en 1440x900
+  -  323 [mobile-safari] › tests\e2e\evidence.spec.ts:72:1 › EV screenshot home kk 390x844
+  ok 305 [mobile-safari] › tests\e2e\a11y.spec.ts:145:5 › T-14 KBTU details › T-14 KBTU courses grouped by year, no grades (kk) (7.5s)
+  ok 324 [mobile-safari] › tests\e2e\forms.spec.ts:46:5 › forms › T-08 discuss form validation and Telegram hand-off (kk) (4.4s)
+  ok 306 [mobile-safari] › tests\e2e\a11y.spec.ts:145:5 › T-14 KBTU details › T-14 KBTU courses grouped by year, no grades (en) (8.1s)
+[T-06] mobile-chrome: 51 internal links, 23 images checked
+  ok 294 [mobile-chrome] › tests\e2e\ux.spec.ts:211:3 › T-06 links and assets › T-06 internal links and images return 200 (24.3s)
+[T-09] mobile-safari mocked POST body: {"name":"xТест","city":"Алматы","message":"x e2e сәлем alert(1)"}
+  ok 326 [mobile-safari] › tests\e2e\forms.spec.ts:106:3 › forms › T-09 guestbook validation, mocked submit, HTML stripped (kk) (3.0s)
+  ok 325 [mobile-safari] › tests\e2e\forms.spec.ts:46:5 › forms › T-08 discuss form validation and Telegram hand-off (en) (6.5s)
+  ok 328 [mobile-safari] › tests\e2e\i18n.spec.ts:56:5 › T-01 language switch on every main page › T-01 switch kk → ru → en on / (5.3s)
+  ok 329 [mobile-safari] › tests\e2e\i18n.spec.ts:56:5 › T-01 language switch on every main page › T-01 switch kk → ru → en on /work (6.2s)
+  ok 330 [mobile-safari] › tests\e2e\forms.spec.ts:201:3 › T-10 cookie notice › T-10 the notice's privacy link opens /privacy and counts as dismissal (6.7s)
+  ok 331 [mobile-safari] › tests\e2e\i18n.spec.ts:56:5 › T-01 language switch on every main page › T-01 switch kk → ru → en on /work/qulture (5.7s)
+  ok 332 [mobile-safari] › tests\e2e\i18n.spec.ts:56:5 › T-01 language switch on every main page › T-01 switch kk → ru → en on /guestbook (4.0s)
+  ok 327 [mobile-safari] › tests\e2e\forms.spec.ts:171:3 › T-10 cookie notice › T-10 notice shows on first visit, closes, stays closed (12.7s)
+  ok 333 [mobile-safari] › tests\e2e\i18n.spec.ts:56:5 › T-01 language switch on every main page › T-01 switch kk → ru → en on /privacy (4.1s)
+  ok 336 [mobile-safari] › tests\e2e\i18n.spec.ts:105:7 › T-02 default language from Accept-Language › en-US,en;q=0.9 › T-02 Accept-Language en-US → en (2.7s)
+  ok 335 [mobile-safari] › tests\e2e\i18n.spec.ts:105:7 › T-02 default language from Accept-Language › ru-RU,ru;q=0.9 › T-02 Accept-Language ru-RU → ru (2.8s)
+  ok 337 [mobile-safari] › tests\e2e\i18n.spec.ts:121:3 › T-03 Kazakh characters and UTF-8 › T-03 Content-Type charset=utf-8 on every main page (kk) (1.7s)
+  ok 339 [mobile-safari] › tests\e2e\i18n.spec.ts:133:5 › T-03 Kazakh characters and UTF-8 › T-03 Kazakh letters render on /privacy (1.2s)
+  -  341 [mobile-safari] › tests\e2e\i18n.spec.ts:161:5 › T-07 no phone number anywhere › T-07 no phone in HTML of main pages (kk)
+  -  342 [mobile-safari] › tests\e2e\i18n.spec.ts:161:5 › T-07 no phone number anywhere › T-07 no phone in HTML of main pages (ru)
+  -  343 [mobile-safari] › tests\e2e\i18n.spec.ts:161:5 › T-07 no phone number anywhere › T-07 no phone in HTML of main pages (en)
+  ok 338 [mobile-safari] › tests\e2e\i18n.spec.ts:133:5 › T-03 Kazakh characters and UTF-8 › T-03 Kazakh letters render on / (2.1s)
+  ok 340 [mobile-safari] › tests\e2e\i18n.spec.ts:146:3 › T-03 Kazakh characters and UTF-8 › T-03 privacy heading in Kazakh (1.7s)
+  ok 334 [mobile-safari] › tests\e2e\i18n.spec.ts:105:7 › T-02 default language from Accept-Language › kk-KZ,kk;q=0.9 › T-02 Accept-Language kk-KZ → kk (6.4s)
+  -  347 [mobile-safari] › tests\e2e\ux.spec.ts:46:3 › T-04 navigation › T-04 desktop header links scroll to their sections
+  ok 346 [mobile-safari] › tests\e2e\i18n.spec.ts:186:5 › T-12 unknown URL → 404 › T-12 404 page with home link (en) (2.5s)
+  ok 345 [mobile-safari] › tests\e2e\i18n.spec.ts:186:5 › T-12 unknown URL → 404 › T-12 404 page with home link (ru) (3.1s)
+  ok 344 [mobile-safari] › tests\e2e\i18n.spec.ts:186:5 › T-12 unknown URL → 404 › T-12 404 page with home link (kk) (4.1s)
+  -  350 [mobile-safari] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 360x640 kk
+  -  351 [mobile-safari] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 360x640 ru
+  -  352 [mobile-safari] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 360x640 en
+  -  353 [mobile-safari] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 390x844 kk
+  -  354 [mobile-safari] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 390x844 ru
+  -  355 [mobile-safari] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 390x844 en
+  -  356 [mobile-safari] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 768x1024 kk
+  -  357 [mobile-safari] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 768x1024 ru
+  ok 348 [mobile-safari] › tests\e2e\ux.spec.ts:79:3 › T-04 navigation › T-04 mobile menu lists the four sections (4.0s)
+  -  358 [mobile-safari] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 768x1024 en
+  -  359 [mobile-safari] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 1280x800 kk
+  -  360 [mobile-safari] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 1280x800 ru
+  -  361 [mobile-safari] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 1280x800 en
+  -  362 [mobile-safari] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 1920x1080 kk
+  -  363 [mobile-safari] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 1920x1080 ru
+  -  364 [mobile-safari] › tests\e2e\ux.spec.ts:148:7 › T-05 responsive layout › T-05 1920x1080 en
+  ok 349 [mobile-safari] › tests\e2e\ux.spec.ts:105:3 › T-04 navigation › T-04 home → case → /work → back → back (5.4s)
+  ok 366 [mobile-safari] › tests\e2e\ux.spec.ts:183:5 › T-05 responsive layout › T-05 native device viewport ru (6.6s)
+  ok 367 [mobile-safari] › tests\e2e\ux.spec.ts:183:5 › T-05 responsive layout › T-05 native device viewport en (6.8s)
+  ok 365 [mobile-safari] › tests\e2e\ux.spec.ts:183:5 › T-05 responsive layout › T-05 native device viewport kk (10.6s)
+  ok 369 [mobile-safari] › tests\e2e\ux.spec.ts:251:3 › T-06 links and assets › T-06 contact links have the exact URLs (4.0s)
+  ok 370 [mobile-safari] › tests\e2e\ux.spec.ts:282:3 › T-16 projects filter › T-16 each filter narrows the list to matching rows (3.6s)
+[T-06] mobile-safari: 51 internal links, 23 images checked
+  ok 368 [mobile-safari] › tests\e2e\ux.spec.ts:211:3 › T-06 links and assets › T-06 internal links and images return 200 (21.6s)
+
+  174 skipped
+  196 passed (4.4m)

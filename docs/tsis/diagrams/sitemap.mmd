@@ -1,0 +1,11 @@
+%% Sitemap: koishybek.me (every page in kk · ru · en, same URL)
+flowchart TD
+    Home["/ Home"] --> About["#about — intro, hobbies, CV"]
+    Home --> Exp["#experience — timeline<br/>freelance · Ozen · hackathons · Work&Travel<br/>IoT-Exponenta · KBTU (courses) · NIS + FLEX"]
+    Home --> WorkS["#work — featured projects"]
+    Home --> Contacts["#contacts — Telegram, email, GitHub,<br/>LinkedIn, Discuss form"]
+    WorkS --> Work["/work — all 47 projects, filters"]
+    Work --> Case["/work/$slug — case study"]
+    Home --> Guest["/guestbook"]
+    Home --> Privacy["/privacy — site + AutomateMe"]
+    Home -.-> NotFound["any other URL → 404"]
