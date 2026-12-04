@@ -1,6 +1,7 @@
 # koishybek.me — personal website of Olzhas Koishybek
 
-Live: **https://koishybek.me** · Languages: Kazakh, Russian, English · Course: Software Engineering, TSIS #01 (KBTU)
+Live: **https://koishybek.me** · Repository: https://github.com/koishybek/me · Languages: Kazakh, Russian, English
+Course: Software Engineering, TSIS #01 (KBTU) · release `v1.0-tsis01`
 
 A personal site that introduces me — education (KBTU, NIS Karaganda, FLEX), work, hackathons,
 47 projects with case studies — and lets people reach me without exposing private data.
@@ -18,22 +19,26 @@ launch evidence) is in [`docs/tsis/`](docs/tsis/).
 | Motion | `motion` (Framer Motion) |
 | Data | Plain TypeScript modules in `src/data/` — no CMS |
 | Guestbook storage | Supabase Postgres with row-level security |
-| Hosting | Vercel (HTTPS, HSTS) — custom domain koishybek.me |
-| Built with | Lovable (first version), Claude Code (Claude Opus 5.5) for later iterations |
+| Hosting | Vercel free plan (HTTPS, HSTS), auto-deploy from `main` — custom domain koishybek.me |
+| Built with | Lovable (first version); Claude Code, Claude Opus 5.5 (TSIS #01 iteration) — see `docs/tsis/04-implementation.md` |
 
 ## Run it
 
 Requires [Bun](https://bun.sh) 1.3+ (or Node 24 with npm).
 
 ```sh
+git clone https://github.com/koishybek/me.git && cd me
 bun install
 bun run dev          # http://localhost:5173 (vite dev server)
 bun run build        # production build (SSR + client)
-bun run lint         # ESLint
+bun run lint         # ESLint (known: prefer-const in the Lovable-managed previewAuthStorage.ts)
 npx tsc --noEmit     # type check — must report 0 errors
 bun run test:e2e     # Playwright end-to-end tests against https://koishybek.me
 BASE_URL=http://localhost:5173 bun run test:e2e   # …or against the dev server
 ```
+
+First run of the tests needs the browsers: `bunx playwright install chromium firefox webkit`.
+Last run on the live site: 202 passed, 0 failed (`docs/tsis/evidence/e2e-run.txt`).
 
 Environment: `.env` holds only the Supabase **publishable** (anon) key and project URL, which
 are public by design and protected by row-level security. No secret keys are used or stored.
