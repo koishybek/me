@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as GuestbookRouteImport } from './routes/guestbook'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as QRouteImport } from './routes/q'
 import { Route as WorkIndexRouteImport } from './routes/work.index'
 import { Route as WorkSlugRouteImport } from './routes/work.$slug'
 
@@ -30,6 +31,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const QRoute = QRouteImport.update({
+  id: '/q',
+  path: '/q',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WorkIndexRoute = WorkIndexRouteImport.update({
   id: '/work/',
   path: '/work/',
@@ -45,6 +51,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/guestbook': typeof GuestbookRoute
   '/privacy': typeof PrivacyRoute
+  '/q': typeof QRoute
   '/work/$slug': typeof WorkSlugRoute
   '/work/': typeof WorkIndexRoute
 }
@@ -52,6 +59,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/guestbook': typeof GuestbookRoute
   '/privacy': typeof PrivacyRoute
+  '/q': typeof QRoute
   '/work/$slug': typeof WorkSlugRoute
   '/work': typeof WorkIndexRoute
 }
@@ -60,21 +68,30 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/guestbook': typeof GuestbookRoute
   '/privacy': typeof PrivacyRoute
+  '/q': typeof QRoute
   '/work/$slug': typeof WorkSlugRoute
   '/work/': typeof WorkIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/guestbook' | '/privacy' | '/work/$slug' | '/work/'
+  fullPaths: '/' | '/guestbook' | '/privacy' | '/q' | '/work/$slug' | '/work/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/guestbook' | '/privacy' | '/work/$slug' | '/work'
-  id: '__root__' | '/' | '/guestbook' | '/privacy' | '/work/$slug' | '/work/'
+  to: '/' | '/guestbook' | '/privacy' | '/q' | '/work/$slug' | '/work'
+  id:
+    | '__root__'
+    | '/'
+    | '/guestbook'
+    | '/privacy'
+    | '/q'
+    | '/work/$slug'
+    | '/work/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   GuestbookRoute: typeof GuestbookRoute
   PrivacyRoute: typeof PrivacyRoute
+  QRoute: typeof QRoute
   WorkSlugRoute: typeof WorkSlugRoute
   WorkIndexRoute: typeof WorkIndexRoute
 }
@@ -102,6 +119,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/q': {
+      id: '/q'
+      path: '/q'
+      fullPath: '/q'
+      preLoaderRoute: typeof QRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/work/': {
       id: '/work/'
       path: '/work'
@@ -123,6 +147,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   GuestbookRoute: GuestbookRoute,
   PrivacyRoute: PrivacyRoute,
+  QRoute: QRoute,
   WorkSlugRoute: WorkSlugRoute,
   WorkIndexRoute: WorkIndexRoute,
 }
