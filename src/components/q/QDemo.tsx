@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 import type { QCopy } from "@/data/q";
-import { QMark } from "./QMark";
+import { QMascot } from "./QMascot";
 
 type Phase = "listen" | "think" | "hint" | "done";
 
@@ -11,7 +11,7 @@ export function WithBlanks({ text, blankClass }: { text: string; blankClass: str
     <>
       {text.split(/(\[[^\]]*\]?)/).map((part, i) =>
         part.startsWith("[") ? (
-          <span key={i} className={blankClass}>
+          <span key={i} className={`${blankClass} whitespace-nowrap`}>
             {part}
           </span>
         ) : (
@@ -105,9 +105,9 @@ export function QDemo({ copy }: { copy: QCopy["demo"] }) {
         {/* Q's panel, as the extension draws it over the call. */}
         <div className="w-full shrink-0 rounded-[14px] bg-white p-2 sm:w-[300px]" aria-live="off">
           <div className="flex items-center gap-2 px-2 pt-1 pb-2">
-            <QMark
-              size={24}
-              eyes={phase === "think" ? "think" : phase === "done" ? "ready" : "idle"}
+            <QMascot
+              size={28}
+              emo={phase === "think" ? "think" : phase === "listen" ? "listen" : "happy"}
             />
             <span className="text-[16px] font-medium">Q</span>
             <span className="hidden text-[12px] text-[#5B6787] min-[400px]:inline">{status}</span>

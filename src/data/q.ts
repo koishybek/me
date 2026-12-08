@@ -34,6 +34,8 @@ export type QCopy = {
   meta: { title: string; description: string };
   nav: { how: string; modes: string; faq: string; join: string; by: string };
   hero: { title: string; lede: string; secondary: string };
+  /** The section with the full call demo. */
+  live: { title: string; body: string };
   form: {
     email: string;
     emailPlaceholder: string;
@@ -84,9 +86,13 @@ export const qCopy: Localized<QCopy> = {
       by: "by Olzhas Koishybek",
     },
     hero: {
-      title: "You talk. Q has the answer",
-      lede: "A Chrome extension for job interviews and sales calls. It listens to Google Meet or Zoom in the browser and shows the answer from your résumé or price list in 2–3 seconds. When the answer is not there, it says so.",
+      title: "AI prompter for job interviews and sales calls",
+      lede: "Q listens to your Google Meet or Zoom call and, 2–3 seconds after a question, shows what to answer, taken from your résumé or price list.",
       secondary: "How it works",
+    },
+    live: {
+      title: "You talk. Q has the answer",
+      body: "This is how it looks on a call: the panel sits next to the other person and does not cover their face. Switch between the modes.",
     },
     form: {
       email: "Email",
@@ -225,9 +231,13 @@ export const qCopy: Localized<QCopy> = {
       by: "Олжас Койшыбек",
     },
     hero: {
-      title: "Вы говорите — Q подсказывает",
-      lede: "Расширение Chrome для собеседований и продаж. Слушает звонок в Google Meet или Zoom в браузере и через 2–3 секунды показывает ответ из вашего резюме или прайса. Если ответа там нет, так и пишет.",
+      title: "ИИ-суфлёр для собеседований и звонков с клиентами",
+      lede: "Q слушает звонок в Google Meet или Zoom и через 2–3 секунды после вопроса показывает, что ответить. Из вашего резюме или прайса.",
       secondary: "Как работает",
+    },
+    live: {
+      title: "Вы говорите — Q подсказывает",
+      body: "Так это выглядит на звонке: панель стоит сбоку и не закрывает лицо собеседника. Переключайте режимы.",
     },
     form: {
       email: "Почта",
@@ -366,9 +376,13 @@ export const qCopy: Localized<QCopy> = {
       by: "Олжас Қойшыбек",
     },
     hero: {
-      title: "Сіз сөйлейсіз — Q жауабын көрсетеді",
-      lede: "Жұмыс сұхбаты мен сатуға арналған Chrome кеңейтімі. Браузердегі Google Meet немесе Zoom қоңырауын тыңдап, 2–3 секундта түйіндемеңізден не прайстан жауапты көрсетеді. Жауап болмаса, солай деп жазады.",
+      title: "Жұмыс сұхбаты мен клиент қоңырауына арналған ЖИ-суфлёр",
+      lede: "Q Google Meet не Zoom қоңырауын тыңдап, сұрақтан кейін 2–3 секундта не деп жауап беру керегін көрсетеді. Түйіндемеңізден не прайстан.",
       secondary: "Қалай жұмыс істейді",
+    },
+    live: {
+      title: "Сіз сөйлейсіз — Q жауабын көрсетеді",
+      body: "Қоңырауда былай көрінеді: панель жанында тұрады, әңгімелесушінің бетін жаппайды. Режимдерді ауыстырып көріңіз.",
     },
     form: {
       email: "Пошта",
