@@ -11,6 +11,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://koishybek.me/q</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://koishybek.me/guestbook</loc>
     <lastmod>2026-10-27</lastmod>
     <priority>0.4</priority>

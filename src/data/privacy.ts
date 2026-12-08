@@ -24,7 +24,7 @@ export type Policy = {
 export const privacy: Localized<Policy> = {
   en: {
     title: "Privacy Policy",
-    updated: "Last updated 4 December 2026",
+    updated: "Last updated 9 December 2026",
     lede: "This page covers two things that belong to me, Olzhas Koishybek (Almaty, Kazakhstan): this website, koishybek.me, and AutomateMe, the assistant that answers comments and messages on my Instagram.",
     siteTitle: "This website",
     site: [
@@ -46,6 +46,13 @@ export const privacy: Localized<Policy> = {
         body: [
           "The name, city and message you type into the guestbook are stored in a Supabase database and shown publicly on the guestbook page. Do not write anything you would not want published.",
           "To have a note removed, write to {email}.",
+        ],
+      },
+      {
+        title: "Q waitlist",
+        body: [
+          "If you join the waitlist on koishybek.me/q, your email, the option you picked (job interviews, sales calls or something else) and the page language are stored in a Convex database. They are used only to invite you to test Q and are never shared or sold.",
+          "To be removed from the list, write to {email}.",
         ],
       },
       {
@@ -105,7 +112,7 @@ export const privacy: Localized<Policy> = {
   },
   ru: {
     title: "Политика конфиденциальности",
-    updated: "Обновлено 4 декабря 2026",
+    updated: "Обновлено 9 декабря 2026",
     lede: "Эта страница про две вещи, которые принадлежат мне, Олжасу Койшыбеку (Алматы, Казахстан): этот сайт koishybek.me и AutomateMe — ассистента, который отвечает на комментарии и сообщения в моём Instagram.",
     siteTitle: "Этот сайт",
     site: [
@@ -127,6 +134,13 @@ export const privacy: Localized<Policy> = {
         body: [
           "Имя, город и сообщение, которые вы пишете в гостевой книге, сохраняются в базе данных Supabase и публично показываются на странице гостевой книги. Не пишите того, что не хотели бы публиковать.",
           "Чтобы удалить запись, напишите на {email}.",
+        ],
+      },
+      {
+        title: "Лист ожидания Q",
+        body: [
+          "Если вы записываетесь в лист ожидания на koishybek.me/q, ваша почта, выбранный вариант (собеседования, продажи по звонкам или другое) и язык страницы сохраняются в базе данных Convex. Они нужны только чтобы позвать вас в тест Q, их никому не передают и не продают.",
+          "Чтобы удалить себя из списка, напишите на {email}.",
         ],
       },
       {
@@ -186,7 +200,7 @@ export const privacy: Localized<Policy> = {
   },
   kk: {
     title: "Құпиялылық саясаты",
-    updated: "Жаңартылған күні: 2026 жылғы 4 желтоқсан",
+    updated: "Жаңартылған күні: 2026 жылғы 9 желтоқсан",
     lede: "Бұл бет маған, Олжас Қойшыбекке (Алматы, Қазақстан) тиесілі екі нәрсе туралы: осы koishybek.me сайты және AutomateMe — менің Instagram-дағы пікірлер мен хабарламаларға жауап беретін ассистент.",
     siteTitle: "Осы сайт",
     site: [
@@ -208,6 +222,13 @@ export const privacy: Localized<Policy> = {
         body: [
           "Қонақ кітабына жазған атыңыз, қалаңыз және хабарламаңыз Supabase дерекқорында сақталып, қонақ кітабы бетінде жария көрсетіледі. Жариялағыңыз келмейтін нәрсені жазбаңыз.",
           "Жазбаны өшіру үшін {email} мекенжайына жазыңыз.",
+        ],
+      },
+      {
+        title: "Q күту тізімі",
+        body: [
+          "koishybek.me/q бетінде күту тізіміне жазылсаңыз, поштаңыз, таңдаған нұсқаңыз (жұмыс сұхбаты, қоңырау арқылы сату не басқа) және бет тілі Convex дерекқорында сақталады. Олар тек сізді Q тестіне шақыру үшін қолданылады, ешкімге берілмейді және сатылмайды.",
+          "Тізімнен шығу үшін {email} мекенжайына жазыңыз.",
         ],
       },
       {

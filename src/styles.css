@@ -592,3 +592,50 @@
     filter: none !important;
   }
 }
+
+/* /q — Q's live demo: audio level bars while it listens, dots while it thinks. */
+.q-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 14px;
+}
+.q-bars i {
+  display: block;
+  width: 3px;
+  height: 4px;
+  border-radius: 2px;
+  background: #6e9bff;
+}
+.q-bars-live i {
+  animation: q-bar 0.9s var(--ease-io) infinite;
+}
+.q-bars-live i:nth-child(2) { animation-delay: 0.12s; }
+.q-bars-live i:nth-child(3) { animation-delay: 0.24s; }
+.q-bars-live i:nth-child(4) { animation-delay: 0.36s; }
+.q-bars-live i:nth-child(5) { animation-delay: 0.48s; }
+@keyframes q-bar {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(3); }
+}
+.q-dots {
+  display: inline-flex;
+  gap: 4px;
+  padding: 6px 0;
+}
+.q-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #2a62f0;
+  animation: q-dot 0.9s var(--ease-io) infinite;
+}
+.q-dots i:nth-child(2) { animation-delay: 0.15s; }
+.q-dots i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes q-dot {
+  0%, 100% { opacity: 0.25; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .q-bars-live i, .q-dots i { animation: none; }
+}

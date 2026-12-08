@@ -166,7 +166,7 @@ const LANG_LABEL: Record<Locale, { short: string; name: string }> = {
   en: { short: "EN", name: "English" },
 };
 
-function LangSwitch() {
+export function LangSwitch() {
   const { t, locale } = useT();
   const options: Locale[] = ["kk", "ru", "en"];
   return (
