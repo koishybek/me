@@ -8,6 +8,8 @@ Personal website of Olzhas Koishybek (KBTU student, AI / LLM engineer): https://
 It presents education, experience, projects and contacts in **Kazakh, Russian and English**.
 Out of scope: accounts / login, payments, a CMS or admin panel, analytics or ad trackers,
 publishing a phone number, home address, ID numbers, grades or documents.
+Exception: `/crm` is Olzhas's private CRM (Russian only, noindex, password login checked by the
+Convex backend in INSTA FACTORY, `convex/crm.ts`). It is not part of the public site and is not linked from it.
 
 ## Commands
 

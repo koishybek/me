@@ -26,11 +26,19 @@ type Call = (
 ) => Promise<unknown>;
 
 function makeCall(key: string): Call {
-  return async (kind, path, args = {}) => {
+  return (kind, path, args = {}) => rawCall(kind, path, { k: key, ...args });
+}
+
+async function rawCall(
+  kind: "query" | "mutation",
+  path: string,
+  args: Record<string, unknown>,
+): Promise<unknown> {
+  {
     const r = await fetch(`${CRM_CONVEX_URL}/api/${kind}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ path, args: { k: key, ...args }, format: "json" }),
+      body: JSON.stringify({ path, args, format: "json" }),
     });
     const body: unknown = await r.json().catch(() => null);
     const res = (body ?? {}) as { status?: string; value?: unknown; errorMessage?: string };
@@ -39,7 +47,7 @@ function makeCall(key: string): Call {
       throw new Error(/forbidden/.test(msg) ? "forbidden" : msg);
     }
     return res.value;
-  };
+  }
 }
 
 const tg = (n: number) => `${(Math.round(n) || 0).toLocaleString("ru-RU")} ₸`;
@@ -97,7 +105,7 @@ function CrmPage() {
       if (msg === "forbidden") {
         localStorage.removeItem(CRM_KEY_STORAGE);
         setKey(null);
-        setError("Ключ не подошёл.");
+        setError("Сессия закончилась, войди заново.");
       } else setError(msg);
     }
   }, [call]);
@@ -116,31 +124,48 @@ function CrmPage() {
     return (
       <Shell>
         <h1 className="text-[28px] tracking-[-0.02em]">CRM</h1>
-        <p className="mt-2 text-ink-2">
-          Вставь ключ Штаба или ссылку на Штаб с ключом. Браузер его запомнит.
-        </p>
         <form
-          className="mt-5 flex gap-2"
-          onSubmit={(e) => {
+          className="mx-auto mt-5 flex max-w-[320px] gap-2"
+          onSubmit={async (e) => {
             e.preventDefault();
-            const raw = String(new FormData(e.currentTarget).get("k") ?? "").trim();
-            const k = decodeURIComponent(/[#&?]k=([^&\s]+)/.exec(raw)?.[1] ?? raw);
-            if (!k) return;
-            localStorage.setItem(CRM_KEY_STORAGE, k);
+            const form = e.currentTarget;
+            const password = String(new FormData(form).get("password") ?? "").trim();
+            if (!password) return;
             setError(null);
-            setKey(k);
+            try {
+              const r = (await rawCall("mutation", "crm:login", { password })) as {
+                ok: boolean;
+                token?: string;
+                lockedFor?: number;
+              };
+              if (r.ok && r.token) {
+                localStorage.setItem(CRM_KEY_STORAGE, r.token);
+                setKey(r.token);
+              } else {
+                form.reset();
+                setError(
+                  r.lockedFor
+                    ? `Слишком много попыток. Попробуй через ${r.lockedFor} мин.`
+                    : "Неверный пароль.",
+                );
+              }
+            } catch (err) {
+              setError(`Не удалось войти: ${err instanceof Error ? err.message : err}`);
+            }
           }}
         >
           <input
-            name="k"
+            name="password"
             type="password"
+            inputMode="numeric"
             autoComplete="current-password"
-            aria-label="Ключ"
-            placeholder="Ключ или ссылка"
+            aria-label="Пароль"
+            placeholder="Пароль"
+            autoFocus
             className="min-w-0 flex-1 rounded-[10px] border border-line bg-bg px-3 py-2 text-[16px]"
           />
           <button type="submit" className="rounded-[10px] bg-ink px-4 py-2 text-bg">
-            Открыть
+            Войти
           </button>
         </form>
         {error && <p className="mt-3 text-[14px] text-[#b91c1c]">{error}</p>}
@@ -175,7 +200,19 @@ function CrmPage() {
         <h1 className="text-[28px] tracking-[-0.02em]">CRM</h1>
         <p className="text-[14px] text-ink-2">
           {data.projects.filter((p) => p.status === "progress").length} в процессе ·{" "}
-          {data.projects.length} всего
+          {data.projects.length} всего ·{" "}
+          <button
+            type="button"
+            className="link-line"
+            onClick={() => {
+              void call("mutation", "crm:logout").catch(() => {});
+              localStorage.removeItem(CRM_KEY_STORAGE);
+              setData(null);
+              setKey(null);
+            }}
+          >
+            выйти
+          </button>
         </p>
       </div>
 
