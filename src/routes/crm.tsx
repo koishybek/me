@@ -97,6 +97,7 @@ function CrmPage() {
       if (msg === "forbidden") {
         localStorage.removeItem(CRM_KEY_STORAGE);
         setKey(null);
+        setError("Ключ не подошёл.");
       } else setError(msg);
     }
   }, [call]);
@@ -114,8 +115,35 @@ function CrmPage() {
   if (!key || !call)
     return (
       <Shell>
-        <h1 className="text-[28px] tracking-[-0.02em]">CRM закрыта</h1>
-        <p className="mt-2 text-ink-2">Открывается только по секретной ссылке владельца.</p>
+        <h1 className="text-[28px] tracking-[-0.02em]">CRM</h1>
+        <p className="mt-2 text-ink-2">
+          Вставь ключ Штаба или ссылку на Штаб с ключом. Браузер его запомнит.
+        </p>
+        <form
+          className="mt-5 flex gap-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const raw = String(new FormData(e.currentTarget).get("k") ?? "").trim();
+            const k = decodeURIComponent(/[#&?]k=([^&\s]+)/.exec(raw)?.[1] ?? raw);
+            if (!k) return;
+            localStorage.setItem(CRM_KEY_STORAGE, k);
+            setError(null);
+            setKey(k);
+          }}
+        >
+          <input
+            name="k"
+            type="password"
+            autoComplete="current-password"
+            aria-label="Ключ"
+            placeholder="Ключ или ссылка"
+            className="min-w-0 flex-1 rounded-[10px] border border-line bg-bg px-3 py-2 text-[16px]"
+          />
+          <button type="submit" className="rounded-[10px] bg-ink px-4 py-2 text-bg">
+            Открыть
+          </button>
+        </form>
+        {error && <p className="mt-3 text-[14px] text-[#b91c1c]">{error}</p>}
       </Shell>
     );
   if (!data) return <Shell>{error ? `CRM не загрузилась: ${error}` : "Загружаю CRM…"}</Shell>;
