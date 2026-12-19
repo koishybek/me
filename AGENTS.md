@@ -10,6 +10,7 @@ Out of scope: accounts / login, payments, a CMS or admin panel, analytics or ad 
 publishing a phone number, home address, ID numbers, grades or documents.
 Exception: `/crm` is Olzhas's private CRM (Russian only, noindex, password login checked by the
 Convex backend in INSTA FACTORY, `convex/crm.ts`). It is not part of the public site and is not linked from it.
+Exception: `/automation` is a Russian-only sales landing for business owners in Kazakhstan (copy in `src/data/automation.ts`). It is the one page that shows a phone number and a `wa.me` link (its single call to action); acceptance criterion 4 applies to every other page.
 
 ## Commands
 

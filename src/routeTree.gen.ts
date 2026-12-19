@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AutomationRouteImport } from './routes/automation'
 import { Route as CrmRouteImport } from './routes/crm'
 import { Route as GuestbookRouteImport } from './routes/guestbook'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -20,6 +21,11 @@ import { Route as WorkSlugRouteImport } from './routes/work.$slug'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AutomationRoute = AutomationRouteImport.update({
+  id: '/automation',
+  path: '/automation',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CrmRoute = CrmRouteImport.update({
@@ -55,6 +61,7 @@ const WorkSlugRoute = WorkSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/automation': typeof AutomationRoute
   '/crm': typeof CrmRoute
   '/guestbook': typeof GuestbookRoute
   '/privacy': typeof PrivacyRoute
@@ -64,6 +71,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/automation': typeof AutomationRoute
   '/crm': typeof CrmRoute
   '/guestbook': typeof GuestbookRoute
   '/privacy': typeof PrivacyRoute
@@ -74,6 +82,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/automation': typeof AutomationRoute
   '/crm': typeof CrmRoute
   '/guestbook': typeof GuestbookRoute
   '/privacy': typeof PrivacyRoute
@@ -84,12 +93,28 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/crm' | '/guestbook' | '/privacy' | '/q' | '/work/$slug' | '/work/'
+    | '/'
+    | '/automation'
+    | '/crm'
+    | '/guestbook'
+    | '/privacy'
+    | '/q'
+    | '/work/$slug'
+    | '/work/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/crm' | '/guestbook' | '/privacy' | '/q' | '/work/$slug' | '/work'
+  to:
+    | '/'
+    | '/automation'
+    | '/crm'
+    | '/guestbook'
+    | '/privacy'
+    | '/q'
+    | '/work/$slug'
+    | '/work'
   id:
     | '__root__'
     | '/'
+    | '/automation'
     | '/crm'
     | '/guestbook'
     | '/privacy'
@@ -100,6 +125,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AutomationRoute: typeof AutomationRoute
   CrmRoute: typeof CrmRoute
   GuestbookRoute: typeof GuestbookRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -115,6 +141,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/automation': {
+      id: '/automation'
+      path: '/automation'
+      fullPath: '/automation'
+      preLoaderRoute: typeof AutomationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/crm': {
@@ -164,6 +197,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AutomationRoute: AutomationRoute,
   CrmRoute: CrmRoute,
   GuestbookRoute: GuestbookRoute,
   PrivacyRoute: PrivacyRoute,

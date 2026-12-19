@@ -16,6 +16,14 @@
   --color-chip: var(--chip);
   --color-chip-hover: var(--chip-hover);
 
+  /* /automation: B2B automation, "corporate" triple from niche-colors (60 white, 30 navy, 10 blue). */
+  --color-auto-ink: var(--auto-ink);
+  --color-auto-ink-2: var(--auto-ink-2);
+  --color-auto-tint: var(--auto-tint);
+  --color-auto-line: var(--auto-line);
+  --color-auto-accent: var(--auto-accent);
+  --color-auto-accent-hover: var(--auto-accent-hover);
+
   --color-background: var(--bg);
   --color-foreground: var(--ink);
   --color-border: var(--line);
@@ -34,6 +42,13 @@
   --line: #e6e6e6;
   --chip: #f1f1f1;
   --chip-hover: #e7e7e7;
+
+  --auto-ink: #1e2a4a; /* 14:1 on white */
+  --auto-ink-2: #55607a; /* 6.3:1 on white, 5.7:1 on --auto-tint */
+  --auto-tint: #f3f6fd;
+  --auto-line: #dde3f0;
+  --auto-accent: #2a62f0; /* white text on it 5.1:1, on white 5.1:1 */
+  --auto-accent-hover: #1b47c4;
 
   --gutter: clamp(16px, 2.8vw, 48px);
   --header-h: 64px;
@@ -638,4 +653,16 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .q-bars-live i, .q-dots i { animation: none; }
+}
+
+/* /automation: chat demo. Only opacity and transform move, so it stays light on phones. */
+@utility auto-pop {
+  transition:
+    opacity 0.35s var(--ease-out),
+    transform 0.35s var(--ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  .auto-pop {
+    transition: none;
+  }
 }

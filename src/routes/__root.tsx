@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useMatches,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -128,8 +129,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient; loca
 
 function RootShell({ children }: { children: ReactNode }) {
   const { locale } = Route.useRouteContext();
+  // /automation is written in Russian only, so its <html lang> stays ru for every visitor.
+  const russianOnly = useMatches({ select: (m) => m.some((x) => x.routeId === "/automation") });
   return (
-    <html lang={locale}>
+    <html lang={russianOnly ? "ru" : locale}>
       <head>
         <HeadContent />
       </head>
